@@ -1,0 +1,14 @@
+{
+  "name": "code2hire",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Code2Hire – AI-Powered Placement Preparation Platform",
+  "scripts": {
+    "dev:server": "npm --prefix server run dev",
+    "dev:client": "npm --prefix client run dev",
+    "build:client": "npm --prefix client run build",
+    "test:server": "npm --prefix server test",
+    "test:client": "npm --prefix client test",
+    "seed": "npm --prefix server run seed"
+  }
+}
