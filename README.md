@@ -196,7 +196,7 @@ JWT_SECRET=your_long_random_secret_string
 JWT_EXPIRES_IN=7d
 CLIENT_URL=http://localhost:5173
 GEMINI_API_KEY=your_gemini_api_key
-GEMINI_MODEL=gemini-2.5-flash
+GEMINI_MODEL=gemini-3.5-flash-lite
 ```
 
 ### 2. Frontend (`client/.env`)
@@ -241,7 +241,7 @@ npm run build:client
 ### Backend (Render)
 1. Create a new **Web Service** on Render connected to this repository (or use `render.yaml`).
 2. Set **Root Directory** to `server`, **Build Command** to `npm install`, **Start Command** to `npm start`.
-3. Configure environment variables (`NODE_ENV=production`, `MONGODB_URI`, `JWT_SECRET`, `CLIENT_URL=https://your-vercel-domain.vercel.app`, `GEMINI_API_KEY`, `GEMINI_MODEL=gemini-2.5-flash`).
+3. Configure environment variables (`NODE_ENV=production`, `MONGODB_URI`, `JWT_SECRET`, `CLIENT_URL=https://your-vercel-domain.vercel.app`, `GEMINI_API_KEY`, `GEMINI_MODEL=gemini-3.5-flash-lite`).
 4. Health check path: `/api/health`.
 
 ### Frontend (Vercel)
