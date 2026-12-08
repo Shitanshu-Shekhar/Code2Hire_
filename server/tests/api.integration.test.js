@@ -6,6 +6,7 @@ import app from '../src/app.js';
 import { connectDB, disconnectDB } from '../src/config/db.js';
 import { seedReferenceData } from '../src/seed/seedDatabase.js';
 import { setAiJsonGeneratorForTesting } from '../src/services/aiService.js';
+import env from '../src/config/env.js';
 import User from '../src/models/User.js';
 import UserProgress from '../src/models/UserProgress.js';
 import CompanyProgress from '../src/models/CompanyProgress.js';
@@ -223,14 +224,21 @@ test('Resume upload validation, PDF extraction, AI analysis persistence, and mis
   const validPdf = buildMinimalPdfBuffer(
     'Shitanshu Shekhar Software Engineer Java React Node.js Express MongoDB REST APIs Projects Code2Hire'
   );
-  const noKeyRes = await request(app)
-    .post('/api/resume/analyze')
-    .set('Authorization', `Bearer ${token}`)
-    .field('targetRole', 'Software Engineer')
-    .attach('resume', validPdf, {
-      filename: 'shitanshu_resume.pdf',
-      contentType: 'application/pdf',
-    });
+  const originalGeminiKey = env.geminiApiKey;
+  env.geminiApiKey = '';
+  let noKeyRes;
+  try {
+    noKeyRes = await request(app)
+      .post('/api/resume/analyze')
+      .set('Authorization', `Bearer ${token}`)
+      .field('targetRole', 'Software Engineer')
+      .attach('resume', validPdf, {
+        filename: 'shitanshu_resume.pdf',
+        contentType: 'application/pdf',
+      });
+  } finally {
+    env.geminiApiKey = originalGeminiKey;
+  }
   assert.equal(noKeyRes.status, 503);
 
   // With AI JSON generator bound (verifying full pipeline + MongoDB persistence)
