@@ -173,13 +173,13 @@ export function CompanyDetailPage() {
       </div>
 
       {/* Overview & Source Transparency */}
-      <Card>
-        <p className="text-sm text-ink-secondary leading-relaxed">{company.overview}</p>
-        <div className="mt-4 p-3 rounded-md border border-border bg-surface-secondary/60 flex items-start gap-2.5 text-xs text-ink-secondary">
-          <Info className="w-4 h-4 shrink-0 mt-0.5 text-ink-muted" />
+      <div className="rounded-xl bg-[#090F2C] text-white p-6 border border-[#1B2452] space-y-4">
+        <p className="text-sm text-slate-200 leading-relaxed">{company.overview}</p>
+        <div className="p-3.5 rounded-lg border border-white/15 bg-white/5 flex items-start gap-2.5 text-xs text-slate-300">
+          <Info className="w-4 h-4 shrink-0 mt-0.5 text-blue-300" />
           <p>{company.verificationNote}</p>
         </div>
-      </Card>
+      </div>
 
       {/* Checklist + Topics */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">

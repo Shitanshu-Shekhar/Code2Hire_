@@ -3,7 +3,9 @@ export function ProgressBar({ value = 0, max = 100, className = '', barClassName
   return (
     <div className={`w-full h-1.5 bg-surface-tertiary rounded-full overflow-hidden ${className}`}>
       <div
-        className={`h-full bg-slate-900 dark:bg-zinc-100 transition-all duration-300 ${barClassName}`}
+        className={`h-full transition-all duration-300 ${
+          barClassName || 'bg-[#2563EB] dark:bg-blue-500'
+        }`}
         style={{ width: `${percentage}%` }}
       />
     </div>

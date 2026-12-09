@@ -278,9 +278,9 @@ export function DsaTrackerPage() {
               setTopic('');
               setPage(1);
             }}
-            className={`px-2.5 py-1.5 text-xs font-medium rounded-md border shrink-0 transition-colors ${
+            className={`px-3 py-1.5 text-xs font-medium rounded-lg border shrink-0 transition-colors ${
               topic === ''
-                ? 'bg-slate-900 text-white border-transparent dark:bg-zinc-100 dark:text-zinc-950'
+                ? 'bg-[#2563EB] text-white border-transparent shadow-sm'
                 : 'bg-surface text-ink-secondary border-border hover:text-ink hover:bg-surface-secondary'
             }`}
           >
@@ -294,9 +294,9 @@ export function DsaTrackerPage() {
                 setTopic((prev) => (prev === ts.topic ? '' : ts.topic));
                 setPage(1);
               }}
-              className={`px-2.5 py-1.5 text-xs font-medium rounded-md border shrink-0 transition-colors ${
+              className={`px-3 py-1.5 text-xs font-medium rounded-lg border shrink-0 transition-colors ${
                 topic === ts.topic
-                  ? 'bg-slate-900 text-white border-transparent dark:bg-zinc-100 dark:text-zinc-950'
+                  ? 'bg-[#2563EB] text-white border-transparent shadow-sm'
                   : 'bg-surface text-ink-secondary border-border hover:text-ink hover:bg-surface-secondary'
               }`}
             >

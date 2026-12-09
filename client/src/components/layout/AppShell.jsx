@@ -247,9 +247,9 @@ export function AppShell() {
                       className={({ isActive }) =>
                         `group relative flex items-center ${
                           isRail ? 'justify-center px-2 py-2.5' : 'gap-2.5 px-2.5 py-2'
-                        } text-xs font-medium rounded-md transition-colors ${
+                        } text-xs font-medium rounded-lg transition-colors ${
                           isActive
-                            ? 'bg-surface-tertiary text-ink border border-border'
+                            ? 'bg-[#EEF2FF] text-[#2563EB] border border-[#D8E1FF] dark:bg-[#1D2545] dark:text-blue-300 dark:border-[#2D3968]'
                             : 'text-ink-secondary hover:text-ink hover:bg-surface-secondary border border-transparent'
                         }`
                       }
@@ -307,8 +307,13 @@ export function AppShell() {
     );
   };
 
+  const currentSectionLabel = useMemo(() => {
+    const matched = ALL_PAGES.find((p) => location.pathname.startsWith(p.to));
+    return matched?.label || 'Workspace';
+  }, [location.pathname]);
+
   return (
-    <div className="min-h-screen flex bg-surface text-ink">
+    <div className="min-h-screen flex bg-[#F6F7FC] dark:bg-[#0B0F1E] text-ink">
       {/* Desktop Collapsible Sidebar */}
       <aside
         className={`hidden lg:block shrink-0 border-r border-border bg-surface sticky top-0 h-screen transition-[width] duration-200 ${
@@ -341,13 +346,19 @@ export function AppShell() {
               <Menu className="w-4 h-4" />
             </button>
 
+            <span className="hidden md:inline-flex items-center gap-1.5 text-xs font-medium text-ink-muted">
+              <span>Code2Hire</span>
+              <span>/</span>
+              <span className="text-ink font-semibold">{currentSectionLabel}</span>
+            </span>
+
             <button
               type="button"
               onClick={() => {
                 setPaletteQuery('');
                 setPaletteOpen(true);
               }}
-              className="inline-flex items-center gap-2.5 h-8 px-3 rounded-md border border-border bg-surface-secondary/70 hover:border-border-strong text-xs text-ink-muted hover:text-ink transition-colors sm:min-w-[240px] justify-between"
+              className="inline-flex items-center gap-2.5 h-8 px-3 rounded-lg border border-border bg-surface-secondary/70 hover:border-border-strong text-xs text-ink-muted hover:text-ink transition-colors sm:min-w-[240px] justify-between"
             >
               <span className="inline-flex items-center gap-2">
                 <Search className="w-3.5 h-3.5" />

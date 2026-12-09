@@ -4,30 +4,30 @@
 
 :root {
   --surface: #ffffff;
-  --surface-secondary: #f8fafc;
-  --surface-tertiary: #f1f5f9;
-  --border: #e2e8f0;
-  --border-strong: #cbd5e1;
+  --surface-secondary: #f5f7ff;
+  --surface-tertiary: #eaeeff;
+  --border: #e4e8f4;
+  --border-strong: #cdd4ea;
   --ink: #0f172a;
   --ink-secondary: #475569;
   --ink-muted: #64748b;
-  --accent: #0f172a;
-  --accent-hover: #1e293b;
-  --accent-subtle: #eff6ff;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent-subtle: #eef2ff;
 }
 
 .dark {
-  --surface: #0f1117;
-  --surface-secondary: #161922;
-  --surface-tertiary: #1e222e;
-  --border: #262b38;
-  --border-strong: #353b4d;
-  --ink: #edf0f7;
-  --ink-secondary: #a0a8ba;
-  --ink-muted: #70798f;
-  --accent: #f4f6fb;
-  --accent-hover: #e2e8f0;
-  --accent-subtle: #1e293b;
+  --surface: #111629;
+  --surface-secondary: #171d35;
+  --surface-tertiary: #1f2745;
+  --border: #252e4f;
+  --border-strong: #35416b;
+  --ink: #eef2ff;
+  --ink-secondary: #a5b0cc;
+  --ink-muted: #7682a3;
+  --accent: #3b82f6;
+  --accent-hover: #2563eb;
+  --accent-subtle: #1b2442;
 }
 
 @layer base {

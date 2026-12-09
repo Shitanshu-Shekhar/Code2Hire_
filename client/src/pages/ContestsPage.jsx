@@ -90,9 +90,9 @@ export function ContestsPage() {
               key={p || 'all'}
               type="button"
               onClick={() => setPlatform(p)}
-              className={`px-3 py-1.5 text-xs font-medium rounded-md border transition-colors ${
+              className={`px-3 py-1.5 text-xs font-medium rounded-lg border transition-colors ${
                 platform === p
-                  ? 'bg-slate-900 text-white border-transparent dark:bg-zinc-100 dark:text-zinc-950'
+                  ? 'bg-[#2563EB] text-white border-transparent shadow-sm'
                   : 'bg-surface text-ink-secondary border-border hover:text-ink hover:bg-surface-secondary'
               }`}
             >

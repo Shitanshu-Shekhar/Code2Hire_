@@ -181,7 +181,7 @@ export function DashboardPage() {
             </Button>
           </Link>
           <Link to="/mock-interview">
-            <Button size="sm">
+            <Button variant="brand" size="sm">
               Start Mock Interview
               <ArrowRight className="w-3.5 h-3.5" />
             </Button>
@@ -226,9 +226,11 @@ export function DashboardPage() {
         <Card className="hover:border-border-strong transition-colors">
           <div className="flex items-center justify-between text-xs text-ink-muted">
             <span>Problems Solved</span>
-            <Code2 className="w-4 h-4" />
+            <span className="w-7 h-7 rounded-lg bg-[#EEF2FF] dark:bg-surface-tertiary text-[#2563EB] dark:text-blue-400 flex items-center justify-center">
+              <Code2 className="w-3.5 h-3.5" />
+            </span>
           </div>
-          <p className="text-2xl font-semibold font-mono text-ink mt-2">
+          <p className="text-2xl font-bold font-mono text-ink mt-2">
             {stats.totalSolved}
             <span className="text-sm font-normal text-ink-muted">
               {' '}
@@ -245,9 +247,11 @@ export function DashboardPage() {
         <Card className="hover:border-border-strong transition-colors">
           <div className="flex items-center justify-between text-xs text-ink-muted">
             <span>Current Streak</span>
-            <Flame className="w-4 h-4" />
+            <span className="w-7 h-7 rounded-lg bg-[#EEF2FF] dark:bg-surface-tertiary text-[#2563EB] dark:text-blue-400 flex items-center justify-center">
+              <Flame className="w-3.5 h-3.5" />
+            </span>
           </div>
-          <p className="text-2xl font-semibold font-mono text-ink mt-2">
+          <p className="text-2xl font-bold font-mono text-ink mt-2">
             {stats.currentStreak} {stats.currentStreak === 1 ? 'day' : 'days'}
           </p>
           <p className="text-xs text-ink-muted mt-2">
@@ -258,9 +262,11 @@ export function DashboardPage() {
         <Card className="hover:border-border-strong transition-colors">
           <div className="flex items-center justify-between text-xs text-ink-muted">
             <span>Overall Preparation</span>
-            <Target className="w-4 h-4" />
+            <span className="w-7 h-7 rounded-lg bg-[#EEF2FF] dark:bg-surface-tertiary text-[#2563EB] dark:text-blue-400 flex items-center justify-center">
+              <Target className="w-3.5 h-3.5" />
+            </span>
           </div>
-          <p className="text-2xl font-semibold font-mono text-ink mt-2">
+          <p className="text-2xl font-bold font-mono text-ink mt-2">
             {stats.overallProgressPercent}%
           </p>
           <ProgressBar value={stats.overallProgressPercent} className="mt-3" />
@@ -269,9 +275,11 @@ export function DashboardPage() {
         <Card className="hover:border-border-strong transition-colors">
           <div className="flex items-center justify-between text-xs text-ink-muted">
             <span>AI Sessions &amp; Resumes</span>
-            <MessageSquareCode className="w-4 h-4" />
+            <span className="w-7 h-7 rounded-lg bg-[#EEF2FF] dark:bg-surface-tertiary text-[#2563EB] dark:text-blue-400 flex items-center justify-center">
+              <MessageSquareCode className="w-3.5 h-3.5" />
+            </span>
           </div>
-          <p className="text-2xl font-semibold font-mono text-ink mt-2">
+          <p className="text-2xl font-bold font-mono text-ink mt-2">
             {stats.completedInterviewsCount + stats.resumeAnalysesCount}
           </p>
           <p className="text-xs text-ink-muted mt-2">
@@ -444,8 +452,8 @@ export function DashboardPage() {
                         ? 'Mock Interviews'
                         : 'Total Actions'
                   }
-                  fill="var(--ink)"
-                  radius={[4, 4, 0, 0]}
+                  fill="#2563EB"
+                  radius={[5, 5, 0, 0]}
                   maxBarSize={36}
                 />
               </BarChart>

@@ -50,9 +50,9 @@ export function SettingsPage() {
           <button
             type="button"
             onClick={() => handleThemeChange('light')}
-            className={`p-4 rounded-lg border text-left transition-colors flex items-start justify-between ${
+            className={`p-4 rounded-xl border text-left transition-colors flex items-start justify-between ${
               theme === 'light'
-                ? 'border-indigo-500 bg-surface-secondary'
+                ? 'border-[#2563EB] bg-surface-secondary'
                 : 'border-border hover:border-border-strong'
             }`}
           >
@@ -67,15 +67,15 @@ export function SettingsPage() {
                 </p>
               </div>
             </div>
-            {theme === 'light' && <Check className="w-4 h-4 text-indigo-500 shrink-0" />}
+            {theme === 'light' && <Check className="w-4 h-4 text-[#2563EB] shrink-0" />}
           </button>
 
           <button
             type="button"
             onClick={() => handleThemeChange('dark')}
-            className={`p-4 rounded-lg border text-left transition-colors flex items-start justify-between ${
+            className={`p-4 rounded-xl border text-left transition-colors flex items-start justify-between ${
               theme === 'dark'
-                ? 'border-indigo-500 bg-surface-secondary'
+                ? 'border-[#2563EB] bg-surface-secondary'
                 : 'border-border hover:border-border-strong'
             }`}
           >
@@ -90,7 +90,7 @@ export function SettingsPage() {
                 </p>
               </div>
             </div>
-            {theme === 'dark' && <Check className="w-4 h-4 text-indigo-500 shrink-0" />}
+            {theme === 'dark' && <Check className="w-4 h-4 text-[#2563EB] shrink-0" />}
           </button>
         </div>
       </Card>

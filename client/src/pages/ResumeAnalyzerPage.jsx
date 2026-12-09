@@ -290,7 +290,7 @@ export function ResumeAnalyzerPage() {
                 onChange={(e) => setJobDescription(e.target.value)}
               />
 
-              <Button type="submit" loading={submitting} className="w-full">
+              <Button type="submit" variant="brand" loading={submitting} className="w-full">
                 <FileSearch className="w-4 h-4" />
                 {submitting ? 'Analyzing Resume...' : 'Run AI Resume Analysis'}
               </Button>
@@ -367,38 +367,62 @@ export function ResumeAnalyzerPage() {
             />
           ) : (
             <div className="space-y-4">
-              {/* Score Header */}
+              {/* Score Header with Radial Gauge */}
               <Card>
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                  <div>
-                    <div className="flex flex-wrap items-center gap-2">
-                      <h2 className="text-base font-semibold text-ink">{selected.targetRole}</h2>
-                      <Badge variant="neutral">{selected.fileName}</Badge>
+                  <div className="flex items-center gap-4">
+                    <div className="relative w-16 h-16 shrink-0">
+                      <svg viewBox="0 0 64 64" className="w-full h-full -rotate-90">
+                        <circle
+                          cx="32"
+                          cy="32"
+                          r="26"
+                          fill="none"
+                          stroke="var(--surface-tertiary)"
+                          strokeWidth="6"
+                        />
+                        <circle
+                          cx="32"
+                          cy="32"
+                          r="26"
+                          fill="none"
+                          stroke={
+                            selected.compatibilityScore >= 75
+                              ? '#10b981'
+                              : selected.compatibilityScore >= 50
+                                ? '#2563eb'
+                                : '#ef4444'
+                          }
+                          strokeWidth="6"
+                          strokeLinecap="round"
+                          strokeDasharray={`${(selected.compatibilityScore / 100) * 163.36} 163.36`}
+                        />
+                      </svg>
+                      <span className="absolute inset-0 flex items-center justify-center text-sm font-bold font-mono text-ink">
+                        {selected.compatibilityScore}%
+                      </span>
                     </div>
-                    <p className="text-xs text-ink-muted mt-1">
-                      Analyzed on {new Date(selected.createdAt).toLocaleString()}
-                    </p>
+
+                    <div>
+                      <div className="flex flex-wrap items-center gap-2">
+                        <h2 className="text-base font-semibold text-ink">{selected.targetRole}</h2>
+                        <Badge variant="neutral">{selected.fileName}</Badge>
+                      </div>
+                      <p className="text-xs text-ink-muted mt-1">
+                        AI Compatibility Estimate · {new Date(selected.createdAt).toLocaleString()}
+                      </p>
+                    </div>
                   </div>
 
-                  <div className="flex items-center gap-4">
-                    <div className="text-left sm:text-right">
-                      <p className="text-[11px] text-ink-muted uppercase tracking-wider">
-                        AI Compatibility Estimate
-                      </p>
-                      <p className="text-2xl font-semibold font-mono text-ink">
-                        {selected.compatibilityScore} / 100
-                      </p>
-                    </div>
-                    <Button
-                      size="sm"
-                      variant="secondary"
-                      onClick={handleDownloadReport}
-                      title="Download report as Markdown"
-                    >
-                      <Download className="w-3.5 h-3.5" />
-                      Export
-                    </Button>
-                  </div>
+                  <Button
+                    size="sm"
+                    variant="secondary"
+                    onClick={handleDownloadReport}
+                    title="Download report as Markdown"
+                  >
+                    <Download className="w-3.5 h-3.5" />
+                    Export Report
+                  </Button>
                 </div>
 
                 <ProgressBar value={selected.compatibilityScore} className="mt-4" />

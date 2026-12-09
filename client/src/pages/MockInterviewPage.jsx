@@ -245,7 +245,7 @@ export function MockInterviewPage() {
                 </Select>
               </div>
 
-              <Button type="submit" loading={starting} className="w-full">
+              <Button type="submit" variant="brand" loading={starting} className="w-full">
                 <Play className="w-3.5 h-3.5" />
                 {starting ? 'Generating Question 1...' : 'Start Mock Interview'}
               </Button>
@@ -462,11 +462,11 @@ export function MockInterviewPage() {
               {activeSession.status === 'in_progress' && currentQuestion && (
                 <Card className="border-border-strong">
                   <div className="space-y-4">
-                    <div>
-                      <Badge variant="blue">
-                        Question {currentQuestion.questionNumber} of {activeSession.totalQuestions}
-                      </Badge>
-                      <h3 className="text-base font-semibold text-ink mt-2 leading-snug">
+                    <div className="rounded-xl bg-[#090F2C] text-white p-4 border border-[#1B2452]">
+                      <span className="inline-block px-2 py-0.5 rounded bg-blue-500/20 text-blue-300 text-[11px] font-mono font-semibold">
+                        QUESTION {currentQuestion.questionNumber} OF {activeSession.totalQuestions}
+                      </span>
+                      <h3 className="text-base font-semibold text-white mt-2 leading-snug">
                         {currentQuestion.questionText}
                       </h3>
                     </div>
@@ -484,7 +484,7 @@ export function MockInterviewPage() {
                         <span className="text-[11px] text-ink-muted">
                           AI will evaluate accuracy, clarity, explanation quality &amp; completeness.
                         </span>
-                        <Button type="submit" loading={submittingAnswer}>
+                        <Button type="submit" variant="brand" loading={submittingAnswer}>
                           <Send className="w-3.5 h-3.5" />
                           {submittingAnswer ? 'Evaluating...' : 'Submit Answer'}
                         </Button>

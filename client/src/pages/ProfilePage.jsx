@@ -202,7 +202,7 @@ export function ProfilePage() {
           </div>
 
           <div className="flex justify-end pt-2">
-            <Button type="submit" loading={saving}>
+            <Button type="submit" variant="brand" loading={saving}>
               <Save className="w-4 h-4" />
               Save profile
             </Button>
