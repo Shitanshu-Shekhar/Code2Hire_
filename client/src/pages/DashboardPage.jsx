@@ -299,7 +299,11 @@ export function DashboardPage() {
           <div className="mt-4 space-y-3">
             {continueLearning?.inProgressInterview && (
               <Link
-                to={`/mock-interview?session=${continueLearning.inProgressInterview._id}`}
+                to={
+                  continueLearning.inProgressInterview.mode === 'voice'
+                    ? `/voice-interview?session=${continueLearning.inProgressInterview._id}`
+                    : `/mock-interview?session=${continueLearning.inProgressInterview._id}`
+                }
                 className="block p-3 rounded-md border border-indigo-200 dark:border-indigo-900/70 bg-surface-secondary hover:border-border-strong transition-colors"
               >
                 <div className="flex items-center justify-between text-xs">
@@ -621,12 +625,17 @@ export function DashboardPage() {
                 {recentInterviews.map((session) => (
                   <Link
                     key={session._id}
-                    to={`/mock-interview?session=${session._id}`}
+                    to={
+                      session.mode === 'voice'
+                        ? `/voice-interview?session=${session._id}`
+                        : `/mock-interview?session=${session._id}`
+                    }
                     className="py-2.5 flex items-center justify-between gap-3 text-xs hover:bg-surface-secondary/50 -mx-2 px-2 rounded transition-colors"
                   >
                     <div className="min-w-0">
                       <p className="font-medium text-ink truncate">
-                        {session.category} · {session.jobRole}
+                        {session.mode === 'voice' ? `${session.interviewType} (Voice)` : session.category} ·{' '}
+                        {session.jobRole}
                       </p>
                       <p className="text-ink-muted mt-0.5">
                         {session.difficulty} · {new Date(session.createdAt).toLocaleDateString()}

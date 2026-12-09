@@ -13,6 +13,8 @@ import { CompaniesPage } from './pages/CompaniesPage';
 import { CompanyDetailPage } from './pages/CompanyDetailPage';
 import { ResumeAnalyzerPage } from './pages/ResumeAnalyzerPage';
 import { MockInterviewPage } from './pages/MockInterviewPage';
+import { VoiceInterviewPage } from './pages/VoiceInterviewPage';
+import { PlacementReadinessPage } from './pages/PlacementReadinessPage';
 import { ContestsPage } from './pages/ContestsPage';
 import { AnalyticsPage } from './pages/AnalyticsPage';
 import { BookmarksPage } from './pages/BookmarksPage';
@@ -44,7 +46,9 @@ export default function App() {
                 <Route path="/companies" element={<CompaniesPage />} />
                 <Route path="/companies/:slug" element={<CompanyDetailPage />} />
                 <Route path="/resume-analyzer" element={<ResumeAnalyzerPage />} />
+                <Route path="/voice-interview" element={<VoiceInterviewPage />} />
                 <Route path="/mock-interview" element={<MockInterviewPage />} />
+                <Route path="/placement-readiness" element={<PlacementReadinessPage />} />
                 <Route path="/contests" element={<ContestsPage />} />
                 <Route path="/analytics" element={<AnalyticsPage />} />
                 <Route path="/bookmarks" element={<BookmarksPage />} />

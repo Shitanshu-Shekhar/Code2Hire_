@@ -9,6 +9,34 @@ const weakBulletSchema = new mongoose.Schema(
   { _id: false }
 );
 
+const resumeProjectSchema = new mongoose.Schema(
+  {
+    name: { type: String, required: true },
+    techStack: { type: [String], default: [] },
+    summary: { type: String, default: '' },
+  },
+  { _id: false }
+);
+
+const resumeQuestionSchema = new mongoose.Schema(
+  {
+    question: { type: String, required: true },
+    focusTopic: { type: String, default: '' },
+    reason: { type: String, default: '' },
+  },
+  { _id: false }
+);
+
+const generatedQuestionsSchema = new mongoose.Schema(
+  {
+    projectBased: { type: [resumeQuestionSchema], default: [] },
+    technical: { type: [resumeQuestionSchema], default: [] },
+    programming: { type: [resumeQuestionSchema], default: [] },
+    hr: { type: [resumeQuestionSchema], default: [] },
+  },
+  { _id: false }
+);
+
 const resumeAnalysisSchema = new mongoose.Schema(
   {
     userId: {
@@ -54,6 +82,31 @@ const resumeAnalysisSchema = new mongoose.Schema(
     missingSkills: {
       type: [String],
       default: [],
+    },
+    projects: {
+      type: [resumeProjectSchema],
+      default: [],
+    },
+    experienceHighlights: {
+      type: [String],
+      default: [],
+    },
+    achievements: {
+      type: [String],
+      default: [],
+    },
+    keyTopics: {
+      type: [String],
+      default: [],
+    },
+    generatedQuestions: {
+      type: generatedQuestionsSchema,
+      default: () => ({
+        projectBased: [],
+        technical: [],
+        programming: [],
+        hr: [],
+      }),
     },
     projectFeedback: {
       type: [String],

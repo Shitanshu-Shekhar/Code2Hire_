@@ -14,6 +14,16 @@ const evaluationSchema = new mongoose.Schema(
   { _id: false }
 );
 
+const audioMetadataSchema = new mongoose.Schema(
+  {
+    fileKey: { type: String, default: '' },
+    mimeType: { type: String, default: '' },
+    sizeBytes: { type: Number, default: 0 },
+    durationSeconds: { type: Number, default: 0 },
+  },
+  { _id: false }
+);
+
 const interviewAnswerSchema = new mongoose.Schema(
   {
     sessionId: {
@@ -21,6 +31,11 @@ const interviewAnswerSchema = new mongoose.Schema(
       ref: 'InterviewSession',
       required: true,
       index: true,
+    },
+    questionId: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'InterviewQuestion',
+      default: null,
     },
     userId: {
       type: mongoose.Schema.Types.ObjectId,
@@ -44,6 +59,14 @@ const interviewAnswerSchema = new mongoose.Schema(
     answerText: {
       type: String,
       default: '',
+    },
+    transcript: {
+      type: String,
+      default: '',
+    },
+    audioMetadata: {
+      type: audioMetadataSchema,
+      default: null,
     },
     evaluation: {
       type: evaluationSchema,

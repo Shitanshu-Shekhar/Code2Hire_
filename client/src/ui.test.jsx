@@ -8,6 +8,8 @@ import { EmptyState } from './components/ui/EmptyState';
 import { ConfirmModal } from './components/ui/ConfirmModal';
 import { LandingPage } from './pages/LandingPage';
 import { SettingsPage } from './pages/SettingsPage';
+import { VoiceInterviewPage } from './pages/VoiceInterviewPage';
+import { PlacementReadinessPage } from './pages/PlacementReadinessPage';
 import { ThemeProvider } from './context/ThemeContext';
 import { AuthProvider } from './context/AuthContext';
 import { ToastProvider } from './context/ToastContext';
@@ -82,5 +84,23 @@ describe('Code2Hire UI Primitives & Landing Page', () => {
     expect(html).toContain('Light Theme');
     expect(html).toContain('Dark Theme');
     expect(html).toContain('Delete report?');
+  });
+
+  it('renders VoiceInterviewPage and PlacementReadinessPage cleanly', () => {
+    const html = renderToStaticMarkup(
+      <MemoryRouter>
+        <ThemeProvider>
+          <ToastProvider>
+            <AuthProvider>
+              <VoiceInterviewPage />
+              <PlacementReadinessPage />
+            </AuthProvider>
+          </ToastProvider>
+        </ThemeProvider>
+      </MemoryRouter>
+    );
+    expect(html).toContain('AI Voice Mock Interview');
+    expect(html).toContain('Start Voice Interview');
+    expect(html).toContain('AI Placement Readiness Engine');
   });
 });

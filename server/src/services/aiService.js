@@ -3,9 +3,14 @@ import env from '../config/env.js';
 import { ApiError } from '../utils/ApiError.js';
 
 let customJsonGenerator = null;
+let customAudioTranscriber = null;
 
 export function setAiJsonGeneratorForTesting(fn) {
   customJsonGenerator = fn;
+}
+
+export function setAiAudioTranscriberForTesting(fn) {
+  customAudioTranscriber = fn;
 }
 
 function getGeminiClient() {
@@ -78,6 +83,17 @@ function normalizeStringArray(arr) {
   return arr.map((item) => String(item).trim()).filter(Boolean);
 }
 
+function normalizeResumeQuestions(list) {
+  if (!Array.isArray(list)) return [];
+  return list
+    .filter((item) => item && item.question)
+    .map((item) => ({
+      question: String(item.question).trim(),
+      focusTopic: String(item.focusTopic || '').trim(),
+      reason: String(item.reason || '').trim(),
+    }));
+}
+
 export async function analyzeResumeWithAI({ resumeText, targetRole, jobDescription }) {
   const truncatedResume = resumeText.slice(0, 14000);
   const truncatedJD = (jobDescription || '').slice(0, 5000);
@@ -87,13 +103,30 @@ You are a senior software engineering hiring manager and technical resume review
 Analyze the candidate's resume text for the target job role${truncatedJD ? ' and job description' : ''}.
 
 IMPORTANT RULES:
-- Be objective, honest, and grounded strictly in the provided resume text. Do not invent skills or projects not present in the resume.
+- Be objective, honest, and grounded strictly in the provided resume text. Do not invent skills, experience, or projects not present in the resume.
 - Compatibility score (0-100) is an AI-generated resume compatibility estimate, NOT an official ATS score.
+- Every interview question in generatedQuestions MUST reference specific projects, technologies, or experiences actually present in the candidate's resume. Do NOT generate generic unrelated questions.
 - Return ONLY valid JSON matching this exact structure:
 {
   "compatibilityScore": number (0 to 100),
   "skillsDetected": string[],
   "missingSkills": string[],
+  "projects": [
+    {
+      "name": string,
+      "techStack": string[],
+      "summary": string
+    }
+  ],
+  "experienceHighlights": string[],
+  "achievements": string[],
+  "keyTopics": string[] (4 to 8 core technical topics extracted from the resume),
+  "generatedQuestions": {
+    "projectBased": [{ "question": string, "focusTopic": string, "reason": string }],
+    "technical": [{ "question": string, "focusTopic": string, "reason": string }],
+    "programming": [{ "question": string, "focusTopic": string, "reason": string }],
+    "hr": [{ "question": string, "focusTopic": string, "reason": string }]
+  },
   "projectFeedback": string[],
   "experienceFeedback": string[],
   "educationFeedback": string[],
@@ -120,6 +153,24 @@ ${truncatedResume}
     compatibilityScore: clampScore(raw.compatibilityScore, 0, 100),
     skillsDetected: normalizeStringArray(raw.skillsDetected),
     missingSkills: normalizeStringArray(raw.missingSkills),
+    projects: Array.isArray(raw.projects)
+      ? raw.projects
+          .filter((p) => p && p.name)
+          .map((p) => ({
+            name: String(p.name).trim(),
+            techStack: normalizeStringArray(p.techStack),
+            summary: String(p.summary || '').trim(),
+          }))
+      : [],
+    experienceHighlights: normalizeStringArray(raw.experienceHighlights),
+    achievements: normalizeStringArray(raw.achievements),
+    keyTopics: normalizeStringArray(raw.keyTopics),
+    generatedQuestions: {
+      projectBased: normalizeResumeQuestions(raw.generatedQuestions?.projectBased),
+      technical: normalizeResumeQuestions(raw.generatedQuestions?.technical),
+      programming: normalizeResumeQuestions(raw.generatedQuestions?.programming),
+      hr: normalizeResumeQuestions(raw.generatedQuestions?.hr),
+    },
     projectFeedback: normalizeStringArray(raw.projectFeedback),
     experienceFeedback: normalizeStringArray(raw.experienceFeedback),
     educationFeedback: normalizeStringArray(raw.educationFeedback),
@@ -135,6 +186,37 @@ ${truncatedResume}
     recommendations: normalizeStringArray(raw.recommendations),
     targetJobImprovements: normalizeStringArray(raw.targetJobImprovements),
     modelUsed: env.geminiModel,
+  };
+}
+
+export async function generateQuestionsFromResumeWithAI({ resumeAnalysis }) {
+  const prompt = `
+You are a senior technical interviewer preparing personalized interview questions strictly based on a candidate's analyzed resume.
+Do NOT ask generic questions unrelated to the candidate's actual stack and projects.
+
+Resume Summary:
+- Target Role: ${resumeAnalysis.targetRole}
+- Skills & Technologies: ${(resumeAnalysis.skillsDetected || []).join(', ')}
+- Key Topics: ${(resumeAnalysis.keyTopics || []).join(', ')}
+- Projects: ${(resumeAnalysis.projects || []).map((p) => `${p.name} (${(p.techStack || []).join(', ')}): ${p.summary}`).join(' | ') || (resumeAnalysis.projectFeedback || []).join(' ')}
+- Experience Highlights: ${(resumeAnalysis.experienceHighlights || []).join('; ')}
+- Resume Text Preview: ${resumeAnalysis.extractedTextPreview || ''}
+
+Return ONLY valid JSON with 2-3 specific questions per category:
+{
+  "projectBased": [{ "question": string, "focusTopic": string, "reason": string }],
+  "technical": [{ "question": string, "focusTopic": string, "reason": string }],
+  "programming": [{ "question": string, "focusTopic": string, "reason": string }],
+  "hr": [{ "question": string, "focusTopic": string, "reason": string }]
+}
+`.trim();
+
+  const raw = await generateStructuredJson(prompt);
+  return {
+    projectBased: normalizeResumeQuestions(raw.projectBased),
+    technical: normalizeResumeQuestions(raw.technical),
+    programming: normalizeResumeQuestions(raw.programming),
+    hr: normalizeResumeQuestions(raw.hr),
   };
 }
 
@@ -287,5 +369,391 @@ Return ONLY valid JSON:
       recommendation: String(raw.recommendation || 'Continue practicing structured technical explanations.').trim(),
       breakdown,
     },
+  };
+}
+
+export async function transcribeAudioWithAI({ audioBuffer, mimeType }) {
+  if (!audioBuffer || audioBuffer.length < 100) {
+    throw new ApiError(400, 'Recorded audio is too short or empty. Please record your spoken answer again.');
+  }
+
+  if (customAudioTranscriber) {
+    return customAudioTranscriber({ audioBuffer, mimeType });
+  }
+
+  const ai = getGeminiClient();
+
+  try {
+    const response = await ai.models.generateContent({
+      model: env.geminiModel,
+      contents: [
+        {
+          inlineData: {
+            mimeType,
+            data: audioBuffer.toString('base64'),
+          },
+        },
+        {
+          text: `Transcribe the candidate's spoken technical interview answer accurately in English.
+Observe ONLY objective speech characteristics (e.g., pacing, pauses, filler words, sentence clarity) — do NOT speculate on emotions or personality.
+Return ONLY valid JSON:
+{
+  "transcript": string (exact transcription of spoken words, empty string if silent/inaudible),
+  "isSilent": boolean,
+  "speechObservations": string (1 short sentence on observable clarity, pacing, or pauses)
+}`,
+        },
+      ],
+      config: {
+        responseMimeType: 'application/json',
+        temperature: 0.1,
+      },
+    });
+
+    const parsedRaw = parseJsonResponse(response?.text);
+    const parsed = Array.isArray(parsedRaw) ? parsedRaw[0] : parsedRaw;
+    const transcript = String(parsed?.transcript || '').trim();
+    const isSilent = Boolean(parsed?.isSilent) || transcript.length < 5;
+
+    if (isSilent) {
+      throw new ApiError(
+        400,
+        'No clear speech was detected in your recording. Please check your microphone and speak clearly before submitting.'
+      );
+    }
+
+    return {
+      transcript,
+      isSilent: false,
+      speechObservations: String(parsed?.speechObservations || 'Clear audible speech captured.').trim(),
+    };
+  } catch (err) {
+    if (err instanceof ApiError) throw err;
+    const status = err?.status === 429 ? 429 : 502;
+    throw new ApiError(
+      status,
+      status === 429
+        ? 'AI transcription rate limit reached. Please wait a moment and retry.'
+        : 'Failed to transcribe recorded audio with Gemini. Please try submitting again.'
+    );
+  }
+}
+
+export async function generateVoiceInterviewQuestionWithAI({
+  jobRole,
+  targetCompany = '',
+  interviewType = 'Mixed',
+  difficulty = 'Intermediate',
+  questionNumber,
+  totalQuestions,
+  previousQAs = [],
+  lastEvaluation = null,
+  resumeContext = null,
+}) {
+  const isFollowUp = questionNumber > 1 && Boolean(lastEvaluation);
+  const lastQA = previousQAs[previousQAs.length - 1];
+
+  const resumeBlock = resumeContext
+    ? `
+Candidate Resume Context:
+- Target Role from Resume: ${resumeContext.targetRole || jobRole}
+- Skills & Technologies: ${(resumeContext.skillsDetected || []).join(', ')}
+- Key Topics: ${(resumeContext.keyTopics || []).join(', ')}
+- Projects Summary: ${(resumeContext.projects || []).map((p) => `${p.name || p}: ${p.techStack?.join(', ') || ''}`).join(' | ') || (resumeContext.projectFeedback || []).join(' ')}
+`
+    : '';
+
+  const adaptiveBlock = isFollowUp && lastQA
+    ? `
+Previous Question & Candidate Performance:
+- Previous Question: ${lastQA.questionText}
+- Candidate Transcript: ${lastQA.transcript}
+- Score: ${lastEvaluation.overallScore}/100
+- Missing Technical Points: ${(lastEvaluation.missingTechnicalPoints || []).join('; ') || 'None'}
+
+ADAPTIVE INTERVIEWER INSTRUCTION:
+- If the previous score >= 75, ask a deeper architectural, edge-case, or trade-off follow-up question building naturally on their answer or resume stack.
+- If the previous score < 60, ask a simpler foundational or clarifying follow-up question to probe core understanding without repeating the previous question.
+- Otherwise, transition smoothly to the next relevant topic for ${interviewType} (${targetCompany || jobRole}).
+`
+    : '';
+
+  const prompt = `
+You are a senior software engineering interviewer conducting a realistic spoken mock interview.
+Generate spoken-friendly question ${questionNumber} of ${totalQuestions} (concise, natural to read aloud, 1-3 sentences).
+
+Interview Setup:
+- Interview Type: ${interviewType}
+- Difficulty: ${difficulty}
+- Target Job Role: ${jobRole}
+- Target Company: ${targetCompany || 'General Software Engineering'}
+${resumeBlock}
+${previousQAs.length > 0 ? `- Previously asked questions (NEVER repeat):\n${previousQAs.map((q, i) => `${i + 1}. ${q.questionText}`).join('\n')}` : ''}
+${adaptiveBlock}
+
+Return ONLY valid JSON:
+{
+  "questionText": string,
+  "categoryTag": string (e.g. "Technical", "Project-based", "Programming", "HR", or topic name),
+  "expectedKeyPoints": string[] (3 to 5 key technical/behavioral points),
+  "isFollowUp": boolean,
+  "adaptiveReason": string (short explanation of why this question was chosen next),
+  "sourceResumeTopics": string[] (resume technologies/topics referenced, empty if none)
+}
+`.trim();
+
+  const raw = await generateStructuredJson(prompt);
+  if (!raw?.questionText || typeof raw.questionText !== 'string') {
+    throw new ApiError(502, 'AI failed to generate the next voice interview question.');
+  }
+
+  return {
+    questionText: raw.questionText.trim(),
+    categoryTag: String(raw.categoryTag || interviewType).trim(),
+    expectedKeyPoints: normalizeStringArray(raw.expectedKeyPoints),
+    isFollowUp: Boolean(raw.isFollowUp) || isFollowUp,
+    adaptiveReason: String(raw.adaptiveReason || '').trim(),
+    sourceResumeTopics: normalizeStringArray(raw.sourceResumeTopics),
+  };
+}
+
+export async function evaluateVoiceAnswerWithAI({
+  jobRole,
+  targetCompany = '',
+  interviewType,
+  difficulty,
+  questionText,
+  expectedKeyPoints = [],
+  transcript,
+  speechObservations = '',
+  resumeContext = null,
+}) {
+  const prompt = `
+You are a senior technical interviewer evaluating a candidate's SPOKEN answer transcript.
+Grade strictly and constructively based ONLY on the transcript and observable speech characteristics.
+Do NOT claim to measure emotions, confidence, or personality from audio.
+
+Context:
+- Role: ${jobRole} (${targetCompany || 'Standard'})
+- Interview Type: ${interviewType} | Difficulty: ${difficulty}
+- Question: ${questionText}
+- Expected Key Points: ${expectedKeyPoints.join('; ')}
+- Candidate Spoken Transcript: "${transcript}"
+- Observable Speech Notes: ${speechObservations}
+${resumeContext ? `- Candidate Resume Skills: ${(resumeContext.skillsDetected || []).join(', ')}` : ''}
+
+Return ONLY valid JSON:
+{
+  "technicalCorrectness": number (0 to 10),
+  "conceptClarity": number (0 to 10),
+  "relevance": number (0 to 10),
+  "communicationClarity": number (0 to 10),
+  "answerStructure": number (0 to 10),
+  "overallScore": number (0 to 100),
+  "explanation": string (clear 2-4 sentence evaluation explaining the score),
+  "missingTechnicalPoints": string[],
+  "betterSampleAnswer": string (concise, high-scoring spoken answer example),
+  "speechCharacteristicsNote": string (objective communication feedback based strictly on structure, conciseness, and clarity)
+}
+`.trim();
+
+  const raw = await generateStructuredJson(prompt);
+
+  const technicalCorrectness = clampScore(raw.technicalCorrectness, 0, 10);
+  const conceptClarity = clampScore(raw.conceptClarity, 0, 10);
+  const relevance = clampScore(raw.relevance, 0, 10);
+  const communicationClarity = clampScore(raw.communicationClarity, 0, 10);
+  const answerStructure = clampScore(raw.answerStructure, 0, 10);
+
+  const computedScore = Math.round(
+    ((technicalCorrectness + conceptClarity + relevance + communicationClarity + answerStructure) / 50) * 100
+  );
+
+  return {
+    technicalCorrectness,
+    conceptClarity,
+    relevance,
+    communicationClarity,
+    answerStructure,
+    overallScore: raw.overallScore !== undefined ? clampScore(raw.overallScore, 0, 100) : computedScore,
+    explanation: String(raw.explanation || 'Voice answer evaluated.').trim(),
+    missingTechnicalPoints: normalizeStringArray(raw.missingTechnicalPoints),
+    betterSampleAnswer: String(raw.betterSampleAnswer || '').trim(),
+    speechCharacteristicsNote: String(
+      raw.speechCharacteristicsNote || speechObservations || 'Evaluated based on transcript clarity and structure.'
+    ).trim(),
+  };
+}
+
+export async function generateVoiceInterviewReportWithAI({ session, qaItems, previousSession = null }) {
+  const formatted = qaItems
+    .map(
+      (q) =>
+        `Q${q.questionNumber}: ${q.questionText}\nTranscript: ${q.transcript}\nScore: ${q.feedback?.overallScore ?? 0}/100\nMissing: ${(q.feedback?.missingTechnicalPoints || []).join(', ')}`
+    )
+    .join('\n\n');
+
+  const prompt = `
+You are generating the final completion report for a spoken mock interview.
+Role: ${session.jobRole} | Company: ${session.targetCompany || 'General'} | Type: ${session.interviewType} | Difficulty: ${session.difficulty}
+${previousSession ? `Previous Completed Interview Score: ${previousSession.overallScore}/100 (${previousSession.interviewType})` : 'No previous voice interview on record.'}
+
+Q&A Evaluations:
+${formatted}
+
+Return ONLY valid JSON:
+{
+  "strengths": string[],
+  "improvements": string[],
+  "strongestAnswers": string[] (e.g. "Q1: Clear explanation of..."),
+  "weakestAnswers": string[] (e.g. "Q2: Missed..."),
+  "incorrectOrIncomplete": string[],
+  "recommendedTopicsToRevise": string[],
+  "previousComparison": string (honest comparison with previous session, or note that this is the baseline session),
+  "recommendation": string (2-3 sentence actionable readiness summary)
+}
+`.trim();
+
+  const raw = await generateStructuredJson(prompt);
+  const count = qaItems.length || 1;
+
+  const technicalKnowledgeScore = Math.round(
+    (qaItems.reduce(
+      (acc, q) =>
+        acc + ((q.feedback?.technicalCorrectness || 0) + (q.feedback?.conceptClarity || 0)) / 2,
+      0
+    ) /
+      count) *
+      10
+  );
+  const communicationScore = Math.round(
+    (qaItems.reduce(
+      (acc, q) =>
+        acc + ((q.feedback?.communicationClarity || 0) + (q.feedback?.answerStructure || 0)) / 2,
+      0
+    ) /
+      count) *
+      10
+  );
+  const completenessScore = Math.round(
+    (qaItems.reduce((acc, q) => acc + (q.feedback?.relevance || 0), 0) / count) * 10
+  );
+
+  const overallScore = Math.round(
+    qaItems.reduce((acc, q) => acc + (q.feedback?.overallScore || 0), 0) / count
+  );
+
+  return {
+    overallScore,
+    summary: {
+      strengths: normalizeStringArray(raw.strengths),
+      improvements: normalizeStringArray(raw.improvements),
+      technicalKnowledgeScore,
+      communicationScore,
+      completenessScore,
+      strongestAnswers: normalizeStringArray(raw.strongestAnswers),
+      weakestAnswers: normalizeStringArray(raw.weakestAnswers),
+      incorrectOrIncomplete: normalizeStringArray(raw.incorrectOrIncomplete),
+      recommendedTopicsToRevise: normalizeStringArray(raw.recommendedTopicsToRevise),
+      previousComparison: String(
+        raw.previousComparison ||
+          (previousSession
+            ? `Previous session scored ${previousSession.overallScore}%, current session scored ${overallScore}%.`
+            : 'Baseline voice interview completed; future sessions will compare progress against this score.')
+      ).trim(),
+      recommendation: String(
+        raw.recommendation || 'Review missing technical concepts and practice structured explanations.'
+      ).trim(),
+      breakdown: {
+        technicalAccuracy: technicalKnowledgeScore,
+        explanationQuality: Math.round(
+          (qaItems.reduce((acc, q) => acc + (q.feedback?.conceptClarity || 0), 0) / count) * 10
+        ),
+        communicationClarity: communicationScore,
+        completeness: completenessScore,
+      },
+    },
+  };
+}
+
+export async function generateReadinessGuidanceWithAI({
+  targetCompany,
+  jobRole,
+  scores,
+  assessmentCoverage,
+  metricsSnapshot,
+  weakTopics,
+  missingSkills,
+  userSkills,
+}) {
+  const prompt = `
+You are a senior engineering career coach and placement readiness advisor.
+Generate a personalized, actionable placement roadmap based strictly on the student's REAL database metrics below.
+
+Target:
+- Company: ${targetCompany || 'General Software Engineering'}
+- Role: ${jobRole}
+- Candidate Listed Skills: ${userSkills.join(', ') || 'None listed'}
+
+Real Metrics Snapshot:
+- DSA Score: ${scores.dsaScore}/100 (${metricsSnapshot.totalDsaSolved}/${metricsSnapshot.totalDsaCatalog} solved; Easy ${metricsSnapshot.easySolved}, Medium ${metricsSnapshot.mediumSolved}, Hard ${metricsSnapshot.hardSolved})
+- Technical Skills Score: ${assessmentCoverage.technicalAssessed ? `${scores.technicalSkillsScore}/100` : 'Not Assessed Yet (no technical interviews completed)'}
+- Resume Compatibility Estimate: ${assessmentCoverage.resumeAssessed ? `${scores.resumeScore}/100` : 'Not Assessed Yet (no PDF resume uploaded)'}
+- Communication Score: ${assessmentCoverage.communicationAssessed ? `${scores.communicationScore}/100` : 'Not Assessed Yet (no mock interviews completed)'}
+- Weakest DSA Topics: ${weakTopics.join(', ') || 'None yet'}
+- Missing Skills from Resume: ${missingSkills.join(', ') || 'None identified'}
+
+Return ONLY valid JSON:
+{
+  "strengths": string[] (2 to 4 honest strengths grounded in metrics above),
+  "weaknesses": string[] (2 to 4 clear gaps grounded in metrics above, mentioning unassessed areas if applicable),
+  "roadmap": [
+    {
+      "phase": "Phase 1" | "Phase 2" | "Phase 3",
+      "title": string,
+      "focusAreas": string[],
+      "targetOutcome": string
+    }
+  ],
+  "dailyTasks": [
+    {
+      "task": string,
+      "category": string ("DSA" | "Company Prep" | "Resume" | "Mock Interview" | "CS Fundamentals"),
+      "priority": "High" | "Medium" | "Low",
+      "estimatedMinutes": number
+    }
+  ],
+  "nextRecommendedAction": string (1 clear sentence on what the student should do right now)
+}
+`.trim();
+
+  const raw = await generateStructuredJson(prompt);
+
+  return {
+    strengths: normalizeStringArray(raw.strengths),
+    weaknesses: normalizeStringArray(raw.weaknesses),
+    roadmap: Array.isArray(raw.roadmap)
+      ? raw.roadmap
+          .filter((r) => r && r.title)
+          .map((r, idx) => ({
+            phase: String(r.phase || `Phase ${idx + 1}`).trim(),
+            title: String(r.title).trim(),
+            focusAreas: normalizeStringArray(r.focusAreas),
+            targetOutcome: String(r.targetOutcome || '').trim(),
+          }))
+      : [],
+    dailyTasks: Array.isArray(raw.dailyTasks)
+      ? raw.dailyTasks
+          .filter((t) => t && t.task)
+          .map((t) => ({
+            task: String(t.task).trim(),
+            category: String(t.category || 'General').trim(),
+            priority: ['High', 'Medium', 'Low'].includes(t.priority) ? t.priority : 'Medium',
+            estimatedMinutes: clampScore(t.estimatedMinutes || 30, 10, 180),
+          }))
+      : [],
+    nextRecommendedAction: String(
+      raw.nextRecommendedAction || 'Solve 2 pending medium DSA questions and complete a voice mock interview.'
+    ).trim(),
   };
 }

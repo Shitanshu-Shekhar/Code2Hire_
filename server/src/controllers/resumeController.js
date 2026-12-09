@@ -2,7 +2,10 @@ import ResumeAnalysis from '../models/ResumeAnalysis.js';
 import { ApiError } from '../utils/ApiError.js';
 import { asyncHandler } from '../utils/asyncHandler.js';
 import { extractTextFromPdfBuffer } from '../services/pdfService.js';
-import { analyzeResumeWithAI } from '../services/aiService.js';
+import {
+  analyzeResumeWithAI,
+  generateQuestionsFromResumeWithAI,
+} from '../services/aiService.js';
 import { recordCodingActivity } from '../services/activityService.js';
 
 export const analyzeResume = asyncHandler(async (req, res) => {
@@ -77,5 +80,29 @@ export const deleteResumeAnalysis = asyncHandler(async (req, res) => {
   res.status(200).json({
     success: true,
     message: 'Resume analysis deleted.',
+  });
+});
+
+export const generateResumeQuestions = asyncHandler(async (req, res) => {
+  const analysis = await ResumeAnalysis.findOne({
+    _id: req.params.id,
+    userId: req.user._id,
+  });
+
+  if (!analysis) {
+    throw new ApiError(404, 'Resume analysis report not found.');
+  }
+
+  const generatedQuestions = await generateQuestionsFromResumeWithAI({
+    resumeAnalysis: analysis,
+  });
+
+  analysis.generatedQuestions = generatedQuestions;
+  await analysis.save();
+
+  res.status(200).json({
+    success: true,
+    message: 'Personalized resume interview questions generated.',
+    data: { analysis },
   });
 });

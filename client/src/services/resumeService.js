@@ -8,5 +8,6 @@ export const resumeService = {
       headers: { 'Content-Type': 'multipart/form-data' },
       onUploadProgress,
     }),
+  generateQuestions: (id) => api.post(`/resume/${id}/questions`),
   deleteAnalysis: (id) => api.delete(`/resume/${id}`),
 };

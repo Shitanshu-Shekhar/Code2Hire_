@@ -22,6 +22,8 @@ import {
   PanelLeftOpen,
   ChevronDown,
   ExternalLink,
+  Mic,
+  Compass,
 } from 'lucide-react';
 import { Logo } from '../ui/Logo';
 import { ThemeToggle } from '../ui/ThemeToggle';
@@ -46,12 +48,14 @@ const NAV_GROUPS = [
     label: 'AI Preparation',
     items: [
       { to: '/resume-analyzer', label: 'Resume Analyzer', icon: FileSearch },
-      { to: '/mock-interview', label: 'Mock Interview', icon: MessageSquareCode },
+      { to: '/voice-interview', label: 'Voice Interview', icon: Mic },
+      { to: '/mock-interview', label: 'Text Mock Interview', icon: MessageSquareCode },
     ],
   },
   {
     label: 'Insights',
     items: [
+      { to: '/placement-readiness', label: 'Placement Readiness', icon: Compass },
       { to: '/analytics', label: 'Analytics', icon: BarChart3 },
       { to: '/bookmarks', label: 'Bookmarks', icon: Bookmark },
     ],

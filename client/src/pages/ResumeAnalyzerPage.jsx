@@ -1,10 +1,13 @@
 import { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import {
   AlertTriangle,
   CheckCircle2,
   Download,
   FileSearch,
   History,
+  Mic,
+  RefreshCw,
   Trash2,
   Upload,
 } from 'lucide-react';
@@ -63,6 +66,7 @@ function buildReportMarkdown(analysis) {
 
 export function ResumeAnalyzerPage() {
   const { notify } = useToast();
+  const navigate = useNavigate();
 
   const [file, setFile] = useState(null);
   const [dragging, setDragging] = useState(false);
@@ -71,6 +75,8 @@ export function ResumeAnalyzerPage() {
 
   const [submitting, setSubmitting] = useState(false);
   const [uploadProgress, setUploadProgress] = useState(0);
+  const [generatingQuestions, setGeneratingQuestions] = useState(false);
+  const [questionTab, setQuestionTab] = useState('projectBased');
   const [error, setError] = useState('');
 
   const [analyses, setAnalyses] = useState([]);
@@ -198,6 +204,22 @@ export function ResumeAnalyzerPage() {
     a.remove();
     URL.revokeObjectURL(url);
     notify('Analysis report downloaded.');
+  };
+
+  const handleGenerateResumeQuestions = async () => {
+    if (!selected) return;
+    setGeneratingQuestions(true);
+    try {
+      const res = await resumeService.generateQuestions(selected._id);
+      const updated = res.data.analysis;
+      setSelected(updated);
+      setAnalyses((prev) => prev.map((a) => (a._id === updated._id ? updated : a)));
+      notify('Personalized resume interview questions generated.');
+    } catch (err) {
+      notify(err.message || 'Could not generate resume questions.', 'error');
+    } finally {
+      setGeneratingQuestions(false);
+    }
   };
 
   return (
@@ -434,6 +456,139 @@ export function ResumeAnalyzerPage() {
                     {selected.scoreDisclaimer ||
                       'This is an AI-generated resume compatibility estimate, not an official employer ATS score.'}
                   </p>
+                </div>
+              </Card>
+
+              {/* Resume-to-Interview AI Section */}
+              <Card className="border-[#2563EB]/30 bg-gradient-to-br from-[#F6F8FF] to-white dark:from-[#161D38] dark:to-surface">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                  <div>
+                    <Badge variant="blue">Resume-to-Interview AI</Badge>
+                    <h3 className="text-sm font-semibold text-ink mt-2">
+                      Personalized Interview Questions from Your Resume
+                    </h3>
+                    <p className="text-xs text-ink-secondary mt-0.5">
+                      Tailored directly to your extracted projects, technologies, and key topics.
+                    </p>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-2 shrink-0">
+                    <Button
+                      size="sm"
+                      variant="secondary"
+                      loading={generatingQuestions}
+                      onClick={handleGenerateResumeQuestions}
+                    >
+                      <RefreshCw className="w-3.5 h-3.5" />
+                      Regenerate
+                    </Button>
+                    <Button
+                      size="sm"
+                      variant="brand"
+                      onClick={() => navigate(`/voice-interview?resumeId=${selected._id}`)}
+                    >
+                      <Mic className="w-3.5 h-3.5" />
+                      Start Voice Interview
+                    </Button>
+                  </div>
+                </div>
+
+                {/* Key Topics & Projects Extracted */}
+                {(selected.keyTopics?.length > 0 || selected.projects?.length > 0) && (
+                  <div className="mt-4 pt-4 border-t border-border space-y-3 text-xs">
+                    {selected.keyTopics?.length > 0 && (
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <span className="text-[11px] font-mono text-ink-muted mr-1">KEY TOPICS:</span>
+                        {selected.keyTopics.map((topic) => (
+                          <Badge key={topic} variant="neutral">
+                            {topic}
+                          </Badge>
+                        ))}
+                      </div>
+                    )}
+                    {selected.projects?.length > 0 && (
+                      <div className="grid sm:grid-cols-2 gap-2.5">
+                        {selected.projects.slice(0, 4).map((proj, idx) => (
+                          <div
+                            key={idx}
+                            className="p-3 rounded-lg border border-border bg-surface"
+                          >
+                            <p className="font-semibold text-ink">{proj.name}</p>
+                            {proj.techStack?.length > 0 && (
+                              <p className="text-[11px] font-mono text-[#2563EB] dark:text-blue-400 mt-0.5">
+                                {proj.techStack.join(' · ')}
+                              </p>
+                            )}
+                            {proj.summary && (
+                              <p className="text-ink-secondary mt-1 line-clamp-2">{proj.summary}</p>
+                            )}
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                )}
+
+                {/* Categorized Question Tabs */}
+                <div className="mt-4 pt-4 border-t border-border space-y-3">
+                  <div className="flex flex-wrap gap-1.5">
+                    {[
+                      { id: 'projectBased', label: 'Project-based' },
+                      { id: 'technical', label: 'Technical' },
+                      { id: 'programming', label: 'Programming' },
+                      { id: 'hr', label: 'HR' },
+                    ].map((tab) => {
+                      const count = selected.generatedQuestions?.[tab.id]?.length || 0;
+                      return (
+                        <button
+                          key={tab.id}
+                          type="button"
+                          onClick={() => setQuestionTab(tab.id)}
+                          className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors ${
+                            questionTab === tab.id
+                              ? 'bg-[#2563EB] text-white border-transparent'
+                              : 'bg-surface text-ink-secondary border-border hover:text-ink'
+                          }`}
+                        >
+                          {tab.label} ({count})
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  <div className="space-y-2">
+                    {(selected.generatedQuestions?.[questionTab] || []).length > 0 ? (
+                      selected.generatedQuestions[questionTab].map((qItem, idx) => (
+                        <div
+                          key={idx}
+                          className="p-3 rounded-lg border border-border bg-surface text-xs space-y-1"
+                        >
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="font-semibold text-ink">{qItem.question}</span>
+                            {qItem.focusTopic && (
+                              <Badge variant="neutral" className="shrink-0">
+                                {qItem.focusTopic}
+                              </Badge>
+                            )}
+                          </div>
+                          {qItem.reason && (
+                            <p className="text-[11px] text-ink-muted">{qItem.reason}</p>
+                          )}
+                        </div>
+                      ))
+                    ) : (
+                      <div className="p-4 rounded-lg border border-dashed border-border text-xs text-ink-muted flex items-center justify-between">
+                        <span>No questions generated for this category yet.</span>
+                        <Button
+                          size="sm"
+                          variant="secondary"
+                          loading={generatingQuestions}
+                          onClick={handleGenerateResumeQuestions}
+                        >
+                          Generate Questions
+                        </Button>
+                      </div>
+                    )}
+                  </div>
                 </div>
               </Card>
 

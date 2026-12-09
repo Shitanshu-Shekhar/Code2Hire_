@@ -4,6 +4,7 @@ import {
   listResumeAnalyses,
   getResumeAnalysis,
   deleteResumeAnalysis,
+  generateResumeQuestions,
 } from '../controllers/resumeController.js';
 import { analyzeResumeValidator, resumeIdValidator } from '../validators/resumeValidator.js';
 import { validateRequest } from '../middleware/validate.js';
@@ -23,6 +24,14 @@ router.post(
   analyzeResumeValidator,
   validateRequest,
   analyzeResume
+);
+router.post(
+  '/:id/questions',
+  protect,
+  aiLimiter,
+  resumeIdValidator,
+  validateRequest,
+  generateResumeQuestions
 );
 router.delete('/:id', protect, resumeIdValidator, validateRequest, deleteResumeAnalysis);
 

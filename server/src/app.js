@@ -17,6 +17,7 @@ import interviewRoutes from './routes/interviewRoutes.js';
 import contestRoutes from './routes/contestRoutes.js';
 import bookmarkRoutes from './routes/bookmarkRoutes.js';
 import searchRoutes from './routes/searchRoutes.js';
+import readinessRoutes from './routes/readinessRoutes.js';
 
 const app = express();
 
@@ -72,6 +73,7 @@ app.use('/api/interviews', interviewRoutes);
 app.use('/api/contests', contestRoutes);
 app.use('/api/bookmarks', bookmarkRoutes);
 app.use('/api/search', searchRoutes);
+app.use('/api/readiness', readinessRoutes);
 
 app.use(notFoundHandler);
 app.use(errorHandler);
