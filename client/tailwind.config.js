@@ -27,6 +27,7 @@ export default {
           DEFAULT: 'var(--accent)',
           hover: 'var(--accent-hover)',
           subtle: 'var(--accent-subtle)',
+          border: 'var(--accent-border)',
         },
       },
     },

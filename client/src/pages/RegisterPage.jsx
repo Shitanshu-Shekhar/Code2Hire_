@@ -53,7 +53,7 @@ export function RegisterPage() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-gradient-to-b from-[#F4F6FF] to-white dark:from-[#121628] dark:to-[#0f1117]">
+    <div className="min-h-screen flex flex-col bg-surface-secondary">
       <header className="h-16 px-4 sm:px-6 flex items-center justify-between border-b border-border bg-surface/90 backdrop-blur-md">
         <Link to="/">
           <Logo size="sm" />
@@ -72,7 +72,7 @@ export function RegisterPage() {
             </p>
           </div>
 
-          <Card className="shadow-sm rounded-2xl p-6">
+          <Card className="p-6">
             <form onSubmit={handleSubmit} className="space-y-4">
               {error && (
                 <div
@@ -161,7 +161,7 @@ export function RegisterPage() {
 
           <p className="text-center text-xs text-ink-secondary">
             Already have an account?{' '}
-            <Link to="/login" className="font-semibold text-[#2563EB] dark:text-blue-400 hover:underline underline-offset-4">
+            <Link to="/login" className="font-semibold text-accent hover:underline underline-offset-4">
               Sign in
             </Link>
           </p>

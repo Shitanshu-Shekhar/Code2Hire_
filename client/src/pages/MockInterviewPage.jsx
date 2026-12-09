@@ -462,11 +462,11 @@ export function MockInterviewPage() {
               {activeSession.status === 'in_progress' && currentQuestion && (
                 <Card className="border-border-strong">
                   <div className="space-y-4">
-                    <div className="rounded-xl bg-[#090F2C] text-white p-4 border border-[#1B2452]">
-                      <span className="inline-block px-2 py-0.5 rounded bg-blue-500/20 text-blue-300 text-[11px] font-mono font-semibold">
+                    <div className="rounded-lg bg-surface-secondary text-ink p-4 border border-accent-border">
+                      <span className="inline-block px-2 py-0.5 rounded bg-accent-subtle text-accent border border-accent-border text-[11px] font-mono font-semibold">
                         QUESTION {currentQuestion.questionNumber} OF {activeSession.totalQuestions}
                       </span>
-                      <h3 className="text-base font-semibold text-white mt-2 leading-snug">
+                      <h3 className="text-base font-semibold text-ink mt-2 leading-snug">
                         {currentQuestion.questionText}
                       </h3>
                     </div>

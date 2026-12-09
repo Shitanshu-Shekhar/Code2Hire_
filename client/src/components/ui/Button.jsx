@@ -3,9 +3,9 @@ import { Loader2 } from 'lucide-react';
 
 const VARIANTS = {
   primary:
-    'bg-[#0B112B] text-white hover:bg-[#141E4A] dark:bg-[#2563EB] dark:text-white dark:hover:bg-[#1D4ED8] border border-transparent shadow-sm',
+    'bg-accent text-white hover:bg-accent-hover border border-transparent shadow-sm',
   brand:
-    'bg-[#2563EB] text-white hover:bg-[#1D4ED8] shadow-sm border border-transparent',
+    'bg-accent text-white hover:bg-accent-hover shadow-sm border border-transparent',
   secondary:
     'bg-surface text-ink border border-border hover:bg-surface-secondary dark:hover:bg-surface-tertiary',
   ghost: 'bg-transparent text-ink-secondary hover:text-ink hover:bg-surface-tertiary border border-transparent',

@@ -81,11 +81,11 @@ export function CompaniesPage() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {companies.map((company) => (
             <Link key={company._id} to={`/companies/${company.slug}`} className="group block">
-              <Card className="h-full flex flex-col justify-between hover:border-[#2563EB]/40 transition-colors">
+              <Card className="h-full flex flex-col justify-between hover:border-accent-border transition-colors">
                 <div>
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex items-center gap-2.5">
-                      <div className="w-9 h-9 rounded-xl bg-[#EEF2FF] dark:bg-surface-tertiary text-[#2563EB] dark:text-blue-400 flex items-center justify-center">
+                      <div className="w-9 h-9 rounded-lg bg-accent-subtle border border-accent-border text-accent flex items-center justify-center">
                         <Building2 className="w-4 h-4" />
                       </div>
                       <div>

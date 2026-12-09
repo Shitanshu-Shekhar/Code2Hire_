@@ -15,7 +15,7 @@ export const Input = forwardRef(function Input(
       <input
         ref={ref}
         id={inputId}
-        className={`w-full h-9 px-3 text-sm bg-surface text-ink border border-border rounded-md placeholder:text-ink-muted focus:outline-none focus:border-slate-500 dark:focus:border-zinc-400 transition-colors disabled:opacity-60 ${
+        className={`w-full h-9 px-3 text-sm bg-surface text-ink border border-border rounded-md placeholder:text-ink-muted focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent/20 transition-colors disabled:opacity-60 ${
           error ? 'border-red-500 focus:border-red-500' : ''
         } ${className}`}
         {...props}

@@ -260,7 +260,7 @@ export function ResumeAnalyzerPage() {
                   onDrop={handleDrop}
                   className={`flex flex-col items-center justify-center p-5 border border-dashed rounded-md cursor-pointer transition-colors text-center ${
                     dragging
-                      ? 'border-indigo-500 bg-indigo-500/5'
+                      ? 'border-accent bg-accent-subtle'
                       : 'border-border-strong bg-surface-secondary/50 hover:bg-surface-secondary'
                   }`}
                 >
@@ -292,7 +292,7 @@ export function ResumeAnalyzerPage() {
                     </span>
                     <span>{uploadProgress}%</span>
                   </div>
-                  <ProgressBar value={uploadProgress} barClassName="bg-indigo-500" />
+                  <ProgressBar value={uploadProgress} />
                 </div>
               )}
 
@@ -460,7 +460,7 @@ export function ResumeAnalyzerPage() {
               </Card>
 
               {/* Resume-to-Interview AI Section */}
-              <Card className="border-[#2563EB]/30 bg-gradient-to-br from-[#F6F8FF] to-white dark:from-[#161D38] dark:to-surface">
+              <Card className="border-accent-border bg-surface">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <div>
                     <Badge variant="blue">Resume-to-Interview AI</Badge>
@@ -514,7 +514,7 @@ export function ResumeAnalyzerPage() {
                           >
                             <p className="font-semibold text-ink">{proj.name}</p>
                             {proj.techStack?.length > 0 && (
-                              <p className="text-[11px] font-mono text-[#2563EB] dark:text-blue-400 mt-0.5">
+                              <p className="text-[11px] font-mono text-accent mt-0.5">
                                 {proj.techStack.join(' · ')}
                               </p>
                             )}
@@ -545,7 +545,7 @@ export function ResumeAnalyzerPage() {
                           onClick={() => setQuestionTab(tab.id)}
                           className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors ${
                             questionTab === tab.id
-                              ? 'bg-[#2563EB] text-white border-transparent'
+                              ? 'bg-accent text-white border-transparent'
                               : 'bg-surface text-ink-secondary border-border hover:text-ink'
                           }`}
                         >

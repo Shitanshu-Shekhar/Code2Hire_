@@ -15,7 +15,7 @@ export const Select = forwardRef(function Select(
       <select
         ref={ref}
         id={selectId}
-        className={`w-full h-9 px-3 text-sm bg-surface text-ink border border-border rounded-md focus:outline-none focus:border-slate-500 dark:focus:border-zinc-400 transition-colors ${
+        className={`w-full h-9 px-3 text-sm bg-surface text-ink border border-border rounded-md focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent/20 transition-colors ${
           error ? 'border-red-500' : ''
         } ${className}`}
         {...props}

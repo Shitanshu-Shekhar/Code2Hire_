@@ -174,11 +174,11 @@ export function LandingPage() {
       <PublicNavbar />
 
       <main className="flex-1">
-        {/* 1. Hero Section — Clean White & Soft Lavender Canvas */}
-        <section className="relative overflow-hidden border-b border-border bg-gradient-to-b from-[#F3F5FF] via-[#F9FAFF] to-white dark:from-[#121628] dark:via-[#0f1117] dark:to-[#0f1117]">
+        {/* 1. Hero Section — Clean White Canvas */}
+        <section className="relative overflow-hidden border-b border-border bg-surface">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-16 pb-20 lg:pt-24 lg:pb-24">
             <div className="max-w-3xl mx-auto text-center space-y-6">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-indigo-200/80 bg-white/90 dark:bg-surface-secondary dark:border-border text-xs font-medium text-[#2563EB] dark:text-blue-400 shadow-sm">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-accent-border bg-accent-subtle text-xs font-medium text-accent">
                 <Sparkles className="w-3.5 h-3.5" />
                 <span>AI-Powered Placement Preparation Platform</span>
               </div>
@@ -194,13 +194,13 @@ export function LandingPage() {
 
               <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
                 <Link to="/register">
-                  <Button variant="brand" size="lg" className="rounded-full px-6">
+                  <Button variant="brand" size="lg" className="rounded-lg px-6">
                     Get Started
                     <ArrowRight className="w-4 h-4" />
                   </Button>
                 </Link>
                 <a href="#inside-app">
-                  <Button variant="secondary" size="lg" className="rounded-full px-6">
+                  <Button variant="secondary" size="lg" className="rounded-lg px-6">
                     Explore Features
                   </Button>
                 </a>
@@ -208,27 +208,27 @@ export function LandingPage() {
 
               <div className="pt-3 flex flex-wrap items-center justify-center gap-6 text-xs text-ink-muted">
                 <span className="inline-flex items-center gap-1.5">
-                  <ShieldCheck className="w-3.5 h-3.5 text-[#2563EB]" />
+                  <ShieldCheck className="w-3.5 h-3.5 text-accent" />
                   Private JWT-secured student accounts
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-[#2563EB]" />
+                  <CheckCircle2 className="w-3.5 h-3.5 text-accent" />
                   90 curated LeetCode problems
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-[#2563EB]" />
+                  <CheckCircle2 className="w-3.5 h-3.5 text-accent" />
                   Real MongoDB analytics
                 </span>
               </div>
             </div>
 
             {/* Hero Product Window Mockup */}
-            <div className="mt-14 max-w-5xl mx-auto rounded-2xl border border-border bg-white dark:bg-surface-secondary shadow-xl overflow-hidden">
-              <div className="px-4 py-3 border-b border-border bg-[#F8F9FF] dark:bg-surface flex items-center justify-between">
+            <div className="mt-14 max-w-5xl mx-auto rounded-lg border border-border bg-surface shadow-sm overflow-hidden">
+              <div className="px-4 py-3 border-b border-border bg-surface-secondary flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <span className="w-2.5 h-2.5 rounded-full bg-slate-300 dark:bg-zinc-600" />
-                  <span className="w-2.5 h-2.5 rounded-full bg-slate-300 dark:bg-zinc-600" />
-                  <span className="w-2.5 h-2.5 rounded-full bg-slate-300 dark:bg-zinc-600" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-slate-300 dark:bg-slate-600" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-slate-300 dark:bg-slate-600" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-slate-300 dark:bg-slate-600" />
                   <span className="ml-2 text-xs font-mono text-ink-muted">
                     code2hire.app / dashboard
                   </span>
@@ -238,7 +238,7 @@ export function LandingPage() {
 
               <div className="grid grid-cols-1 md:grid-cols-12">
                 {/* Mini Sidebar Preview */}
-                <div className="hidden md:block md:col-span-3 border-r border-border p-4 bg-[#FAFBFD] dark:bg-surface space-y-4 text-xs">
+                <div className="hidden md:block md:col-span-3 border-r border-border p-4 bg-surface space-y-4 text-xs">
                   <div className="space-y-1">
                     <p className="text-[10px] font-semibold uppercase tracking-wider text-ink-muted px-2">
                       Workspace
@@ -248,7 +248,7 @@ export function LandingPage() {
                         key={item}
                         className={`px-2.5 py-1.5 rounded-md font-medium ${
                           idx === 0
-                            ? 'bg-[#EEF2FF] text-[#2563EB] dark:bg-surface-tertiary dark:text-ink'
+                            ? 'bg-accent-subtle text-accent border border-accent-border'
                             : 'text-ink-secondary'
                         }`}
                       >
@@ -260,7 +260,7 @@ export function LandingPage() {
                     <p className="text-[10px] font-semibold uppercase tracking-wider text-ink-muted px-2">
                       AI Preparation
                     </p>
-                    {['Resume Analyzer', 'Mock Interview'].map((item) => (
+                    {['Resume Analyzer', 'Voice Interview', 'Mock Interview'].map((item) => (
                       <div key={item} className="px-2.5 py-1.5 rounded-md text-ink-secondary">
                         {item}
                       </div>
@@ -269,7 +269,7 @@ export function LandingPage() {
                 </div>
 
                 {/* Main Snapshot */}
-                <div className="md:col-span-9 p-5 sm:p-6 space-y-5 bg-surface">
+                <div className="md:col-span-9 p-5 sm:p-6 space-y-5 bg-surface-secondary/50">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div>
                       <p className="text-sm font-semibold text-ink">Student Placement Overview</p>
@@ -281,19 +281,19 @@ export function LandingPage() {
                   </div>
 
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                    <div className="p-3.5 rounded-lg border border-border bg-[#F8FAFF] dark:bg-surface-secondary">
+                    <div className="p-3.5 rounded-lg border border-border bg-surface">
                       <p className="text-[11px] text-ink-muted">Problems Solved</p>
                       <p className="text-lg font-semibold font-mono text-ink mt-1">0 / 90</p>
                     </div>
-                    <div className="p-3.5 rounded-lg border border-border bg-[#F8FAFF] dark:bg-surface-secondary">
+                    <div className="p-3.5 rounded-lg border border-border bg-surface">
                       <p className="text-[11px] text-ink-muted">Current Streak</p>
                       <p className="text-lg font-semibold font-mono text-ink mt-1">0 days</p>
                     </div>
-                    <div className="p-3.5 rounded-lg border border-border bg-[#F8FAFF] dark:bg-surface-secondary">
+                    <div className="p-3.5 rounded-lg border border-border bg-surface">
                       <p className="text-[11px] text-ink-muted">Company Tracks</p>
                       <p className="text-lg font-semibold font-mono text-ink mt-1">8 Ready</p>
                     </div>
-                    <div className="p-3.5 rounded-lg border border-border bg-[#F8FAFF] dark:bg-surface-secondary">
+                    <div className="p-3.5 rounded-lg border border-border bg-surface">
                       <p className="text-[11px] text-ink-muted">AI Modules</p>
                       <p className="text-lg font-semibold font-mono text-ink mt-1">Gemini</p>
                     </div>
@@ -304,11 +304,11 @@ export function LandingPage() {
           </div>
         </section>
 
-        {/* 2. Features Section — Crisp White */}
-        <section id="features" className="border-b border-border bg-surface">
+        {/* 2. Features Section — Light Grey Subtle Contrast */}
+        <section id="features" className="border-b border-border bg-surface-secondary">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 py-20 lg:py-24">
             <div className="max-w-2xl mb-12">
-              <p className="text-xs font-semibold uppercase tracking-widest text-[#2563EB] dark:text-blue-400">
+              <p className="text-xs font-semibold uppercase tracking-widest text-accent">
                 Core Features
               </p>
               <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-ink mt-2">
@@ -326,9 +326,9 @@ export function LandingPage() {
                 return (
                   <div
                     key={feature.title}
-                    className="p-6 rounded-2xl border border-border bg-[#FAFBFD] dark:bg-surface-secondary hover:border-[#2563EB]/40 transition-colors"
+                    className="p-6 rounded-lg border border-border bg-surface hover:border-accent-border transition-colors shadow-[0_1px_2px_rgba(15,23,42,0.02)]"
                   >
-                    <div className="w-10 h-10 rounded-xl bg-[#EEF2FF] dark:bg-surface-tertiary text-[#2563EB] dark:text-blue-400 flex items-center justify-center mb-4">
+                    <div className="w-10 h-10 rounded-lg bg-accent-subtle border border-accent-border text-accent flex items-center justify-center mb-4">
                       <Icon className="w-5 h-5" />
                     </div>
                     <h3 className="text-sm font-semibold text-ink">{feature.title}</h3>
@@ -342,40 +342,43 @@ export function LandingPage() {
           </div>
         </section>
 
-        {/* 3. Deep Navy Blue "How It Works" Section (Matching Reference Recording) */}
+        {/* 3. Clean Light "How It Works" Section */}
         <section
           id="how-it-works"
-          className="relative overflow-hidden bg-[#090F2C] text-white border-b border-[#1A234E]"
+          className="relative overflow-hidden bg-surface text-ink border-b border-border"
         >
           <div className="max-w-6xl mx-auto px-4 sm:px-6 py-20 lg:py-24">
             <div className="max-w-2xl mb-14">
-              <p className="text-xs font-semibold uppercase tracking-widest text-blue-400">
+              <p className="text-xs font-semibold uppercase tracking-widest text-accent">
                 How It Works
               </p>
-              <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-white mt-3 leading-tight">
+              <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-ink mt-3 leading-tight">
                 Students don&apos;t just practice.
                 <br />
                 They get interview-ready.
               </h2>
-              <p className="text-sm text-slate-300 mt-4 leading-relaxed">
+              <p className="text-sm text-ink-secondary mt-4 leading-relaxed">
                 From an empty profile to confident technical rounds—here is the exact workflow
                 students follow inside Code2Hire.
               </p>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
               {WORKFLOW_STEPS.map((item) => {
                 const Icon = item.icon;
                 return (
-                  <div key={item.step} className="space-y-3.5">
-                    <div className="w-11 h-11 rounded-xl border border-white/15 bg-white/5 flex items-center justify-center text-blue-300">
+                  <div
+                    key={item.step}
+                    className="p-5 rounded-lg border border-border bg-surface-secondary/60 space-y-3"
+                  >
+                    <div className="w-10 h-10 rounded-lg border border-accent-border bg-accent-subtle flex items-center justify-center text-accent">
                       <Icon className="w-5 h-5" />
                     </div>
-                    <p className="text-[11px] font-mono font-semibold tracking-wider text-blue-400">
+                    <p className="text-[11px] font-mono font-semibold tracking-wider text-accent">
                       {item.step}
                     </p>
-                    <h3 className="text-sm font-semibold text-white">{item.title}</h3>
-                    <p className="text-xs text-slate-300/90 leading-relaxed">{item.description}</p>
+                    <h3 className="text-sm font-semibold text-ink">{item.title}</h3>
+                    <p className="text-xs text-ink-secondary leading-relaxed">{item.description}</p>
                   </div>
                 );
               })}
@@ -383,14 +386,14 @@ export function LandingPage() {
           </div>
         </section>
 
-        {/* 4. "Inside the App" Interactive Product Showcase (Soft Lavender Canvas) */}
+        {/* 4. "Inside the App" Interactive Product Showcase */}
         <section
           id="inside-app"
-          className="border-b border-border bg-[#F5F7FF] dark:bg-[#121624]"
+          className="border-b border-border bg-surface-secondary"
         >
           <div className="max-w-6xl mx-auto px-4 sm:px-6 py-20 lg:py-24">
             <div className="text-center max-w-2xl mx-auto mb-10">
-              <p className="text-xs font-semibold uppercase tracking-widest text-[#2563EB] dark:text-blue-400">
+              <p className="text-xs font-semibold uppercase tracking-widest text-accent">
                 Inside the App
               </p>
               <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-ink mt-2">
@@ -401,16 +404,16 @@ export function LandingPage() {
               </p>
 
               {/* Pill Tab Switcher */}
-              <div className="mt-7 inline-flex flex-wrap items-center justify-center gap-1 p-1.5 rounded-full bg-white dark:bg-surface border border-border shadow-sm">
+              <div className="mt-7 inline-flex flex-wrap items-center justify-center gap-1 p-1.5 rounded-lg bg-surface border border-border shadow-sm">
                 {INSIDE_TABS.map((tab) => (
                   <button
                     key={tab.id}
                     type="button"
                     onClick={() => setActiveScreen(tab.id)}
-                    className={`px-4 py-1.5 text-xs font-medium rounded-full transition-colors ${
+                    className={`px-4 py-1.5 text-xs font-medium rounded-md transition-colors ${
                       activeScreen === tab.id
-                        ? 'bg-[#2563EB] text-white shadow-sm'
-                        : 'text-ink-secondary hover:text-ink'
+                        ? 'bg-accent text-white shadow-sm'
+                        : 'text-ink-secondary hover:text-ink hover:bg-surface-secondary'
                     }`}
                   >
                     {tab.label}
@@ -420,12 +423,12 @@ export function LandingPage() {
             </div>
 
             {/* Interactive Mockup Frame */}
-            <div className="max-w-3xl mx-auto rounded-2xl border border-border bg-white dark:bg-surface shadow-xl overflow-hidden">
-              <div className="px-5 py-3 border-b border-border bg-[#FAFBFD] dark:bg-surface-secondary flex items-center justify-between text-xs">
+            <div className="max-w-3xl mx-auto rounded-lg border border-border bg-surface shadow-sm overflow-hidden">
+              <div className="px-5 py-3 border-b border-border bg-surface-secondary flex items-center justify-between text-xs">
                 <span className="font-mono text-ink-muted">
                   code2hire / {activeScreen}
                 </span>
-                <span className="text-[11px] text-[#2563EB] dark:text-blue-400 font-medium">
+                <span className="text-[11px] text-accent font-medium">
                   Interactive Preview
                 </span>
               </div>
@@ -453,19 +456,19 @@ export function LandingPage() {
                       ].map((stat) => (
                         <div
                           key={stat.label}
-                          className="p-3.5 rounded-xl border border-border bg-[#F7F9FF] dark:bg-surface-secondary"
+                          className="p-3.5 rounded-lg border border-border bg-surface-secondary"
                         >
                           <p className="text-[11px] text-ink-muted">{stat.label}</p>
                           <p className="text-base font-bold font-mono text-ink mt-1">{stat.value}</p>
                         </div>
                       ))}
                     </div>
-                    <div className="p-4 rounded-xl border border-border bg-surface-secondary/50 space-y-2 text-xs">
+                    <div className="p-4 rounded-lg border border-border bg-surface-secondary space-y-2 text-xs">
                       <div className="flex items-center justify-between">
                         <span className="font-semibold text-ink">Continue Learning · Wissen Technology</span>
                         <span className="font-mono text-ink-muted">60%</span>
                       </div>
-                      <ProgressBar value={60} barClassName="bg-[#2563EB]" />
+                      <ProgressBar value={60} />
                     </div>
                   </div>
                 )}
@@ -483,9 +486,8 @@ export function LandingPage() {
                     <ProgressBar
                       value={solvedPreviewCount}
                       max={dsaRows.length}
-                      barClassName="bg-[#2563EB]"
                     />
-                    <div className="border border-border rounded-xl divide-y divide-border text-xs">
+                    <div className="border border-border rounded-lg divide-y divide-border text-xs">
                       {dsaRows.map((row) => (
                         <button
                           key={row.title}
@@ -535,9 +537,8 @@ export function LandingPage() {
                     <ProgressBar
                       value={checklistDoneCount}
                       max={checklist.length}
-                      barClassName="bg-[#2563EB]"
                     />
-                    <div className="border border-border rounded-xl divide-y divide-border text-xs">
+                    <div className="border border-border rounded-lg divide-y divide-border text-xs">
                       {checklist.map((item) => (
                         <button
                           key={item.id}
@@ -581,9 +582,9 @@ export function LandingPage() {
                       </div>
                       <Badge variant="blue">82 / 100</Badge>
                     </div>
-                    <ProgressBar value={82} barClassName="bg-[#2563EB]" />
+                    <ProgressBar value={82} />
                     <div className="grid sm:grid-cols-2 gap-3">
-                      <div className="p-3.5 rounded-xl border border-border bg-surface-secondary/60 space-y-2">
+                      <div className="p-3.5 rounded-lg border border-border bg-surface-secondary space-y-2">
                         <p className="font-semibold text-ink">Skills Detected</p>
                         <div className="flex flex-wrap gap-1.5">
                           {['Java', 'React.js', 'Node.js', 'Express', 'MongoDB', 'SQL'].map(
@@ -595,7 +596,7 @@ export function LandingPage() {
                           )}
                         </div>
                       </div>
-                      <div className="p-3.5 rounded-xl border border-border bg-surface-secondary/60 space-y-2">
+                      <div className="p-3.5 rounded-lg border border-border bg-surface-secondary space-y-2">
                         <p className="font-semibold text-ink">Suggested Keywords</p>
                         <div className="flex flex-wrap gap-1.5">
                           {['Unit Testing', 'System Design', 'Redis'].map((skill) => (
@@ -622,8 +623,8 @@ export function LandingPage() {
                       </div>
                       <Badge variant="green">85% Score</Badge>
                     </div>
-                    <div className="p-3.5 rounded-xl border border-border bg-[#F7F9FF] dark:bg-surface-secondary">
-                      <p className="font-mono text-[11px] text-[#2563EB] dark:text-blue-400">
+                    <div className="p-3.5 rounded-lg border border-border bg-surface-secondary">
+                      <p className="font-mono text-[11px] text-accent">
                         QUESTION 1 OF 5
                       </p>
                       <p className="font-medium text-ink mt-1">
@@ -644,11 +645,11 @@ export function LandingPage() {
           </div>
         </section>
 
-        {/* 5. "Why Code2Hire" Editorial Story + Placement Pillars (Clean White) */}
+        {/* 5. "Why Code2Hire" Editorial Story + Placement Pillars */}
         <section id="why-code2hire" className="border-b border-border bg-surface">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 py-20 lg:py-24">
             <div className="max-w-3xl mx-auto text-center space-y-4">
-              <p className="text-xs font-semibold uppercase tracking-widest text-[#2563EB] dark:text-blue-400">
+              <p className="text-xs font-semibold uppercase tracking-widest text-accent">
                 Why Code2Hire
               </p>
               <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-ink">
@@ -666,10 +667,10 @@ export function LandingPage() {
               {READINESS_PILLARS.map((pillar) => (
                 <div
                   key={pillar.title}
-                  className="p-6 rounded-2xl border border-border bg-[#FAFBFD] dark:bg-surface-secondary flex flex-col justify-between"
+                  className="p-6 rounded-lg border border-border bg-surface-secondary/70 flex flex-col justify-between"
                 >
                   <div>
-                    <p className="text-[11px] font-mono font-semibold text-[#2563EB] dark:text-blue-400">
+                    <p className="text-[11px] font-mono font-semibold text-accent">
                       {pillar.tag}
                     </p>
                     <h3 className="text-base font-semibold text-ink mt-2">{pillar.title}</h3>
@@ -686,34 +687,30 @@ export function LandingPage() {
           </div>
         </section>
 
-        {/* 6. Deep Navy Rounded CTA Card + Quick Start Form (Matching 00:04-00:06 in Recording) */}
-        <section className="bg-gradient-to-b from-white to-[#F5F7FF] dark:from-[#0f1117] dark:to-[#111524] py-20 lg:py-24">
-          <div className="max-w-5xl mx-auto px-4 sm:px-6 space-y-16">
-            {/* Deep Navy Rounded CTA Banner */}
-            <div className="rounded-3xl bg-gradient-to-br from-[#0D153A] via-[#090F2C] to-[#172357] text-white px-6 py-14 sm:px-12 sm:py-16 text-center shadow-xl border border-[#23306B]">
-              <p className="text-xs font-semibold uppercase tracking-widest text-blue-300">
+        {/* 6. Clean Blue + White CTA Card + Quick Start Form */}
+        <section className="bg-surface-secondary py-20 lg:py-24">
+          <div className="max-w-5xl mx-auto px-4 sm:px-6 space-y-12">
+            {/* Clean Light Blue Highlighted CTA Banner */}
+            <div className="rounded-xl border border-accent-border bg-surface px-6 py-12 sm:px-12 sm:py-14 text-center shadow-sm">
+              <p className="text-xs font-semibold uppercase tracking-widest text-accent">
                 Get Started
               </p>
-              <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-white mt-3 max-w-xl mx-auto leading-tight">
+              <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-ink mt-3 max-w-xl mx-auto leading-tight">
                 Ready to step into your next software interview?
               </h2>
-              <p className="text-sm text-slate-300 mt-3 max-w-lg mx-auto">
+              <p className="text-sm text-ink-secondary mt-3 max-w-lg mx-auto">
                 Create your private student workspace in seconds and start tracking real progress
                 across DSA, companies, resumes, and mock interviews.
               </p>
               <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
                 <Link to="/register">
-                  <Button variant="brand" size="lg" className="rounded-full px-7">
+                  <Button variant="brand" size="lg" className="rounded-lg px-7">
                     Create Free Account
                     <ArrowRight className="w-4 h-4" />
                   </Button>
                 </Link>
                 <Link to="/login">
-                  <Button
-                    variant="secondary"
-                    size="lg"
-                    className="rounded-full px-6 bg-white/10 text-white border-white/20 hover:bg-white/20"
-                  >
+                  <Button variant="secondary" size="lg" className="rounded-lg px-6">
                     Sign In
                   </Button>
                 </Link>
@@ -721,9 +718,9 @@ export function LandingPage() {
             </div>
 
             {/* Bottom Split Section — Pre-fill Onboarding & Launch */}
-            <div className="grid md:grid-cols-12 gap-8 items-center rounded-2xl border border-border bg-white dark:bg-surface-secondary p-7 sm:p-10 shadow-sm">
+            <div className="grid md:grid-cols-12 gap-8 items-center rounded-xl border border-border bg-surface p-7 sm:p-10 shadow-sm">
               <div className="md:col-span-5 space-y-3">
-                <p className="text-xs font-semibold uppercase tracking-widest text-[#2563EB] dark:text-blue-400">
+                <p className="text-xs font-semibold uppercase tracking-widest text-accent">
                   Start Your Track
                 </p>
                 <h3 className="text-2xl font-bold tracking-tight text-ink">
@@ -735,17 +732,17 @@ export function LandingPage() {
                 </p>
                 <div className="pt-2 space-y-2 text-xs text-ink-muted">
                   <p className="inline-flex items-center gap-2">
-                    <Target className="w-3.5 h-3.5 text-[#2563EB]" />
+                    <Target className="w-3.5 h-3.5 text-accent" />
                     Tailored for SDE Intern, Full-Stack &amp; Backend drives
                   </p>
                   <br />
                   <p className="inline-flex items-center gap-2">
-                    <Compass className="w-3.5 h-3.5 text-[#2563EB]" />
+                    <Compass className="w-3.5 h-3.5 text-accent" />
                     Zero synthetic metrics—100% real personal progress
                   </p>
                   <br />
                   <p className="inline-flex items-center gap-2">
-                    <Layers className="w-3.5 h-3.5 text-[#2563EB]" />
+                    <Layers className="w-3.5 h-3.5 text-accent" />
                     Includes Wissen Technology, Amazon, Microsoft &amp; Google tracks
                   </p>
                 </div>
@@ -763,7 +760,7 @@ export function LandingPage() {
                       placeholder="Shitanshu Shekhar"
                       value={starterName}
                       onChange={(e) => setStarterName(e.target.value)}
-                      className="w-full h-10 px-3 text-sm bg-surface text-ink border border-border rounded-lg focus:outline-none focus:border-[#2563EB]"
+                      className="w-full h-10 px-3 text-sm bg-surface text-ink border border-border rounded-lg focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent/20"
                     />
                   </div>
                   <div>
@@ -776,7 +773,7 @@ export function LandingPage() {
                       placeholder="you@college.edu"
                       value={starterEmail}
                       onChange={(e) => setStarterEmail(e.target.value)}
-                      className="w-full h-10 px-3 text-sm bg-surface text-ink border border-border rounded-lg focus:outline-none focus:border-[#2563EB]"
+                      className="w-full h-10 px-3 text-sm bg-surface text-ink border border-border rounded-lg focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent/20"
                     />
                   </div>
                 </div>
@@ -791,7 +788,7 @@ export function LandingPage() {
                     placeholder="Software Engineer"
                     value={starterRole}
                     onChange={(e) => setStarterRole(e.target.value)}
-                    className="w-full h-10 px-3 text-sm bg-surface text-ink border border-border rounded-lg focus:outline-none focus:border-[#2563EB]"
+                    className="w-full h-10 px-3 text-sm bg-surface text-ink border border-border rounded-lg focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent/20"
                   />
                 </div>
 

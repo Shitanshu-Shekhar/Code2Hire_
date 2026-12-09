@@ -216,8 +216,8 @@ export function AnalyticsPage() {
                   tickLine={false}
                 />
                 <Tooltip contentStyle={TOOLTIP_STYLE} />
-                <Bar dataKey="questionsSolved" name="DSA Solved" fill="#0F172A" radius={[4, 4, 0, 0]} maxBarSize={28} />
-                <Bar dataKey="interviewsCompleted" name="Interviews" fill="#2563EB" radius={[4, 4, 0, 0]} maxBarSize={28} />
+                <Bar dataKey="questionsSolved" name="DSA Solved" fill="#2563EB" radius={[4, 4, 0, 0]} maxBarSize={28} />
+                <Bar dataKey="interviewsCompleted" name="Interviews" fill="#60A5FA" radius={[4, 4, 0, 0]} maxBarSize={28} />
               </BarChart>
             </ResponsiveContainer>
           </div>

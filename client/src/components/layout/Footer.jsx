@@ -3,7 +3,7 @@ import { Logo } from '../ui/Logo';
 
 export function Footer() {
   return (
-    <footer className="border-t border-border bg-[#F7F8FF] dark:bg-[#0b0e18]">
+    <footer className="border-t border-border bg-surface-secondary">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 py-12 lg:py-14">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-border">
           <div className="md:col-span-5 space-y-3">

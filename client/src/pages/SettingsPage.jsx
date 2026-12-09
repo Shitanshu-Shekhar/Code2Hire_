@@ -50,9 +50,9 @@ export function SettingsPage() {
           <button
             type="button"
             onClick={() => handleThemeChange('light')}
-            className={`p-4 rounded-xl border text-left transition-colors flex items-start justify-between ${
+            className={`p-4 rounded-lg border text-left transition-colors flex items-start justify-between ${
               theme === 'light'
-                ? 'border-[#2563EB] bg-surface-secondary'
+                ? 'border-accent bg-accent-subtle/40'
                 : 'border-border hover:border-border-strong'
             }`}
           >
@@ -67,20 +67,20 @@ export function SettingsPage() {
                 </p>
               </div>
             </div>
-            {theme === 'light' && <Check className="w-4 h-4 text-[#2563EB] shrink-0" />}
+            {theme === 'light' && <Check className="w-4 h-4 text-accent shrink-0" />}
           </button>
 
           <button
             type="button"
             onClick={() => handleThemeChange('dark')}
-            className={`p-4 rounded-xl border text-left transition-colors flex items-start justify-between ${
+            className={`p-4 rounded-lg border text-left transition-colors flex items-start justify-between ${
               theme === 'dark'
-                ? 'border-[#2563EB] bg-surface-secondary'
+                ? 'border-accent bg-accent-subtle/40'
                 : 'border-border hover:border-border-strong'
             }`}
           >
             <div className="flex items-start gap-3">
-              <div className="w-8 h-8 rounded-md border border-slate-700 bg-[#0f1117] text-slate-100 flex items-center justify-center shrink-0">
+              <div className="w-8 h-8 rounded-md border border-slate-700 bg-[#0F172A] text-slate-100 flex items-center justify-center shrink-0">
                 <Moon className="w-4 h-4" />
               </div>
               <div>
@@ -90,7 +90,7 @@ export function SettingsPage() {
                 </p>
               </div>
             </div>
-            {theme === 'dark' && <Check className="w-4 h-4 text-[#2563EB] shrink-0" />}
+            {theme === 'dark' && <Check className="w-4 h-4 text-accent shrink-0" />}
           </button>
         </div>
       </Card>

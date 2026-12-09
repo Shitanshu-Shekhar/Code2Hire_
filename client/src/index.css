@@ -4,30 +4,32 @@
 
 :root {
   --surface: #ffffff;
-  --surface-secondary: #f5f7ff;
-  --surface-tertiary: #eaeeff;
-  --border: #e4e8f4;
-  --border-strong: #cdd4ea;
-  --ink: #0f172a;
+  --surface-secondary: #f8fafc;
+  --surface-tertiary: #f1f5f9;
+  --border: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --ink: #1e293b;
   --ink-secondary: #475569;
   --ink-muted: #64748b;
   --accent: #2563eb;
   --accent-hover: #1d4ed8;
-  --accent-subtle: #eef2ff;
+  --accent-subtle: #eff6ff;
+  --accent-border: #bfdbfe;
 }
 
 .dark {
-  --surface: #111629;
-  --surface-secondary: #171d35;
-  --surface-tertiary: #1f2745;
-  --border: #252e4f;
-  --border-strong: #35416b;
-  --ink: #eef2ff;
-  --ink-secondary: #a5b0cc;
-  --ink-muted: #7682a3;
+  --surface: #0f172a;
+  --surface-secondary: #131c31;
+  --surface-tertiary: #1e293b;
+  --border: #1e293b;
+  --border-strong: #334155;
+  --ink: #f8fafc;
+  --ink-secondary: #cbd5e1;
+  --ink-muted: #94a3b8;
   --accent: #3b82f6;
   --accent-hover: #2563eb;
-  --accent-subtle: #1b2442;
+  --accent-subtle: #172554;
+  --accent-border: #1e40af;
 }
 
 @layer base {

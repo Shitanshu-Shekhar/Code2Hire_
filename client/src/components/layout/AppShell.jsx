@@ -197,10 +197,10 @@ export function AppShell() {
           >
             {isRail ? (
               <svg viewBox="0 0 64 64" fill="none" className="w-7 h-7 rounded-lg" aria-label="Code2Hire">
-                <rect x="2" y="2" width="60" height="60" rx="14" fill="#0B0E1A" stroke="#2E2C54" strokeWidth="2.5" />
-                <path d="M21 27L12.5 34L21 41" stroke="#CBD5E1" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" />
-                <path d="M43 27L51.5 34L43 41" stroke="#CBD5E1" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" />
-                <path d="M24.5 27.5C25.5 23.8 28.8 22 32.5 22.5C36 23 38 25.8 36.5 29.2C34.8 33 27 36.5 24 44.5H37.5" stroke="#6366F1" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
+                <rect x="2" y="2" width="60" height="60" rx="14" fill="#2563EB" />
+                <path d="M21 27L12.5 34L21 41" stroke="#DBEAFE" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" />
+                <path d="M43 27L51.5 34L43 41" stroke="#DBEAFE" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" />
+                <path d="M24.5 27.5C25.5 23.8 28.8 22 32.5 22.5C36 23 38 25.8 36.5 29.2C34.8 33 27 36.5 24 44.5H37.5" stroke="#FFFFFF" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             ) : (
               <Logo size="sm" />
@@ -253,7 +253,7 @@ export function AppShell() {
                           isRail ? 'justify-center px-2 py-2.5' : 'gap-2.5 px-2.5 py-2'
                         } text-xs font-medium rounded-lg transition-colors ${
                           isActive
-                            ? 'bg-[#EEF2FF] text-[#2563EB] border border-[#D8E1FF] dark:bg-[#1D2545] dark:text-blue-300 dark:border-[#2D3968]'
+                            ? 'bg-accent-subtle text-accent border border-accent-border'
                             : 'text-ink-secondary hover:text-ink hover:bg-surface-secondary border border-transparent'
                         }`
                       }
@@ -317,7 +317,7 @@ export function AppShell() {
   }, [location.pathname]);
 
   return (
-    <div className="min-h-screen flex bg-[#F6F7FC] dark:bg-[#0B0F1E] text-ink">
+    <div className="min-h-screen flex bg-surface-secondary text-ink">
       {/* Desktop Collapsible Sidebar */}
       <aside
         className={`hidden lg:block shrink-0 border-r border-border bg-surface sticky top-0 h-screen transition-[width] duration-200 ${
@@ -386,7 +386,7 @@ export function AppShell() {
                 aria-expanded={profileMenuOpen}
                 className="inline-flex items-center gap-2 h-8 pl-1.5 pr-2.5 rounded-md border border-border bg-surface hover:bg-surface-secondary transition-colors text-xs"
               >
-                <span className="w-5 h-5 rounded-full bg-indigo-500/15 text-indigo-600 dark:text-indigo-300 font-semibold text-[11px] flex items-center justify-center">
+                <span className="w-5 h-5 rounded-full bg-accent-subtle text-accent border border-accent-border font-semibold text-[11px] flex items-center justify-center">
                   {userInitials}
                 </span>
                 <span className="hidden sm:inline font-medium text-ink max-w-[120px] truncate">

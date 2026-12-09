@@ -213,13 +213,13 @@ export function PlacementReadinessPage() {
           <>
             {/* Overall Readiness + 4 Pillar Cards */}
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
-              {/* Deep Navy Overall Score Card */}
-              <div className="lg:col-span-4 rounded-xl bg-[#090F2C] text-white border border-[#1B2452] p-6 flex flex-col justify-between space-y-4">
+              {/* Clean White + Blue Overall Score Card */}
+              <Card className="lg:col-span-4 border-accent-border flex flex-col justify-between space-y-4">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-mono text-blue-300 uppercase">
+                  <span className="text-xs font-mono font-semibold text-accent uppercase">
                     Overall Readiness
                   </span>
-                  <span className="px-2 py-0.5 rounded bg-white/10 text-[11px] font-mono text-slate-200">
+                  <span className="px-2 py-0.5 rounded bg-accent-subtle border border-accent-border text-[11px] font-mono text-accent">
                     {assessedCount}/4 Pillars Assessed
                   </span>
                 </div>
@@ -232,7 +232,7 @@ export function PlacementReadinessPage() {
                         cy="32"
                         r="26"
                         fill="none"
-                        stroke="rgba(255,255,255,0.12)"
+                        stroke="var(--border)"
                         strokeWidth="6"
                       />
                       <circle
@@ -240,35 +240,35 @@ export function PlacementReadinessPage() {
                         cy="32"
                         r="26"
                         fill="none"
-                        stroke="#60A5FA"
+                        stroke="var(--accent)"
                         strokeWidth="6"
                         strokeLinecap="round"
                         strokeDasharray={`${(activeData.overallReadinessScore / 100) * 163.36} 163.36`}
                       />
                     </svg>
-                    <span className="absolute inset-0 flex items-center justify-center text-lg font-bold font-mono text-white">
+                    <span className="absolute inset-0 flex items-center justify-center text-lg font-bold font-mono text-ink">
                       {activeData.overallReadinessScore}%
                     </span>
                   </div>
 
                   <div className="text-xs space-y-1">
-                    <p className="font-semibold text-white">{activeData.targetCompany}</p>
-                    <p className="text-slate-300">{activeData.jobRole}</p>
-                    <p className="text-[11px] text-blue-300">
+                    <p className="font-semibold text-ink">{activeData.targetCompany}</p>
+                    <p className="text-ink-secondary">{activeData.jobRole}</p>
+                    <p className="text-[11px] font-medium text-accent">
                       {selectedReport ? 'Saved AI Assessment' : 'Live Metrics Preview'}
                     </p>
                   </div>
                 </div>
 
                 {activeData.nextRecommendedAction && (
-                  <div className="p-3 rounded-lg bg-white/5 border border-white/10 text-xs text-slate-200">
-                    <span className="font-semibold text-blue-300 block mb-0.5">
+                  <div className="p-3 rounded-lg bg-surface-secondary border border-border text-xs text-ink-secondary">
+                    <span className="font-semibold text-accent block mb-0.5">
                       Next Priority:
                     </span>
                     {activeData.nextRecommendedAction}
                   </div>
                 )}
-              </div>
+              </Card>
 
               {/* 4 Pillar Cards */}
               <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -347,7 +347,7 @@ export function PlacementReadinessPage() {
             {/* Methodology Banner */}
             <Card padding="p-4" className="bg-surface-secondary/60">
               <div className="flex items-start gap-2.5 text-xs text-ink-secondary">
-                <Info className="w-4 h-4 shrink-0 mt-0.5 text-[#2563EB]" />
+                <Info className="w-4 h-4 shrink-0 mt-0.5 text-accent" />
                 <div>
                   <span className="font-semibold text-ink">How This Score Is Calculated: </span>
                   {activeData.calculationMethodology}
@@ -496,7 +496,7 @@ export function PlacementReadinessPage() {
                         className="p-4 rounded-xl border border-border bg-surface-secondary/50 space-y-2"
                       >
                         <div className="flex items-center justify-between">
-                          <span className="text-[11px] font-mono font-semibold text-[#2563EB] dark:text-blue-400">
+                          <span className="text-[11px] font-mono font-semibold text-accent">
                             {phase.phase}
                           </span>
                           <span className="text-xs font-semibold text-ink">{phase.title}</span>

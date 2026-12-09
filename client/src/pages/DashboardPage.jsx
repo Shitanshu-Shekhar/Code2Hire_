@@ -226,7 +226,7 @@ export function DashboardPage() {
         <Card className="hover:border-border-strong transition-colors">
           <div className="flex items-center justify-between text-xs text-ink-muted">
             <span>Problems Solved</span>
-            <span className="w-7 h-7 rounded-lg bg-[#EEF2FF] dark:bg-surface-tertiary text-[#2563EB] dark:text-blue-400 flex items-center justify-center">
+            <span className="w-7 h-7 rounded-lg bg-accent-subtle border border-accent-border text-accent flex items-center justify-center">
               <Code2 className="w-3.5 h-3.5" />
             </span>
           </div>
@@ -247,7 +247,7 @@ export function DashboardPage() {
         <Card className="hover:border-border-strong transition-colors">
           <div className="flex items-center justify-between text-xs text-ink-muted">
             <span>Current Streak</span>
-            <span className="w-7 h-7 rounded-lg bg-[#EEF2FF] dark:bg-surface-tertiary text-[#2563EB] dark:text-blue-400 flex items-center justify-center">
+            <span className="w-7 h-7 rounded-lg bg-accent-subtle border border-accent-border text-accent flex items-center justify-center">
               <Flame className="w-3.5 h-3.5" />
             </span>
           </div>
@@ -262,7 +262,7 @@ export function DashboardPage() {
         <Card className="hover:border-border-strong transition-colors">
           <div className="flex items-center justify-between text-xs text-ink-muted">
             <span>Overall Preparation</span>
-            <span className="w-7 h-7 rounded-lg bg-[#EEF2FF] dark:bg-surface-tertiary text-[#2563EB] dark:text-blue-400 flex items-center justify-center">
+            <span className="w-7 h-7 rounded-lg bg-accent-subtle border border-accent-border text-accent flex items-center justify-center">
               <Target className="w-3.5 h-3.5" />
             </span>
           </div>
@@ -275,7 +275,7 @@ export function DashboardPage() {
         <Card className="hover:border-border-strong transition-colors">
           <div className="flex items-center justify-between text-xs text-ink-muted">
             <span>AI Sessions &amp; Resumes</span>
-            <span className="w-7 h-7 rounded-lg bg-[#EEF2FF] dark:bg-surface-tertiary text-[#2563EB] dark:text-blue-400 flex items-center justify-center">
+            <span className="w-7 h-7 rounded-lg bg-accent-subtle border border-accent-border text-accent flex items-center justify-center">
               <MessageSquareCode className="w-3.5 h-3.5" />
             </span>
           </div>
@@ -304,7 +304,7 @@ export function DashboardPage() {
                     ? `/voice-interview?session=${continueLearning.inProgressInterview._id}`
                     : `/mock-interview?session=${continueLearning.inProgressInterview._id}`
                 }
-                className="block p-3 rounded-md border border-indigo-200 dark:border-indigo-900/70 bg-surface-secondary hover:border-border-strong transition-colors"
+                className="block p-3 rounded-md border border-accent-border bg-accent-subtle/50 hover:border-accent transition-colors"
               >
                 <div className="flex items-center justify-between text-xs">
                   <Badge variant="amber">Active Interview</Badge>
@@ -375,7 +375,7 @@ export function DashboardPage() {
                 className="py-3 first:pt-0 last:pb-0 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
               >
                 <div className="flex items-start gap-2.5">
-                  <CheckCircle2 className="w-4 h-4 text-indigo-500 shrink-0 mt-0.5" />
+                  <CheckCircle2 className="w-4 h-4 text-accent shrink-0 mt-0.5" />
                   <div>
                     <p className="text-xs font-semibold text-ink">{rec.title}</p>
                     <p className="text-xs text-ink-muted mt-0.5">{rec.detail}</p>

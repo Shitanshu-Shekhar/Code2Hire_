@@ -280,7 +280,7 @@ export function DsaTrackerPage() {
             }}
             className={`px-3 py-1.5 text-xs font-medium rounded-lg border shrink-0 transition-colors ${
               topic === ''
-                ? 'bg-[#2563EB] text-white border-transparent shadow-sm'
+                ? 'bg-accent text-white border-transparent shadow-sm'
                 : 'bg-surface text-ink-secondary border-border hover:text-ink hover:bg-surface-secondary'
             }`}
           >
@@ -296,7 +296,7 @@ export function DsaTrackerPage() {
               }}
               className={`px-3 py-1.5 text-xs font-medium rounded-lg border shrink-0 transition-colors ${
                 topic === ts.topic
-                  ? 'bg-[#2563EB] text-white border-transparent shadow-sm'
+                  ? 'bg-accent text-white border-transparent shadow-sm'
                   : 'bg-surface text-ink-secondary border-border hover:text-ink hover:bg-surface-secondary'
               }`}
             >
@@ -327,7 +327,7 @@ export function DsaTrackerPage() {
                   setPage(1);
                 }}
                 placeholder="e.g. LRU Cache, Two Sum..."
-                className="w-full h-9 pl-8 pr-3 text-sm bg-surface text-ink border border-border rounded-md placeholder:text-ink-muted focus:outline-none focus:border-slate-500"
+                className="w-full h-9 pl-8 pr-3 text-sm bg-surface text-ink border border-border rounded-md placeholder:text-ink-muted focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent/20"
               />
             </div>
           </div>
@@ -491,7 +491,7 @@ export function DsaTrackerPage() {
                               }}
                               className={`px-1.5 py-0.5 rounded border transition-colors ${
                                 company === tag
-                                  ? 'border-indigo-500 bg-indigo-500/10 text-ink'
+                                  ? 'border-accent-border bg-accent-subtle text-accent font-medium'
                                   : 'bg-surface-secondary border-border hover:border-border-strong hover:text-ink'
                               }`}
                             >

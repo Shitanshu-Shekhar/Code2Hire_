@@ -325,7 +325,7 @@ export function VoiceInterviewPage() {
         const x = i * (barWidth + 4);
         const y = (height - barHeight) / 2;
 
-        ctx.fillStyle = '#60A5FA';
+        ctx.fillStyle = '#3B82F6';
         ctx.beginPath();
         ctx.roundRect(x, y, barWidth, barHeight, 2);
         ctx.fill();
@@ -858,22 +858,22 @@ export function VoiceInterviewPage() {
 
           {/* Main Studio Stage */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-            {/* AI Interviewer Panel (Deep Navy Conferencing Stage) */}
-            <div className="lg:col-span-7 rounded-2xl bg-[#090F2C] text-white border border-[#1E2859] p-6 flex flex-col justify-between space-y-6 shadow-lg">
+            {/* AI Interviewer Panel (Clean White & Blue Studio Card) */}
+            <Card className="lg:col-span-7 flex flex-col justify-between space-y-6">
               <div className="flex items-center justify-between gap-3">
                 <div className="flex items-center gap-3">
                   <div
-                    className={`w-12 h-12 rounded-2xl flex items-center justify-center border transition-all ${
+                    className={`w-12 h-12 rounded-lg flex items-center justify-center border transition-all ${
                       isAiSpeaking
-                        ? 'bg-blue-500/20 border-blue-400 ring-4 ring-blue-500/25'
-                        : 'bg-white/10 border-white/15'
+                        ? 'bg-accent-subtle border-accent ring-4 ring-blue-500/15'
+                        : 'bg-accent-subtle/70 border-accent-border'
                     }`}
                   >
-                    <Bot className="w-6 h-6 text-blue-300" />
+                    <Bot className="w-6 h-6 text-accent" />
                   </div>
                   <div>
-                    <p className="text-sm font-semibold text-white">Code2Hire AI Interviewer</p>
-                    <p className="text-xs text-blue-300">
+                    <p className="text-sm font-semibold text-ink">Code2Hire AI Interviewer</p>
+                    <p className="text-xs font-medium text-accent">
                       {isAiSpeaking
                         ? 'Speaking question aloud...'
                         : stageHint === 'recording'
@@ -888,7 +888,6 @@ export function VoiceInterviewPage() {
                 <Button
                   size="sm"
                   variant="secondary"
-                  className="bg-white/10 text-white border-white/15 hover:bg-white/20"
                   onClick={() => speakQuestion(activeQuestion.questionText)}
                   disabled={aiMuted}
                 >
@@ -899,33 +898,33 @@ export function VoiceInterviewPage() {
 
               <div className="space-y-3 py-2">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="px-2.5 py-0.5 rounded-full bg-blue-500/20 text-blue-200 text-[11px] font-mono">
+                  <span className="px-2.5 py-0.5 rounded-full bg-accent-subtle text-accent border border-accent-border text-[11px] font-mono font-medium">
                     QUESTION {activeQuestion.questionNumber} / {activeSession.totalQuestions}
                   </span>
-                  <span className="px-2.5 py-0.5 rounded-full bg-white/10 text-slate-200 text-[11px]">
+                  <span className="px-2.5 py-0.5 rounded-full bg-surface-tertiary text-ink-secondary border border-border text-[11px]">
                     {activeQuestion.categoryTag}
                   </span>
                   {activeQuestion.isFollowUp && (
-                    <span className="px-2.5 py-0.5 rounded-full bg-indigo-500/25 text-indigo-200 text-[11px]">
+                    <span className="px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200 dark:bg-blue-950/50 dark:text-blue-300 dark:border-blue-900 text-[11px]">
                       Adaptive Follow-up
                     </span>
                   )}
                 </div>
 
-                <h2 className="text-lg sm:text-xl font-semibold text-white leading-relaxed">
+                <h2 className="text-lg sm:text-xl font-semibold text-ink leading-relaxed">
                   {activeQuestion.questionText}
                 </h2>
 
                 {activeQuestion.adaptiveReason && (
-                  <p className="text-xs text-slate-300/80">
+                  <p className="text-xs text-ink-secondary">
                     Interviewer focus: {activeQuestion.adaptiveReason}
                   </p>
                 )}
               </div>
 
               {/* Live Audio Waveform Canvas */}
-              <div className="rounded-xl bg-[#050819] border border-white/10 p-4 space-y-2">
-                <div className="flex items-center justify-between text-[11px] font-mono text-slate-400">
+              <div className="rounded-lg bg-surface-secondary border border-border p-4 space-y-2">
+                <div className="flex items-center justify-between text-[11px] font-mono text-ink-muted">
                   <span>
                     {recordingState === 'recording'
                       ? 'LIVE MICROPHONE INPUT'
@@ -935,7 +934,7 @@ export function VoiceInterviewPage() {
                           ? 'AUDIO CAPTURED — READY FOR PLAYBACK OR SUBMIT'
                           : 'MICROPHONE STANDBY'}
                   </span>
-                  <span className="text-white">{formatSeconds(recordingSeconds)}</span>
+                  <span className="text-ink font-semibold">{formatSeconds(recordingSeconds)}</span>
                 </div>
 
                 <canvas
@@ -945,7 +944,7 @@ export function VoiceInterviewPage() {
                   className="w-full h-16 rounded"
                 />
               </div>
-            </div>
+            </Card>
 
             {/* Candidate Microphone Controls Panel */}
             <Card className="lg:col-span-5 flex flex-col justify-between space-y-5">

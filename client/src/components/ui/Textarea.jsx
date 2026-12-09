@@ -16,7 +16,7 @@ export const Textarea = forwardRef(function Textarea(
         ref={ref}
         id={textareaId}
         rows={rows}
-        className={`w-full px-3 py-2 text-sm bg-surface text-ink border border-border rounded-md placeholder:text-ink-muted focus:outline-none focus:border-slate-500 dark:focus:border-zinc-400 transition-colors resize-y ${
+        className={`w-full px-3 py-2 text-sm bg-surface text-ink border border-border rounded-md placeholder:text-ink-muted focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent/20 transition-colors resize-y ${
           error ? 'border-red-500' : ''
         } ${className}`}
         {...props}

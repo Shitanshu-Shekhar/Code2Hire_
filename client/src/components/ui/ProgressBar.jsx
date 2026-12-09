@@ -4,7 +4,7 @@ export function ProgressBar({ value = 0, max = 100, className = '', barClassName
     <div className={`w-full h-1.5 bg-surface-tertiary rounded-full overflow-hidden ${className}`}>
       <div
         className={`h-full transition-all duration-300 ${
-          barClassName || 'bg-[#2563EB] dark:bg-blue-500'
+          barClassName || 'bg-accent'
         }`}
         style={{ width: `${percentage}%` }}
       />
