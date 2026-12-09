@@ -5,6 +5,7 @@ import { MongoMemoryServer } from 'mongodb-memory-server';
 import app from '../src/app.js';
 import { connectDB, disconnectDB } from '../src/config/db.js';
 import { seedReferenceData } from '../src/seed/seedDatabase.js';
+import { DSA_QUESTIONS_SEED } from '../src/seed/dsaQuestions.js';
 import { setAiJsonGeneratorForTesting } from '../src/services/aiService.js';
 import env from '../src/config/env.js';
 import User from '../src/models/User.js';
@@ -96,7 +97,7 @@ test('New student dashboard starts with zero progress and real DB stats', async 
     dashRes.body.data;
 
   assert.equal(stats.totalSolved, 0);
-  assert.equal(stats.totalQuestionsCatalog, 45);
+  assert.equal(stats.totalQuestionsCatalog, DSA_QUESTIONS_SEED.length);
   assert.equal(stats.currentStreak, 0);
   assert.equal(stats.overallProgressPercent, 0);
   assert.equal(difficultyDistribution.Easy.solved, 0);

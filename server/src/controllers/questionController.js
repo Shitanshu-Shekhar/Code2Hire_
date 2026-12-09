@@ -29,7 +29,8 @@ export const getQuestions = asyncHandler(async (req, res) => {
     query.$or = [{ title: regex }, { topic: regex }, { companyTags: regex }];
   }
 
-  const [allMatchingQuestions, userProgressRows, userBookmarks] = await Promise.all([
+  const [allCatalogQuestions, allMatchingQuestions, userProgressRows, userBookmarks] = await Promise.all([
+    DSAQuestion.find().select('_id topic').lean(),
     DSAQuestion.find(query).sort({ order: 1, createdAt: 1 }).lean(),
     UserProgress.find({ userId }).lean(),
     Bookmark.find({ userId, itemType: 'question' }).lean(),
@@ -37,6 +38,16 @@ export const getQuestions = asyncHandler(async (req, res) => {
 
   const progressMap = new Map(userProgressRows.map((p) => [p.questionId.toString(), p]));
   const bookmarkSet = new Set(userBookmarks.map((b) => b.questionId?.toString()).filter(Boolean));
+
+  const topicStatsMap = new Map(DSA_TOPICS.map((t) => [t, { topic: t, total: 0, solved: 0 }]));
+  for (const catQ of allCatalogQuestions) {
+    const bucket = topicStatsMap.get(catQ.topic);
+    if (!bucket) continue;
+    bucket.total += 1;
+    if (progressMap.get(catQ._id.toString())?.status === 'solved') {
+      bucket.solved += 1;
+    }
+  }
 
   let enriched = allMatchingQuestions.map((q) => {
     const prog = progressMap.get(q._id.toString());
@@ -82,6 +93,7 @@ export const getQuestions = asyncHandler(async (req, res) => {
         topics: DSA_TOPICS,
         difficulties: DSA_DIFFICULTIES,
       },
+      topicStats: Array.from(topicStatsMap.values()),
     },
   });
 });

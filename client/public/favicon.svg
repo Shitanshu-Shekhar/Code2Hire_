@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="c2h-grad" x1="18" y1="48" x2="48" y2="12" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8" />
+      <stop offset="55%" stop-color="#6366F1" />
+      <stop offset="100%" stop-color="#A78BFA" />
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="#0B0E1A" stroke="#2E2C54" stroke-width="2.5" />
+  <!-- Briefcase top right -->
+  <rect x="39" y="13" width="13" height="10" rx="2" fill="#E2E8F0" />
+  <path d="M43 13V11C43 10.45 43.45 10 44 10H47C47.55 10 48 10.45 48 11V13" stroke="#A78BFA" stroke-width="1.8" stroke-linecap="round" />
+  <!-- Left bracket < -->
+  <path d="M21 27L12.5 34L21 41" stroke="#CBD5E1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+  <!-- Right bracket > -->
+  <path d="M43 27L51.5 34L43 41" stroke="#CBD5E1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+  <!-- Stylized 2 + upward arrow -->
+  <path d="M24.5 27.5C25.5 23.8 28.8 22 32.5 22.5C36 23 38 25.8 36.5 29.2C34.8 33 27 36.5 24 44.5H37.5" stroke="url(#c2h-grad)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M31.5 35.5L40.5 25.5" stroke="url(#c2h-grad)" stroke-width="3.2" stroke-linecap="round" />
+  <path d="M36 25.2H41V30.2" stroke="#A78BFA" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+</svg>

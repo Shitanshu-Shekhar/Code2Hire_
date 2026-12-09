@@ -6,6 +6,7 @@ import {
   ExternalLink,
   FileText,
   Search,
+  Shuffle,
 } from 'lucide-react';
 import { questionService } from '../services/questionService';
 import { bookmarkService } from '../services/bookmarkService';
@@ -23,6 +24,7 @@ export function DsaTrackerPage() {
   const [questions, setQuestions] = useState([]);
   const [summary, setSummary] = useState({ totalCatalog: 0, solvedCount: 0, pendingCount: 0 });
   const [filtersMeta, setFiltersMeta] = useState({ topics: [], difficulties: [] });
+  const [topicStats, setTopicStats] = useState([]);
   const [pagination, setPagination] = useState({ page: 1, totalPages: 1, total: 0 });
 
   const [search, setSearch] = useState('');
@@ -33,12 +35,19 @@ export function DsaTrackerPage() {
 
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [toast, setToast] = useState('');
   const [updatingId, setUpdatingId] = useState(null);
+  const [randomPick, setRandomPick] = useState(null);
 
   const [activeQuestion, setActiveQuestion] = useState(null);
   const [noteForm, setNoteForm] = useState({ solutionUrl: '', notes: '', status: 'pending' });
   const [savingNotes, setSavingNotes] = useState(false);
   const [modalError, setModalError] = useState('');
+
+  const showToast = (msg) => {
+    setToast(msg);
+    setTimeout(() => setToast((prev) => (prev === msg ? '' : prev)), 2500);
+  };
 
   const fetchQuestions = useCallback(async () => {
     setLoading(true);
@@ -55,6 +64,7 @@ export function DsaTrackerPage() {
       setQuestions(res.data.questions);
       setSummary(res.data.summary);
       setFiltersMeta(res.data.filters);
+      setTopicStats(res.data.topicStats || []);
       setPagination(res.data.pagination);
     } catch (err) {
       setError(err.message || 'Failed to load DSA questions.');
@@ -83,12 +93,27 @@ export function DsaTrackerPage() {
             : item
         )
       );
+      setTopicStats((prev) =>
+        prev.map((ts) =>
+          ts.topic === q.topic
+            ? {
+                ...ts,
+                solved: nextStatus === 'solved' ? ts.solved + 1 : Math.max(0, ts.solved - 1),
+              }
+            : ts
+        )
+      );
       setSummary((prev) => ({
         ...prev,
         solvedCount: nextStatus === 'solved' ? prev.solvedCount + 1 : Math.max(0, prev.solvedCount - 1),
         pendingCount:
           nextStatus === 'solved' ? Math.max(0, prev.pendingCount - 1) : prev.pendingCount + 1,
       }));
+      showToast(
+        nextStatus === 'solved'
+          ? `Marked "${q.title}" as solved.`
+          : `Moved "${q.title}" back to pending.`
+      );
     } catch (err) {
       setError(err.message || 'Could not update status.');
     } finally {
@@ -107,9 +132,18 @@ export function DsaTrackerPage() {
           item._id === q._id ? { ...item, isBookmarked: res.data.bookmarked } : item
         )
       );
+      showToast(res.data.bookmarked ? `Bookmarked "${q.title}".` : `Removed bookmark.`);
     } catch (err) {
       setError(err.message || 'Failed to update bookmark.');
     }
+  };
+
+  const handlePickRandom = () => {
+    const pendingList = questions.filter((q) => q.status === 'pending');
+    const pool = pendingList.length > 0 ? pendingList : questions;
+    if (pool.length === 0) return;
+    const picked = pool[Math.floor(Math.random() * pool.length)];
+    setRandomPick(picked);
   };
 
   const openNotesModal = (q) => {
@@ -144,6 +178,7 @@ export function DsaTrackerPage() {
         )
       );
       setActiveQuestion(null);
+      showToast('Progress and notes saved.');
       fetchQuestions();
     } catch (err) {
       setModalError(err.message || 'Could not save solution details.');
@@ -158,6 +193,7 @@ export function DsaTrackerPage() {
     setDifficulty('');
     setStatus('');
     setPage(1);
+    setRandomPick(null);
   };
 
   return (
@@ -166,20 +202,100 @@ export function DsaTrackerPage() {
         <div>
           <h1 className="text-xl font-semibold tracking-tight text-ink">DSA Tracker</h1>
           <p className="text-xs text-ink-secondary mt-1">
-            Curated placement problems across 15 core data structures &amp; algorithms topics.
+            {summary.totalCatalog} curated LeetCode &amp; placement problems across 15 core DSA topics.
           </p>
         </div>
 
-        <Card padding="px-4 py-3" className="min-w-[240px]">
-          <div className="flex items-center justify-between text-xs mb-1.5">
-            <span className="text-ink-secondary">Catalog Progress</span>
-            <span className="font-mono font-semibold text-ink">
-              {summary.solvedCount} / {summary.totalCatalog} solved
-            </span>
-          </div>
-          <ProgressBar value={summary.solvedCount} max={summary.totalCatalog} />
-        </Card>
+        <div className="flex flex-wrap items-center gap-3">
+          <Button
+            size="sm"
+            variant="secondary"
+            onClick={handlePickRandom}
+            disabled={questions.length === 0}
+          >
+            <Shuffle className="w-3.5 h-3.5" />
+            Pick Random Unsolved
+          </Button>
+
+          <Card padding="px-4 py-2.5" className="min-w-[230px]">
+            <div className="flex items-center justify-between text-xs mb-1.5">
+              <span className="text-ink-secondary">Catalog Progress</span>
+              <span className="font-mono font-semibold text-ink">
+                {summary.solvedCount} / {summary.totalCatalog}
+              </span>
+            </div>
+            <ProgressBar value={summary.solvedCount} max={summary.totalCatalog} />
+          </Card>
+        </div>
       </div>
+
+      {/* Random Challenge Banner */}
+      {randomPick && (
+        <Card padding="p-4" className="bg-surface-secondary/70 border-border-strong">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <div className="flex items-center gap-2">
+                <Badge variant="blue">Random Challenge</Badge>
+                <DifficultyBadge difficulty={randomPick.difficulty} />
+                <Badge variant="neutral">{randomPick.topic}</Badge>
+              </div>
+              <p className="text-sm font-semibold text-ink mt-1.5">{randomPick.title}</p>
+              <p className="text-xs text-ink-secondary mt-0.5">{randomPick.description}</p>
+            </div>
+            <div className="flex items-center gap-2 shrink-0">
+              <a href={randomPick.problemUrl} target="_blank" rel="noreferrer">
+                <Button size="sm">
+                  Solve on {randomPick.platform}
+                  <ExternalLink className="w-3.5 h-3.5" />
+                </Button>
+              </a>
+              <Button size="sm" variant="ghost" onClick={() => setRandomPick(null)}>
+                Dismiss
+              </Button>
+            </div>
+          </div>
+        </Card>
+      )}
+
+      {/* Interactive Topic Pills */}
+      {topicStats.length > 0 && (
+        <div className="flex items-center gap-1.5 overflow-x-auto pb-1">
+          <button
+            type="button"
+            onClick={() => {
+              setTopic('');
+              setPage(1);
+            }}
+            className={`px-2.5 py-1.5 text-xs font-medium rounded-md border shrink-0 transition-colors ${
+              topic === ''
+                ? 'bg-slate-900 text-white border-transparent dark:bg-zinc-100 dark:text-zinc-950'
+                : 'bg-surface text-ink-secondary border-border hover:text-ink hover:bg-surface-secondary'
+            }`}
+          >
+            All ({summary.solvedCount}/{summary.totalCatalog})
+          </button>
+          {topicStats.map((ts) => (
+            <button
+              key={ts.topic}
+              type="button"
+              onClick={() => {
+                setTopic((prev) => (prev === ts.topic ? '' : ts.topic));
+                setPage(1);
+              }}
+              className={`px-2.5 py-1.5 text-xs font-medium rounded-md border shrink-0 transition-colors ${
+                topic === ts.topic
+                  ? 'bg-slate-900 text-white border-transparent dark:bg-zinc-100 dark:text-zinc-950'
+                  : 'bg-surface text-ink-secondary border-border hover:text-ink hover:bg-surface-secondary'
+              }`}
+            >
+              {ts.topic}{' '}
+              <span className="font-mono opacity-75">
+                ({ts.solved}/{ts.total})
+              </span>
+            </button>
+          ))}
+        </div>
+      )}
 
       {/* Filters */}
       <Card padding="p-4">
@@ -198,7 +314,7 @@ export function DsaTrackerPage() {
                   setSearch(e.target.value);
                   setPage(1);
                 }}
-                placeholder="e.g. LRU Cache, Amazon, Arrays..."
+                placeholder="e.g. LRU Cache, Wissen, Arrays..."
                 className="w-full h-9 pl-8 pr-3 text-sm bg-surface text-ink border border-border rounded-md placeholder:text-ink-muted focus:outline-none focus:border-slate-500"
               />
             </div>
@@ -263,6 +379,12 @@ export function DsaTrackerPage() {
           </div>
         )}
       </Card>
+
+      {toast && (
+        <div className="p-2.5 px-3.5 rounded-md border border-emerald-200 bg-emerald-50 text-xs text-emerald-700 dark:border-emerald-900 dark:bg-emerald-950/40 dark:text-emerald-300">
+          {toast}
+        </div>
+      )}
 
       {error && (
         <div className="p-3 rounded-md border border-red-200 bg-red-50 text-xs text-red-700 dark:border-red-900 dark:bg-red-950/40 dark:text-red-300">
@@ -335,13 +457,34 @@ export function DsaTrackerPage() {
                             <ExternalLink className="w-3 h-3 text-ink-muted shrink-0" />
                           </a>
                         </div>
-                        <p className="text-[11px] text-ink-muted mt-0.5 line-clamp-1">
-                          {q.platform}
-                          {q.companyTags?.length > 0 ? ` · ${q.companyTags.slice(0, 3).join(', ')}` : ''}
-                        </p>
+                        <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-ink-muted mt-1">
+                          <span className="font-mono">{q.platform}</span>
+                          {q.companyTags?.slice(0, 3).map((tag) => (
+                            <button
+                              key={tag}
+                              type="button"
+                              onClick={() => {
+                                setSearch(tag);
+                                setPage(1);
+                              }}
+                              className="px-1.5 py-0.5 rounded bg-surface-secondary border border-border hover:border-border-strong hover:text-ink transition-colors"
+                            >
+                              {tag}
+                            </button>
+                          ))}
+                        </div>
                       </td>
                       <td className="py-3 px-4">
-                        <Badge variant="neutral">{q.topic}</Badge>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setTopic(q.topic);
+                            setPage(1);
+                          }}
+                          className="hover:opacity-80"
+                        >
+                          <Badge variant="neutral">{q.topic}</Badge>
+                        </button>
                       </td>
                       <td className="py-3 px-4">
                         <DifficultyBadge difficulty={q.difficulty} />

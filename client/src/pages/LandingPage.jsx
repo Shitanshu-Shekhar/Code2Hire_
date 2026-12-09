@@ -1,7 +1,9 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowRight,
   CheckCircle2,
+  Circle,
   Code2,
   FileSearch,
   MessageSquareCode,
@@ -23,7 +25,7 @@ const CORE_FEATURES = [
     icon: Code2,
     title: 'Structured DSA Tracker',
     description:
-      'Practice across 15 core data structures and algorithms categories with personal notes, solution URLs, and completion dates.',
+      'Practice 90 curated LeetCode problems across 15 core DSA categories with personal notes, solution URLs, and completion dates.',
   },
   {
     icon: FileSearch,
@@ -68,7 +70,7 @@ const WORKFLOW_STEPS = [
     step: '02',
     title: 'Practice DSA and company tracks',
     description:
-      'Work through curated problems by topic and difficulty, save solution links, and check off company-specific checklists.',
+      'Work through 90 curated LeetCode problems by topic and difficulty, save solution links, and check off company checklists.',
   },
   {
     step: '03',
@@ -84,14 +86,33 @@ const WORKFLOW_STEPS = [
   },
 ];
 
-const PREVIEW_QUESTIONS = [
-  { title: 'Two Sum', topic: 'Arrays', difficulty: 'Easy', platform: 'LeetCode', status: 'Solved' },
-  { title: 'LRU Cache', topic: 'Hashing', difficulty: 'Medium', platform: 'LeetCode', status: 'Solved' },
-  { title: 'Merge K Sorted Lists', topic: 'Heap', difficulty: 'Hard', platform: 'LeetCode', status: 'Pending' },
-  { title: 'Course Schedule', topic: 'Graphs', difficulty: 'Medium', platform: 'LeetCode', status: 'Pending' },
+const INITIAL_PREVIEW_DSA = [
+  { title: 'Two Sum', topic: 'Arrays', difficulty: 'Easy', platform: 'LeetCode', solved: true },
+  { title: 'LRU Cache', topic: 'Hashing', difficulty: 'Medium', platform: 'LeetCode', solved: true },
+  { title: 'Number of Islands', topic: 'Graphs', difficulty: 'Medium', platform: 'LeetCode', solved: false },
+  { title: 'Merge k Sorted Lists', topic: 'Heap', difficulty: 'Hard', platform: 'LeetCode', solved: false },
+];
+
+const INITIAL_CHECKLIST = [
+  { id: 'w1', label: 'Core Java OOP, HashMap internals & Collections', tag: 'Java', done: true },
+  { id: 'w2', label: 'SQL Joins, Indexing & Query Optimization', tag: 'DBMS', done: false },
+  { id: 'w3', label: 'Arrays, Hashing & Sliding Window Patterns', tag: 'DSA', done: false },
 ];
 
 export function LandingPage() {
+  const [heroTab, setHeroTab] = useState('dsa');
+  const [previewDsa, setPreviewDsa] = useState(INITIAL_PREVIEW_DSA);
+  const [previewChecklist, setPreviewChecklist] = useState(INITIAL_CHECKLIST);
+  const [topicFilter, setTopicFilter] = useState('All');
+
+  const solvedPreviewCount = previewDsa.filter((q) => q.solved).length;
+  const checklistDoneCount = previewChecklist.filter((c) => c.done).length;
+
+  const filteredPreviewRows =
+    topicFilter === 'All'
+      ? previewDsa
+      : previewDsa.filter((q) => q.topic === topicFilter);
+
   return (
     <div className="min-h-screen flex flex-col bg-surface text-ink">
       <PublicNavbar />
@@ -103,7 +124,7 @@ export function LandingPage() {
             <div className="grid lg:grid-cols-12 gap-12 items-center">
               <div className="lg:col-span-6 space-y-6">
                 <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded border border-border bg-surface-secondary text-xs font-mono text-ink-secondary">
-                  <Terminal className="w-3.5 h-3.5" />
+                  <Terminal className="w-3.5 h-3.5 text-indigo-500" />
                   <span>Code2Hire · Campus Placement Platform</span>
                 </div>
 
@@ -137,7 +158,7 @@ export function LandingPage() {
                   </span>
                   <span className="inline-flex items-center gap-1.5">
                     <CheckCircle2 className="w-3.5 h-3.5 text-ink-secondary" />
-                    Real DB-backed progress
+                    90 curated LeetCode problems
                   </span>
                   <span className="inline-flex items-center gap-1.5">
                     <CheckCircle2 className="w-3.5 h-3.5 text-ink-secondary" />
@@ -146,60 +167,150 @@ export function LandingPage() {
                 </div>
               </div>
 
-              {/* Real Application UI Preview (Workspace Snapshot) */}
+              {/* Interactive Application Workspace Preview */}
               <div className="lg:col-span-6">
                 <div className="border border-border rounded-lg bg-surface-secondary overflow-hidden shadow-sm">
-                  <div className="px-4 py-2.5 border-b border-border bg-surface flex items-center justify-between">
+                  <div className="px-4 py-2.5 border-b border-border bg-surface flex items-center justify-between gap-2">
                     <div className="flex items-center gap-2">
                       <span className="w-2.5 h-2.5 rounded-full bg-border-strong" />
                       <span className="w-2.5 h-2.5 rounded-full bg-border-strong" />
                       <span className="w-2.5 h-2.5 rounded-full bg-border-strong" />
                       <span className="ml-2 text-xs font-mono text-ink-muted">
-                        app.code2hire / dashboard
+                        app.code2hire / workspace
                       </span>
                     </div>
-                    <Badge variant="neutral">Live UI Preview</Badge>
+                    <Badge variant="blue">Interactive Preview</Badge>
+                  </div>
+
+                  {/* Interactive Preview Tabs */}
+                  <div className="px-4 pt-3 bg-surface border-b border-border flex items-center gap-1 text-xs">
+                    {[
+                      { id: 'dsa', label: 'DSA Tracker' },
+                      { id: 'company', label: 'Wissen Tech Track' },
+                      { id: 'ai', label: 'AI Rubric' },
+                    ].map((tab) => (
+                      <button
+                        key={tab.id}
+                        type="button"
+                        onClick={() => setHeroTab(tab.id)}
+                        className={`px-3 py-1.5 font-medium border-b-2 transition-colors ${
+                          heroTab === tab.id
+                            ? 'border-indigo-500 text-ink'
+                            : 'border-transparent text-ink-muted hover:text-ink'
+                        }`}
+                      >
+                        {tab.label}
+                      </button>
+                    ))}
                   </div>
 
                   <div className="p-4 space-y-4 bg-surface">
-                    <div className="grid grid-cols-3 gap-3">
-                      <div className="p-3 rounded-md border border-border bg-surface-secondary/60">
-                        <p className="text-[11px] text-ink-muted">DSA Solved</p>
-                        <p className="text-lg font-semibold font-mono text-ink mt-1">0 / 45</p>
-                        <p className="text-[11px] text-ink-muted mt-0.5">Starts at zero</p>
-                      </div>
-                      <div className="p-3 rounded-md border border-border bg-surface-secondary/60">
-                        <p className="text-[11px] text-ink-muted">Active Streak</p>
-                        <p className="text-lg font-semibold font-mono text-ink mt-1">0 days</p>
-                        <p className="text-[11px] text-ink-muted mt-0.5">Tracked daily</p>
-                      </div>
-                      <div className="p-3 rounded-md border border-border bg-surface-secondary/60">
-                        <p className="text-[11px] text-ink-muted">Mock Sessions</p>
-                        <p className="text-lg font-semibold font-mono text-ink mt-1">Ready</p>
-                        <p className="text-[11px] text-ink-muted mt-0.5">9 categories</p>
-                      </div>
-                    </div>
+                    {heroTab === 'dsa' && (
+                      <>
+                        <div className="flex items-center justify-between text-xs">
+                          <span className="text-ink-secondary">
+                            Click any problem below to test progress tracking:
+                          </span>
+                          <span className="font-mono font-semibold text-ink">
+                            {solvedPreviewCount} / {previewDsa.length} solved
+                          </span>
+                        </div>
+                        <ProgressBar value={solvedPreviewCount} max={previewDsa.length} />
+                        <div className="border border-border rounded-md divide-y divide-border text-xs">
+                          {previewDsa.map((q) => (
+                            <button
+                              key={q.title}
+                              type="button"
+                              onClick={() =>
+                                setPreviewDsa((prev) =>
+                                  prev.map((item) =>
+                                    item.title === q.title
+                                      ? { ...item, solved: !item.solved }
+                                      : item
+                                  )
+                                )
+                              }
+                              className="w-full px-3 py-2.5 flex items-center justify-between hover:bg-surface-secondary/70 transition-colors text-left"
+                            >
+                              <span className="inline-flex items-center gap-2 font-medium text-ink">
+                                {q.solved ? (
+                                  <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                                ) : (
+                                  <Circle className="w-4 h-4 text-ink-muted shrink-0" />
+                                )}
+                                <span className={q.solved ? 'line-through text-ink-muted' : ''}>
+                                  {q.title}
+                                </span>
+                              </span>
+                              <div className="flex items-center gap-2">
+                                <span className="text-[11px] text-ink-muted">{q.topic}</span>
+                                <DifficultyBadge difficulty={q.difficulty} />
+                              </div>
+                            </button>
+                          ))}
+                        </div>
+                      </>
+                    )}
 
-                    <div className="border border-border rounded-md overflow-hidden">
-                      <div className="px-3 py-2 bg-surface-secondary border-b border-border flex items-center justify-between text-xs font-medium text-ink-secondary">
-                        <span>Wissen Technology Track</span>
-                        <span className="font-mono text-[11px]">Checklist</span>
+                    {heroTab === 'company' && (
+                      <>
+                        <div className="flex items-center justify-between text-xs">
+                          <span className="font-medium text-ink">Wissen Technology Checklist</span>
+                          <span className="font-mono text-ink-secondary">
+                            {checklistDoneCount} / {previewChecklist.length} done
+                          </span>
+                        </div>
+                        <ProgressBar value={checklistDoneCount} max={previewChecklist.length} />
+                        <div className="border border-border rounded-md divide-y divide-border text-xs">
+                          {previewChecklist.map((item) => (
+                            <button
+                              key={item.id}
+                              type="button"
+                              onClick={() =>
+                                setPreviewChecklist((prev) =>
+                                  prev.map((c) =>
+                                    c.id === item.id ? { ...c, done: !c.done } : c
+                                  )
+                                )
+                              }
+                              className="w-full px-3 py-2.5 flex items-center justify-between hover:bg-surface-secondary/70 transition-colors text-left"
+                            >
+                              <span className="inline-flex items-center gap-2">
+                                {item.done ? (
+                                  <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                                ) : (
+                                  <Circle className="w-4 h-4 text-ink-muted shrink-0" />
+                                )}
+                                <span className={item.done ? 'line-through text-ink-muted' : 'text-ink'}>
+                                  {item.label}
+                                </span>
+                              </span>
+                              <Badge variant="neutral">{item.tag}</Badge>
+                            </button>
+                          ))}
+                        </div>
+                      </>
+                    )}
+
+                    {heroTab === 'ai' && (
+                      <div className="space-y-3 text-xs">
+                        <div className="p-3 rounded-md border border-border bg-surface-secondary/60">
+                          <p className="font-mono text-[11px] text-ink-muted">SAMPLE EVALUATION</p>
+                          <p className="font-medium text-ink mt-1">
+                            Java · Explain HashMap collision handling &amp; Java 8 treeification.
+                          </p>
+                        </div>
+                        <div className="grid grid-cols-2 gap-2 font-mono text-[11px]">
+                          <div className="p-2.5 rounded border border-border">Accuracy: 9 / 10</div>
+                          <div className="p-2.5 rounded border border-border">Clarity: 8 / 10</div>
+                          <div className="p-2.5 rounded border border-border">Explanation: 9 / 10</div>
+                          <div className="p-2.5 rounded border border-border">Completeness: 8 / 10</div>
+                        </div>
+                        <p className="text-ink-muted leading-relaxed">
+                          Sign in to run live Gemini AI evaluations on your own answers and PDF resumes.
+                        </p>
                       </div>
-                      <div className="divide-y divide-border text-xs">
-                        <div className="px-3 py-2 flex items-center justify-between">
-                          <span className="text-ink">Core Java &amp; Collections Internals</span>
-                          <Badge variant="blue">Technical</Badge>
-                        </div>
-                        <div className="px-3 py-2 flex items-center justify-between">
-                          <span className="text-ink">SQL Joins, Indexing &amp; Normalization</span>
-                          <Badge variant="neutral">Database</Badge>
-                        </div>
-                        <div className="px-3 py-2 flex items-center justify-between">
-                          <span className="text-ink">Arrays, Hashing &amp; Sliding Window</span>
-                          <Badge variant="green">DSA</Badge>
-                        </div>
-                      </div>
-                    </div>
+                    )}
                   </div>
                 </div>
               </div>
@@ -240,7 +351,10 @@ export function LandingPage() {
               {CORE_FEATURES.map((feature) => {
                 const Icon = feature.icon;
                 return (
-                  <Card key={feature.title} className="flex flex-col justify-between">
+                  <Card
+                    key={feature.title}
+                    className="flex flex-col justify-between hover:border-border-strong transition-colors"
+                  >
                     <div>
                       <div className="w-8 h-8 rounded-md border border-border bg-surface-secondary flex items-center justify-center text-ink mb-4">
                         <Icon className="w-4 h-4" />
@@ -269,8 +383,11 @@ export function LandingPage() {
 
             <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
               {WORKFLOW_STEPS.map((item) => (
-                <div key={item.step} className="p-5 rounded-lg border border-border bg-surface">
-                  <span className="text-xs font-mono text-ink-muted">{item.step}</span>
+                <div
+                  key={item.step}
+                  className="p-5 rounded-lg border border-border bg-surface hover:border-border-strong transition-colors"
+                >
+                  <span className="text-xs font-mono text-indigo-500">{item.step}</span>
                   <h3 className="text-sm font-semibold text-ink mt-2">{item.title}</h3>
                   <p className="text-xs text-ink-secondary leading-relaxed mt-2">
                     {item.description}
@@ -365,16 +482,16 @@ export function LandingPage() {
           </div>
         </section>
 
-        {/* 7. DSA Preparation Showcase */}
+        {/* 7. DSA Preparation Showcase (Interactive Filter) */}
         <section id="dsa-preview" className="border-b border-border bg-surface-secondary/40">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 py-16 lg:py-20">
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
               <div>
                 <p className="text-xs font-mono uppercase tracking-wider text-ink-muted">
                   DSA Tracker
                 </p>
                 <h2 className="text-2xl font-semibold tracking-tight text-ink mt-2">
-                  15 core topics with curated placement problems
+                  15 core topics with 90 curated LeetCode problems
                 </h2>
               </div>
               <Link to="/register">
@@ -383,6 +500,23 @@ export function LandingPage() {
                   <ArrowRight className="w-3.5 h-3.5" />
                 </Button>
               </Link>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-1.5 mb-4">
+              {['All', 'Arrays', 'Hashing', 'Graphs', 'Heap'].map((t) => (
+                <button
+                  key={t}
+                  type="button"
+                  onClick={() => setTopicFilter(t)}
+                  className={`px-3 py-1 text-xs font-medium rounded-md border transition-colors ${
+                    topicFilter === t
+                      ? 'bg-slate-900 text-white border-transparent dark:bg-zinc-100 dark:text-zinc-950'
+                      : 'bg-surface text-ink-secondary border-border hover:text-ink'
+                  }`}
+                >
+                  {t}
+                </button>
+              ))}
             </div>
 
             <div className="border border-border rounded-lg bg-surface overflow-hidden">
@@ -398,7 +532,7 @@ export function LandingPage() {
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-border">
-                    {PREVIEW_QUESTIONS.map((q) => (
+                    {filteredPreviewRows.map((q) => (
                       <tr key={q.title} className="hover:bg-surface-secondary/60 transition-colors">
                         <td className="py-3 px-4 font-medium text-ink">{q.title}</td>
                         <td className="py-3 px-4 text-ink-secondary">{q.topic}</td>
@@ -407,8 +541,8 @@ export function LandingPage() {
                         </td>
                         <td className="py-3 px-4 font-mono text-ink-muted">{q.platform}</td>
                         <td className="py-3 px-4 text-right">
-                          <Badge variant={q.status === 'Solved' ? 'green' : 'neutral'}>
-                            {q.status}
+                          <Badge variant={q.solved ? 'green' : 'neutral'}>
+                            {q.solved ? 'Solved' : 'Pending'}
                           </Badge>
                         </td>
                       </tr>

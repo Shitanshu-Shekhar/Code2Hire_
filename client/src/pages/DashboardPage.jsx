@@ -33,6 +33,7 @@ export function DashboardPage() {
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [activityMetric, setActivityMetric] = useState('totalActions');
 
   useEffect(() => {
     let active = true;
@@ -210,6 +211,28 @@ export function DashboardPage() {
           <CardHeader
             title="Weekly Coding Activity"
             description="Completed problems, resume analyses, and mock interviews over the last 7 days"
+            action={
+              <div className="flex items-center gap-1 rounded-md border border-border p-0.5 bg-surface-secondary text-[11px]">
+                {[
+                  { key: 'totalActions', label: 'All' },
+                  { key: 'questionsSolved', label: 'DSA' },
+                  { key: 'interviewsCompleted', label: 'Interviews' },
+                ].map((tab) => (
+                  <button
+                    key={tab.key}
+                    type="button"
+                    onClick={() => setActivityMetric(tab.key)}
+                    className={`px-2 py-1 rounded transition-colors ${
+                      activityMetric === tab.key
+                        ? 'bg-surface text-ink font-medium shadow-sm'
+                        : 'text-ink-muted hover:text-ink'
+                    }`}
+                  >
+                    {tab.label}
+                  </button>
+                ))}
+              </div>
+            }
           />
           <div className="h-56 mt-4">
             <ResponsiveContainer width="100%" height="100%">
@@ -237,8 +260,14 @@ export function DashboardPage() {
                   }}
                 />
                 <Bar
-                  dataKey="totalActions"
-                  name="Actions"
+                  dataKey={activityMetric}
+                  name={
+                    activityMetric === 'questionsSolved'
+                      ? 'DSA Solved'
+                      : activityMetric === 'interviewsCompleted'
+                        ? 'Mock Interviews'
+                        : 'Total Actions'
+                  }
                   fill="var(--ink)"
                   radius={[4, 4, 0, 0]}
                   maxBarSize={36}
