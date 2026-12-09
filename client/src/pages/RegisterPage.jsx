@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { Logo } from '../components/ui/Logo';
@@ -11,15 +11,16 @@ import { Card } from '../components/ui/Card';
 export function RegisterPage() {
   const { register } = useAuth();
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
 
   const [form, setForm] = useState({
-    name: '',
-    email: '',
+    name: searchParams.get('name') || '',
+    email: searchParams.get('email') || '',
     password: '',
     college: '',
     degree: 'B.Tech Computer Science',
     graduationYear: '2026',
-    targetRole: 'Software Engineer',
+    targetRole: searchParams.get('role') || 'Software Engineer',
   });
   const [error, setError] = useState('');
   const [submitting, setSubmitting] = useState(false);
@@ -52,8 +53,8 @@ export function RegisterPage() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-surface-secondary/40">
-      <header className="h-14 px-4 sm:px-6 flex items-center justify-between border-b border-border bg-surface">
+    <div className="min-h-screen flex flex-col bg-gradient-to-b from-[#F4F6FF] to-white dark:from-[#121628] dark:to-[#0f1117]">
+      <header className="h-16 px-4 sm:px-6 flex items-center justify-between border-b border-border bg-surface/90 backdrop-blur-md">
         <Link to="/">
           <Logo size="sm" />
         </Link>
@@ -61,9 +62,9 @@ export function RegisterPage() {
       </header>
 
       <main className="flex-1 flex items-center justify-center px-4 py-10">
-        <div className="w-full max-w-md space-y-6">
-          <div className="space-y-1.5">
-            <h1 className="text-xl font-semibold tracking-tight text-ink">
+        <div className="w-full max-w-md space-y-6 animate-page-enter">
+          <div className="space-y-1.5 text-center">
+            <h1 className="text-2xl font-bold tracking-tight text-ink">
               Create your student account
             </h1>
             <p className="text-xs text-ink-secondary">
@@ -71,7 +72,7 @@ export function RegisterPage() {
             </p>
           </div>
 
-          <Card>
+          <Card className="shadow-sm rounded-2xl p-6">
             <form onSubmit={handleSubmit} className="space-y-4">
               {error && (
                 <div
@@ -151,7 +152,7 @@ export function RegisterPage() {
                 />
               </div>
 
-              <Button type="submit" loading={submitting} className="w-full">
+              <Button type="submit" variant="brand" loading={submitting} className="w-full rounded-lg">
                 Create account
                 <ArrowRight className="w-4 h-4" />
               </Button>
@@ -160,7 +161,7 @@ export function RegisterPage() {
 
           <p className="text-center text-xs text-ink-secondary">
             Already have an account?{' '}
-            <Link to="/login" className="font-medium text-ink underline underline-offset-4">
+            <Link to="/login" className="font-semibold text-[#2563EB] dark:text-blue-400 hover:underline underline-offset-4">
               Sign in
             </Link>
           </p>
