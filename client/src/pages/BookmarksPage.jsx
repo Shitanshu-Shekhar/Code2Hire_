@@ -2,15 +2,20 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Bookmark, Building2, Code2, ExternalLink, Trash2 } from 'lucide-react';
 import { bookmarkService } from '../services/bookmarkService';
+import { useToast } from '../context/ToastContext';
 import { Card } from '../components/ui/Card';
 import { Badge, DifficultyBadge } from '../components/ui/Badge';
 import { EmptyState } from '../components/ui/EmptyState';
 import { Button } from '../components/ui/Button';
+import { ConfirmModal } from '../components/ui/ConfirmModal';
 
 export function BookmarksPage() {
+  const { notify } = useToast();
   const [bookmarks, setBookmarks] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [deleteTarget, setDeleteTarget] = useState(null);
+  const [deleting, setDeleting] = useState(false);
 
   useEffect(() => {
     (async () => {
@@ -25,12 +30,18 @@ export function BookmarksPage() {
     })();
   }, []);
 
-  const handleDelete = async (id) => {
+  const confirmDelete = async () => {
+    if (!deleteTarget) return;
+    setDeleting(true);
     try {
-      await bookmarkService.deleteBookmark(id);
-      setBookmarks((prev) => prev.filter((b) => b._id !== id));
+      await bookmarkService.deleteBookmark(deleteTarget._id);
+      setBookmarks((prev) => prev.filter((b) => b._id !== deleteTarget._id));
+      notify('Bookmark removed.', 'info');
+      setDeleteTarget(null);
     } catch (err) {
-      setError(err.message || 'Could not remove bookmark.');
+      notify(err.message || 'Could not remove bookmark.', 'error');
+    } finally {
+      setDeleting(false);
     }
   };
 
@@ -114,7 +125,7 @@ export function BookmarksPage() {
 
               <button
                 type="button"
-                onClick={() => handleDelete(bm._id)}
+                onClick={() => setDeleteTarget(bm)}
                 aria-label="Remove bookmark"
                 className="p-1.5 text-ink-muted hover:text-red-600 rounded hover:bg-surface-secondary transition-colors shrink-0"
               >
@@ -124,6 +135,16 @@ export function BookmarksPage() {
           ))}
         </div>
       )}
+
+      <ConfirmModal
+        open={Boolean(deleteTarget)}
+        onClose={() => setDeleteTarget(null)}
+        onConfirm={confirmDelete}
+        loading={deleting}
+        title="Remove bookmark?"
+        description="This will remove the item from your saved bookmarks list."
+        confirmLabel="Remove"
+      />
     </div>
   );
 }

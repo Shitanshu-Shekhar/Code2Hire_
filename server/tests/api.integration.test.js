@@ -361,3 +361,35 @@ test('AI Mock Interview full session lifecycle: start, answer, evaluate, complet
   assert.equal(listRes.body.data.sessions.length, 1);
   assert.equal(listRes.body.data.sessions[0].status, 'completed');
 });
+
+test('Global search across questions, companies, bookmarks, and DSA company filter', async () => {
+  const { token } = await registerTestUser('searcher@example.com', 'Search User');
+
+  // Filter DSA questions by company
+  const wissenQuestions = await request(app)
+    .get('/api/questions?company=Wissen%20Technology')
+    .set('Authorization', `Bearer ${token}`);
+  assert.equal(wissenQuestions.status, 200);
+  assert.ok(wissenQuestions.body.data.questions.length >= 4);
+  assert.ok(wissenQuestions.body.data.filters.companies.includes('Wissen Technology'));
+
+  // Bookmark one question and verify global search finds question, company, and bookmark
+  const targetQ = wissenQuestions.body.data.questions[0];
+  await request(app)
+    .post('/api/bookmarks/toggle')
+    .set('Authorization', `Bearer ${token}`)
+    .send({ itemType: 'question', itemId: targetQ._id });
+
+  const searchRes = await request(app)
+    .get(`/api/search?q=${encodeURIComponent(targetQ.title.slice(0, 6))}`)
+    .set('Authorization', `Bearer ${token}`);
+  assert.equal(searchRes.status, 200);
+  assert.ok(searchRes.body.data.questions.length >= 1);
+  assert.ok(searchRes.body.data.bookmarks.length >= 1);
+
+  const companySearch = await request(app)
+    .get('/api/search?q=Wissen')
+    .set('Authorization', `Bearer ${token}`);
+  assert.equal(companySearch.status, 200);
+  assert.equal(companySearch.body.data.companies[0].name, 'Wissen Technology');
+});

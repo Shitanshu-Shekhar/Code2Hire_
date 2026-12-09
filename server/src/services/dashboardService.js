@@ -11,14 +11,15 @@ import env from '../config/env.js';
 
 export async function getStudentDashboard(userId) {
   const last7Dates = getLastNDates(7);
+  const last14Dates = getLastNDates(14);
 
   const [
     allQuestions,
     solvedProgress,
     companies,
     companyProgressRows,
-    recentInterviews,
-    recentResumes,
+    allInterviews,
+    allResumes,
     activityRows,
   ] = await Promise.all([
     DSAQuestion.find().lean(),
@@ -28,11 +29,10 @@ export async function getStudentDashboard(userId) {
       .lean(),
     Company.find().sort({ order: 1 }).lean(),
     CompanyProgress.find({ userId }).lean(),
-    InterviewSession.find({ userId }).sort({ createdAt: -1 }).limit(5).lean(),
+    InterviewSession.find({ userId }).sort({ createdAt: -1 }).lean(),
     ResumeAnalysis.find({ userId })
       .select('fileName targetRole compatibilityScore createdAt')
       .sort({ createdAt: -1 })
-      .limit(3)
       .lean(),
     CodingActivity.find({ userId, totalActions: { $gt: 0 } }).lean(),
   ]);
@@ -84,6 +84,25 @@ export async function getStudentDashboard(userId) {
     };
   });
 
+  // 14-day solved questions over time (daily + cumulative based on real solvedAt or CodingActivity)
+  const first14WindowDate = last14Dates[0];
+  let baselineSolvedBeforeWindow = activityRows
+    .filter((a) => a.date < first14WindowDate)
+    .reduce((sum, a) => sum + (a.questionsSolvedCount || 0), 0);
+
+  const solvedOverTime = last14Dates.map((dateStr) => {
+    const row = activityByDate.get(dateStr);
+    const solvedToday = row?.questionsSolvedCount || 0;
+    baselineSolvedBeforeWindow += solvedToday;
+    const d = new Date(`${dateStr}T00:00:00Z`);
+    return {
+      date: dateStr,
+      label: d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' }),
+      solved: solvedToday,
+      cumulativeSolved: baselineSolvedBeforeWindow,
+    };
+  });
+
   const companyProgressMap = new Map(
     companyProgressRows.map((cp) => [cp.companyId.toString(), cp])
   );
@@ -110,7 +129,6 @@ export async function getStudentDashboard(userId) {
     };
   });
 
-  // Overall progress combines DSA completion (60%) and Company checklist completion (40%)
   const dsaRatio = totalCatalog > 0 ? totalSolved / totalCatalog : 0;
   const companyRatio = totalChecklistItems > 0 ? completedChecklistItems / totalChecklistItems : 0;
   const overallProgressPercent = Math.round((dsaRatio * 0.6 + companyRatio * 0.4) * 100);
@@ -124,18 +142,63 @@ export async function getStudentDashboard(userId) {
     }
   }
 
+  const completedInterviews = allInterviews.filter((s) => s.status === 'completed');
+  const inProgressInterview = allInterviews.find((s) => s.status === 'in_progress') || null;
+
+  const topicBreakdown = Array.from(topicMap.values());
+  const suggestedTopic =
+    topicBreakdown.find((t) => t.solved < t.total) || topicBreakdown[0] || null;
+  const nextCompanyTrack =
+    companyProgress.find((c) => c.percent > 0 && c.percent < 100) || companyProgress[0] || null;
+
+  const interviewPerformanceSeries = [...completedInterviews]
+    .reverse()
+    .slice(-10)
+    .map((s, idx) => ({
+      sessionId: s._id,
+      label: `${s.category} #${idx + 1}`,
+      category: s.category,
+      score: s.overallScore ?? 0,
+      date: new Date(s.completedAt || s.createdAt).toLocaleDateString('en-US', {
+        month: 'short',
+        day: 'numeric',
+      }),
+    }));
+
+  const resumeScoreSeries = [...allResumes]
+    .reverse()
+    .slice(-10)
+    .map((r) => ({
+      id: r._id,
+      label: r.targetRole,
+      fileName: r.fileName,
+      score: r.compatibilityScore,
+      date: new Date(r.createdAt).toLocaleDateString('en-US', {
+        month: 'short',
+        day: 'numeric',
+      }),
+    }));
+
   return {
     stats: {
       totalSolved,
       totalQuestionsCatalog: totalCatalog,
       currentStreak,
       overallProgressPercent,
-      completedInterviewsCount: recentInterviews.filter((s) => s.status === 'completed').length,
-      resumeAnalysesCount: recentResumes.length,
+      completedInterviewsCount: completedInterviews.length,
+      resumeAnalysesCount: allResumes.length,
     },
     difficultyDistribution,
-    topicBreakdown: Array.from(topicMap.values()),
+    topicBreakdown,
     weeklyActivity,
+    solvedOverTime,
+    interviewPerformanceSeries,
+    resumeScoreSeries,
+    continueLearning: {
+      inProgressInterview,
+      nextCompanyTrack,
+      suggestedTopic,
+    },
     recentlySolvedQuestions: solvedProgress
       .filter((p) => Boolean(p.questionId))
       .slice(0, 5)
@@ -149,8 +212,8 @@ export async function getStudentDashboard(userId) {
         solvedAt: p.solvedAt,
       })),
     companyProgress,
-    recentInterviews,
-    recentResumes,
+    recentInterviews: allInterviews.slice(0, 5),
+    recentResumes: allResumes.slice(0, 3),
     upcomingContests: upcomingContestsData.contests,
   };
 }

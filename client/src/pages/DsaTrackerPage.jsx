@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import {
   Bookmark,
   CheckCircle2,
@@ -10,6 +11,7 @@ import {
 } from 'lucide-react';
 import { questionService } from '../services/questionService';
 import { bookmarkService } from '../services/bookmarkService';
+import { useToast } from '../context/ToastContext';
 import { Card } from '../components/ui/Card';
 import { Badge, DifficultyBadge } from '../components/ui/Badge';
 import { Button } from '../components/ui/Button';
@@ -21,21 +23,24 @@ import { ProgressBar } from '../components/ui/ProgressBar';
 import { EmptyState } from '../components/ui/EmptyState';
 
 export function DsaTrackerPage() {
+  const [searchParams] = useSearchParams();
+  const { notify } = useToast();
+
   const [questions, setQuestions] = useState([]);
   const [summary, setSummary] = useState({ totalCatalog: 0, solvedCount: 0, pendingCount: 0 });
-  const [filtersMeta, setFiltersMeta] = useState({ topics: [], difficulties: [] });
+  const [filtersMeta, setFiltersMeta] = useState({ topics: [], difficulties: [], companies: [] });
   const [topicStats, setTopicStats] = useState([]);
   const [pagination, setPagination] = useState({ page: 1, totalPages: 1, total: 0 });
 
-  const [search, setSearch] = useState('');
-  const [topic, setTopic] = useState('');
-  const [difficulty, setDifficulty] = useState('');
+  const [search, setSearch] = useState(() => searchParams.get('search') || '');
+  const [topic, setTopic] = useState(() => searchParams.get('topic') || '');
+  const [difficulty, setDifficulty] = useState(() => searchParams.get('difficulty') || '');
+  const [company, setCompany] = useState(() => searchParams.get('company') || '');
   const [status, setStatus] = useState('');
   const [page, setPage] = useState(1);
 
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
-  const [toast, setToast] = useState('');
   const [updatingId, setUpdatingId] = useState(null);
   const [randomPick, setRandomPick] = useState(null);
 
@@ -44,10 +49,15 @@ export function DsaTrackerPage() {
   const [savingNotes, setSavingNotes] = useState(false);
   const [modalError, setModalError] = useState('');
 
-  const showToast = (msg) => {
-    setToast(msg);
-    setTimeout(() => setToast((prev) => (prev === msg ? '' : prev)), 2500);
-  };
+  // Sync URL query params when navigated from Global Search or Dashboard
+  useEffect(() => {
+    const qSearch = searchParams.get('search');
+    const qTopic = searchParams.get('topic');
+    const qDiff = searchParams.get('difficulty');
+    if (qSearch !== null) setSearch(qSearch);
+    if (qTopic !== null) setTopic(qTopic);
+    if (qDiff !== null) setDifficulty(qDiff);
+  }, [searchParams]);
 
   const fetchQuestions = useCallback(async () => {
     setLoading(true);
@@ -57,6 +67,7 @@ export function DsaTrackerPage() {
         search: search || undefined,
         topic: topic || undefined,
         difficulty: difficulty || undefined,
+        company: company || undefined,
         status: status || undefined,
         page,
         limit: 15,
@@ -71,7 +82,7 @@ export function DsaTrackerPage() {
     } finally {
       setLoading(false);
     }
-  }, [search, topic, difficulty, status, page]);
+  }, [search, topic, difficulty, company, status, page]);
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -109,13 +120,13 @@ export function DsaTrackerPage() {
         pendingCount:
           nextStatus === 'solved' ? Math.max(0, prev.pendingCount - 1) : prev.pendingCount + 1,
       }));
-      showToast(
+      notify(
         nextStatus === 'solved'
           ? `Marked "${q.title}" as solved.`
           : `Moved "${q.title}" back to pending.`
       );
     } catch (err) {
-      setError(err.message || 'Could not update status.');
+      notify(err.message || 'Could not update status.', 'error');
     } finally {
       setUpdatingId(null);
     }
@@ -132,9 +143,9 @@ export function DsaTrackerPage() {
           item._id === q._id ? { ...item, isBookmarked: res.data.bookmarked } : item
         )
       );
-      showToast(res.data.bookmarked ? `Bookmarked "${q.title}".` : `Removed bookmark.`);
+      notify(res.data.bookmarked ? `Bookmarked "${q.title}".` : 'Removed bookmark.', 'info');
     } catch (err) {
-      setError(err.message || 'Failed to update bookmark.');
+      notify(err.message || 'Failed to update bookmark.', 'error');
     }
   };
 
@@ -178,7 +189,7 @@ export function DsaTrackerPage() {
         )
       );
       setActiveQuestion(null);
-      showToast('Progress and notes saved.');
+      notify('Progress and notes saved.');
       fetchQuestions();
     } catch (err) {
       setModalError(err.message || 'Could not save solution details.');
@@ -191,6 +202,7 @@ export function DsaTrackerPage() {
     setSearch('');
     setTopic('');
     setDifficulty('');
+    setCompany('');
     setStatus('');
     setPage(1);
     setRandomPick(null);
@@ -299,10 +311,10 @@ export function DsaTrackerPage() {
 
       {/* Filters */}
       <Card padding="p-4">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 items-end">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3 items-end">
           <div className="lg:col-span-2">
             <label htmlFor="dsa-search" className="block text-xs font-medium text-ink mb-1.5">
-              Search questions or companies
+              Search questions
             </label>
             <div className="relative">
               <Search className="w-3.5 h-3.5 text-ink-muted absolute left-3 top-1/2 -translate-y-1/2" />
@@ -314,7 +326,7 @@ export function DsaTrackerPage() {
                   setSearch(e.target.value);
                   setPage(1);
                 }}
-                placeholder="e.g. LRU Cache, Wissen, Arrays..."
+                placeholder="e.g. LRU Cache, Two Sum..."
                 className="w-full h-9 pl-8 pr-3 text-sm bg-surface text-ink border border-border rounded-md placeholder:text-ink-muted focus:outline-none focus:border-slate-500"
               />
             </div>
@@ -353,6 +365,22 @@ export function DsaTrackerPage() {
           </Select>
 
           <Select
+            label="Company"
+            value={company}
+            onChange={(e) => {
+              setCompany(e.target.value);
+              setPage(1);
+            }}
+          >
+            <option value="">All Companies</option>
+            {(filtersMeta.companies || []).map((c) => (
+              <option key={c} value={c}>
+                {c}
+              </option>
+            ))}
+          </Select>
+
+          <Select
             label="Status"
             value={status}
             onChange={(e) => {
@@ -366,7 +394,7 @@ export function DsaTrackerPage() {
           </Select>
         </div>
 
-        {(search || topic || difficulty || status) && (
+        {(search || topic || difficulty || company || status) && (
           <div className="mt-3 pt-3 border-t border-border flex items-center justify-between text-xs">
             <span className="text-ink-muted">Showing {pagination.total} matching questions</span>
             <button
@@ -379,12 +407,6 @@ export function DsaTrackerPage() {
           </div>
         )}
       </Card>
-
-      {toast && (
-        <div className="p-2.5 px-3.5 rounded-md border border-emerald-200 bg-emerald-50 text-xs text-emerald-700 dark:border-emerald-900 dark:bg-emerald-950/40 dark:text-emerald-300">
-          {toast}
-        </div>
-      )}
 
       {error && (
         <div className="p-3 rounded-md border border-red-200 bg-red-50 text-xs text-red-700 dark:border-red-900 dark:bg-red-950/40 dark:text-red-300">
@@ -402,7 +424,7 @@ export function DsaTrackerPage() {
           <div className="p-6">
             <EmptyState
               title="No matching DSA questions"
-              description="Try adjusting your search query, topic, or completion status filter."
+              description="Try adjusting your search query, topic, company, or completion status filter."
               action={
                 <Button size="sm" variant="secondary" onClick={clearFilters}>
                   Clear filters
@@ -464,10 +486,14 @@ export function DsaTrackerPage() {
                               key={tag}
                               type="button"
                               onClick={() => {
-                                setSearch(tag);
+                                setCompany((prev) => (prev === tag ? '' : tag));
                                 setPage(1);
                               }}
-                              className="px-1.5 py-0.5 rounded bg-surface-secondary border border-border hover:border-border-strong hover:text-ink transition-colors"
+                              className={`px-1.5 py-0.5 rounded border transition-colors ${
+                                company === tag
+                                  ? 'border-indigo-500 bg-indigo-500/10 text-ink'
+                                  : 'bg-surface-secondary border-border hover:border-border-strong hover:text-ink'
+                              }`}
                             >
                               {tag}
                             </button>

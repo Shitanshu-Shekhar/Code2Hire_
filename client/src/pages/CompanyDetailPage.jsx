@@ -1,30 +1,38 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import {
   ArrowLeft,
+  Bookmark,
   CheckSquare,
   ExternalLink,
   Info,
   Square,
 } from 'lucide-react';
 import { companyService } from '../services/companyService';
+import { bookmarkService } from '../services/bookmarkService';
+import { useToast } from '../context/ToastContext';
 import { Card, CardHeader } from '../components/ui/Card';
 import { Badge, DifficultyBadge } from '../components/ui/Badge';
 import { Button } from '../components/ui/Button';
+import { Select } from '../components/ui/Select';
 import { Textarea } from '../components/ui/Textarea';
 import { ProgressBar } from '../components/ui/ProgressBar';
 
 export function CompanyDetailPage() {
   const { slug } = useParams();
+  const { notify } = useToast();
+
   const [company, setCompany] = useState(null);
   const [notes, setNotes] = useState('');
+  const [topicFilter, setTopicFilter] = useState('');
+  const [difficultyFilter, setDifficultyFilter] = useState('');
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
-  const [savedNotice, setSavedNotice] = useState('');
   const [error, setError] = useState('');
 
   useEffect(() => {
     let active = true;
+    setLoading(true);
     (async () => {
       try {
         const res = await companyService.getCompany(slug);
@@ -53,7 +61,6 @@ export function CompanyDetailPage() {
     }
     const nextIds = Array.from(current);
 
-    // Optimistic update
     setCompany((prev) => ({
       ...prev,
       completedChecklistIds: nextIds,
@@ -66,25 +73,52 @@ export function CompanyDetailPage() {
 
     try {
       await companyService.updateProgress(slug, { completedChecklistIds: nextIds });
+      notify('Checklist progress updated.');
     } catch (err) {
-      setError(err.message || 'Failed to save checklist progress.');
+      notify(err.message || 'Failed to save checklist progress.', 'error');
+    }
+  };
+
+  const toggleBookmark = async () => {
+    if (!company) return;
+    try {
+      const res = await bookmarkService.toggleBookmark({
+        itemType: 'company',
+        itemId: company._id,
+      });
+      setCompany((prev) => ({ ...prev, isBookmarked: res.data.bookmarked }));
+      notify(res.data.bookmarked ? `Bookmarked ${company.name}.` : 'Bookmark removed.', 'info');
+    } catch (err) {
+      notify(err.message || 'Could not update bookmark.', 'error');
     }
   };
 
   const handleSaveNotes = async (e) => {
     e.preventDefault();
     setSaving(true);
-    setSavedNotice('');
     try {
       await companyService.updateProgress(slug, { notes });
-      setSavedNotice('Notes saved.');
-      setTimeout(() => setSavedNotice(''), 2500);
+      notify('Preparation notes saved.');
     } catch (err) {
-      setError(err.message || 'Failed to save notes.');
+      notify(err.message || 'Failed to save notes.', 'error');
     } finally {
       setSaving(false);
     }
   };
+
+  const dsaTopics = useMemo(() => {
+    if (!company?.dsaQuestions) return [];
+    return [...new Set(company.dsaQuestions.map((q) => q.topic))];
+  }, [company]);
+
+  const filteredQuestions = useMemo(() => {
+    if (!company?.dsaQuestions) return [];
+    return company.dsaQuestions.filter((q) => {
+      if (topicFilter && q.topic !== topicFilter) return false;
+      if (difficultyFilter && q.difficulty !== difficultyFilter) return false;
+      return true;
+    });
+  }, [company, topicFilter, difficultyFilter]);
 
   if (loading) {
     return <div className="text-xs font-mono text-ink-muted py-12 text-center">Loading guide...</div>;
@@ -118,14 +152,24 @@ export function CompanyDetailPage() {
           <p className="text-xs text-ink-secondary mt-0.5">{company.roleFocus}</p>
         </div>
 
-        {company.officialCareersUrl && (
-          <a href={company.officialCareersUrl} target="_blank" rel="noreferrer">
-            <Button variant="secondary" size="sm">
-              Official Careers
-              <ExternalLink className="w-3.5 h-3.5" />
-            </Button>
-          </a>
-        )}
+        <div className="flex flex-wrap items-center gap-2">
+          <Button variant="secondary" size="sm" onClick={toggleBookmark}>
+            <Bookmark
+              className={`w-3.5 h-3.5 ${
+                company.isBookmarked ? 'text-amber-500 fill-amber-500' : ''
+              }`}
+            />
+            {company.isBookmarked ? 'Bookmarked' : 'Bookmark'}
+          </Button>
+          {company.officialCareersUrl && (
+            <a href={company.officialCareersUrl} target="_blank" rel="noreferrer">
+              <Button variant="secondary" size="sm">
+                Official Careers
+                <ExternalLink className="w-3.5 h-3.5" />
+              </Button>
+            </a>
+          )}
+        </div>
       </div>
 
       {/* Overview & Source Transparency */}
@@ -198,8 +242,7 @@ export function CompanyDetailPage() {
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
               />
-              <div className="flex items-center justify-between">
-                <span className="text-xs text-emerald-600 dark:text-emerald-400">{savedNotice}</span>
+              <div className="flex items-center justify-end">
                 <Button type="submit" size="sm" loading={saving}>
                   Save notes
                 </Button>
@@ -209,11 +252,11 @@ export function CompanyDetailPage() {
         </Card>
       </div>
 
-      {/* Technical Concepts + DSA Questions */}
+      {/* Technical Concepts + Filterable DSA Questions */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
         <Card className="lg:col-span-6">
           <CardHeader
-            title="Technical Concepts"
+            title="Technical Concepts &amp; Resources"
             description="Source-labeled conceptual areas"
           />
           <div className="mt-4 space-y-3">
@@ -238,32 +281,62 @@ export function CompanyDetailPage() {
 
         <Card className="lg:col-span-6">
           <CardHeader
-            title="Recommended DSA Questions"
-            description="Practice problems reported for this company"
+            title="Company DSA Questions"
+            description="Filter reported practice problems by topic or difficulty"
           />
+
+          <div className="grid grid-cols-2 gap-2.5 mt-3">
+            <Select
+              value={topicFilter}
+              onChange={(e) => setTopicFilter(e.target.value)}
+            >
+              <option value="">All Topics</option>
+              {dsaTopics.map((t) => (
+                <option key={t} value={t}>
+                  {t}
+                </option>
+              ))}
+            </Select>
+            <Select
+              value={difficultyFilter}
+              onChange={(e) => setDifficultyFilter(e.target.value)}
+            >
+              <option value="">All Difficulties</option>
+              <option value="Easy">Easy</option>
+              <option value="Medium">Medium</option>
+              <option value="Hard">Hard</option>
+            </Select>
+          </div>
+
           <div className="mt-4 divide-y divide-border">
-            {company.dsaQuestions.map((q) => (
-              <div key={q.title} className="py-3 flex items-center justify-between gap-3 text-xs">
-                <div>
-                  <a
-                    href={q.url}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="font-medium text-ink hover:underline inline-flex items-center gap-1"
-                  >
-                    {q.title}
-                    <ExternalLink className="w-3 h-3 text-ink-muted" />
-                  </a>
-                  <p className="text-[11px] text-ink-muted mt-0.5">{q.topic}</p>
+            {filteredQuestions.length === 0 ? (
+              <p className="text-xs text-ink-muted py-4">
+                No questions match the selected filters.
+              </p>
+            ) : (
+              filteredQuestions.map((q) => (
+                <div key={q.title} className="py-3 flex items-center justify-between gap-3 text-xs">
+                  <div>
+                    <a
+                      href={q.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="font-medium text-ink hover:underline inline-flex items-center gap-1"
+                    >
+                      {q.title}
+                      <ExternalLink className="w-3 h-3 text-ink-muted" />
+                    </a>
+                    <p className="text-[11px] text-ink-muted mt-0.5">{q.topic}</p>
+                  </div>
+                  <div className="flex items-center gap-2 shrink-0">
+                    <DifficultyBadge difficulty={q.difficulty} />
+                    <Badge variant={q.sourceType === 'verified' ? 'blue' : 'neutral'}>
+                      {q.sourceType === 'verified' ? 'Verified' : 'Community'}
+                    </Badge>
+                  </div>
                 </div>
-                <div className="flex items-center gap-2 shrink-0">
-                  <DifficultyBadge difficulty={q.difficulty} />
-                  <Badge variant={q.sourceType === 'verified' ? 'blue' : 'neutral'}>
-                    {q.sourceType === 'verified' ? 'Verified' : 'Community'}
-                  </Badge>
-                </div>
-              </div>
-            ))}
+              ))
+            )}
           </div>
         </Card>
       </div>

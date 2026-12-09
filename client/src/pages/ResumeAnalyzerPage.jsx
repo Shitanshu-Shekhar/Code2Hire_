@@ -2,12 +2,14 @@ import { useEffect, useState } from 'react';
 import {
   AlertTriangle,
   CheckCircle2,
+  Download,
   FileSearch,
   History,
   Trash2,
   Upload,
 } from 'lucide-react';
 import { resumeService } from '../services/resumeService';
+import { useToast } from '../context/ToastContext';
 import { Card, CardHeader } from '../components/ui/Card';
 import { Badge } from '../components/ui/Badge';
 import { Button } from '../components/ui/Button';
@@ -15,41 +17,87 @@ import { Input } from '../components/ui/Input';
 import { Textarea } from '../components/ui/Textarea';
 import { ProgressBar } from '../components/ui/ProgressBar';
 import { EmptyState } from '../components/ui/EmptyState';
+import { ConfirmModal } from '../components/ui/ConfirmModal';
+
+function buildReportMarkdown(analysis) {
+  const lines = [
+    `# Code2Hire Resume Analysis Report`,
+    `- **Target Role:** ${analysis.targetRole}`,
+    `- **File:** ${analysis.fileName}`,
+    `- **Analyzed:** ${new Date(analysis.createdAt).toLocaleString()}`,
+    `- **AI Compatibility Estimate:** ${analysis.compatibilityScore} / 100`,
+    `- **Note:** ${analysis.scoreDisclaimer}`,
+    '',
+    '## Skills Detected',
+    ...(analysis.skillsDetected?.length ? analysis.skillsDetected.map((s) => `- ${s}`) : ['- None listed']),
+    '',
+    '## Missing Relevant Skills',
+    ...(analysis.missingSkills?.length ? analysis.missingSkills.map((s) => `- ${s}`) : ['- None flagged']),
+    '',
+    '## Project Feedback',
+    ...(analysis.projectFeedback?.length ? analysis.projectFeedback.map((s) => `- ${s}`) : ['- None']),
+    '',
+    '## Experience Feedback',
+    ...(analysis.experienceFeedback?.length ? analysis.experienceFeedback.map((s) => `- ${s}`) : ['- None']),
+    '',
+    '## Education Feedback',
+    ...(analysis.educationFeedback?.length ? analysis.educationFeedback.map((s) => `- ${s}`) : ['- None']),
+    '',
+    '## Weak Bullet Point Improvements',
+    ...(analysis.weakBulletPoints?.length
+      ? analysis.weakBulletPoints.flatMap((bp) => [
+          `- **Original:** ${bp.original}`,
+          `  - **Reason:** ${bp.reason}`,
+          `  - **Suggested:** ${bp.suggestion}`,
+        ])
+      : ['- None']),
+    '',
+    '## Actionable Recommendations',
+    ...(analysis.recommendations?.length ? analysis.recommendations.map((s) => `- ${s}`) : ['- None']),
+    '',
+    '## Target Role Alignment',
+    ...(analysis.targetJobImprovements?.length ? analysis.targetJobImprovements.map((s) => `- ${s}`) : ['- None']),
+  ];
+  return lines.join('\n');
+}
 
 export function ResumeAnalyzerPage() {
+  const { notify } = useToast();
+
   const [file, setFile] = useState(null);
+  const [dragging, setDragging] = useState(false);
   const [targetRole, setTargetRole] = useState('Software Engineer');
   const [jobDescription, setJobDescription] = useState('');
 
   const [submitting, setSubmitting] = useState(false);
+  const [uploadProgress, setUploadProgress] = useState(0);
   const [error, setError] = useState('');
 
   const [analyses, setAnalyses] = useState([]);
   const [selected, setSelected] = useState(null);
   const [loadingHistory, setLoadingHistory] = useState(true);
-
-  const loadHistory = async () => {
-    setLoadingHistory(true);
-    try {
-      const res = await resumeService.listAnalyses();
-      setAnalyses(res.data.analyses);
-      if (res.data.analyses.length > 0 && !selected) {
-        setSelected(res.data.analyses[0]);
-      }
-    } catch {
-      // ignore initial history load error
-    } finally {
-      setLoadingHistory(false);
-    }
-  };
+  const [deleteTarget, setDeleteTarget] = useState(null);
+  const [deleting, setDeleting] = useState(false);
 
   useEffect(() => {
-    loadHistory();
+    (async () => {
+      setLoadingHistory(true);
+      try {
+        const res = await resumeService.listAnalyses();
+        setAnalyses(res.data.analyses);
+        if (res.data.analyses.length > 0) {
+          setSelected(res.data.analyses[0]);
+        }
+      } catch {
+        // ignore initial load error
+      } finally {
+        setLoadingHistory(false);
+      }
+    })();
   }, []);
 
-  const handleFileChange = (e) => {
+  const validateAndPickFile = (picked) => {
     setError('');
-    const picked = e.target.files?.[0];
     if (!picked) {
       setFile(null);
       return;
@@ -67,12 +115,19 @@ export function ResumeAnalyzerPage() {
     setFile(picked);
   };
 
+  const handleDrop = (e) => {
+    e.preventDefault();
+    setDragging(false);
+    const dropped = e.dataTransfer?.files?.[0];
+    if (dropped) validateAndPickFile(dropped);
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError('');
 
     if (!file) {
-      setError('Please select a PDF resume file.');
+      setError('Please select or drop a PDF resume file.');
       return;
     }
     if (!targetRole.trim()) {
@@ -88,32 +143,61 @@ export function ResumeAnalyzerPage() {
     }
 
     setSubmitting(true);
+    setUploadProgress(0);
     try {
-      const res = await resumeService.analyzeResume(formData);
+      const res = await resumeService.analyzeResume(formData, (evt) => {
+        if (evt.total) {
+          setUploadProgress(Math.min(100, Math.round((evt.loaded / evt.total) * 100)));
+        }
+      });
       const created = res.data.analysis;
       setAnalyses((prev) => [created, ...prev]);
       setSelected(created);
       setFile(null);
+      notify('Resume analysis completed and saved.');
     } catch (err) {
       setError(err.message || 'Failed to analyze resume.');
+      notify(err.message || 'Resume analysis failed.', 'error');
     } finally {
       setSubmitting(false);
+      setUploadProgress(0);
     }
   };
 
-  const handleDelete = async (id) => {
+  const confirmDelete = async () => {
+    if (!deleteTarget) return;
+    setDeleting(true);
     try {
-      await resumeService.deleteAnalysis(id);
+      await resumeService.deleteAnalysis(deleteTarget._id);
       setAnalyses((prev) => {
-        const remaining = prev.filter((a) => a._id !== id);
-        if (selected?._id === id) {
+        const remaining = prev.filter((a) => a._id !== deleteTarget._id);
+        if (selected?._id === deleteTarget._id) {
           setSelected(remaining[0] || null);
         }
         return remaining;
       });
+      notify('Resume report deleted.', 'info');
+      setDeleteTarget(null);
     } catch (err) {
-      setError(err.message || 'Could not delete report.');
+      notify(err.message || 'Could not delete report.', 'error');
+    } finally {
+      setDeleting(false);
     }
+  };
+
+  const handleDownloadReport = () => {
+    if (!selected) return;
+    const md = buildReportMarkdown(selected);
+    const blob = new Blob([md], { type: 'text/markdown;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `code2hire-resume-report-${selected.targetRole.toLowerCase().replace(/\s+/g, '-')}.md`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+    notify('Analysis report downloaded.');
   };
 
   return (
@@ -121,7 +205,7 @@ export function ResumeAnalyzerPage() {
       <div>
         <h1 className="text-xl font-semibold tracking-tight text-ink">AI Resume Analyzer</h1>
         <p className="text-xs text-ink-secondary mt-1">
-          Upload your PDF resume for backend text extraction and structured Gemini AI compatibility review.
+          Drag and drop your PDF resume for backend text extraction and structured Gemini AI compatibility review.
         </p>
       </div>
 
@@ -144,25 +228,51 @@ export function ResumeAnalyzerPage() {
               )}
 
               <div>
-                <label className="block text-xs font-medium text-ink mb-1.5">
-                  Resume PDF
-                </label>
-                <label className="flex flex-col items-center justify-center p-5 border border-dashed border-border-strong rounded-md bg-surface-secondary/50 hover:bg-surface-secondary cursor-pointer transition-colors text-center">
+                <label className="block text-xs font-medium text-ink mb-1.5">Resume PDF</label>
+                <label
+                  onDragOver={(e) => {
+                    e.preventDefault();
+                    setDragging(true);
+                  }}
+                  onDragLeave={() => setDragging(false)}
+                  onDrop={handleDrop}
+                  className={`flex flex-col items-center justify-center p-5 border border-dashed rounded-md cursor-pointer transition-colors text-center ${
+                    dragging
+                      ? 'border-indigo-500 bg-indigo-500/5'
+                      : 'border-border-strong bg-surface-secondary/50 hover:bg-surface-secondary'
+                  }`}
+                >
                   <Upload className="w-5 h-5 text-ink-muted mb-2" />
                   <span className="text-xs font-medium text-ink">
-                    {file ? file.name : 'Click to choose PDF resume'}
+                    {file ? file.name : 'Drag & drop PDF here, or click to browse'}
                   </span>
                   <span className="text-[11px] text-ink-muted mt-0.5">
-                    {file ? `${(file.size / 1024).toFixed(1)} KB` : 'Text-selectable PDF · Max 5 MB'}
+                    {file
+                      ? `${(file.size / 1024).toFixed(1)} KB ready`
+                      : 'Text-selectable PDF · Max 5 MB'}
                   </span>
                   <input
                     type="file"
                     accept="application/pdf,.pdf"
-                    onChange={handleFileChange}
+                    onChange={(e) => validateAndPickFile(e.target.files?.[0])}
                     className="hidden"
                   />
                 </label>
               </div>
+
+              {submitting && (
+                <div className="space-y-1.5">
+                  <div className="flex items-center justify-between text-[11px] font-mono text-ink-muted">
+                    <span>
+                      {uploadProgress < 100
+                        ? `Uploading PDF (${uploadProgress}%)...`
+                        : 'Extracting text & analyzing with Gemini AI...'}
+                    </span>
+                    <span>{uploadProgress}%</span>
+                  </div>
+                  <ProgressBar value={uploadProgress} barClassName="bg-indigo-500" />
+                </div>
+              )}
 
               <Input
                 label="Target job title"
@@ -182,16 +292,13 @@ export function ResumeAnalyzerPage() {
 
               <Button type="submit" loading={submitting} className="w-full">
                 <FileSearch className="w-4 h-4" />
-                {submitting ? 'Extracting & Analyzing...' : 'Run AI Resume Analysis'}
+                {submitting ? 'Analyzing Resume...' : 'Run AI Resume Analysis'}
               </Button>
             </form>
           </Card>
 
           <Card>
-            <CardHeader
-              title="Saved Reports"
-              description={`${analyses.length} saved analyses`}
-            />
+            <CardHeader title="Saved Reports" description={`${analyses.length} saved analyses`} />
             <div className="mt-4">
               {loadingHistory ? (
                 <p className="text-xs text-ink-muted font-mono">Loading saved reports...</p>
@@ -234,7 +341,7 @@ export function ResumeAnalyzerPage() {
                             aria-label="Delete report"
                             onClick={(e) => {
                               e.stopPropagation();
-                              handleDelete(item._id);
+                              setDeleteTarget(item);
                             }}
                             className="p-1 text-ink-muted hover:text-red-600 rounded"
                           >
@@ -264,7 +371,7 @@ export function ResumeAnalyzerPage() {
               <Card>
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <div>
-                    <div className="flex items-center gap-2">
+                    <div className="flex flex-wrap items-center gap-2">
                       <h2 className="text-base font-semibold text-ink">{selected.targetRole}</h2>
                       <Badge variant="neutral">{selected.fileName}</Badge>
                     </div>
@@ -273,13 +380,24 @@ export function ResumeAnalyzerPage() {
                     </p>
                   </div>
 
-                  <div className="text-left sm:text-right">
-                    <p className="text-[11px] text-ink-muted uppercase tracking-wider">
-                      AI Compatibility Estimate
-                    </p>
-                    <p className="text-2xl font-semibold font-mono text-ink">
-                      {selected.compatibilityScore} / 100
-                    </p>
+                  <div className="flex items-center gap-4">
+                    <div className="text-left sm:text-right">
+                      <p className="text-[11px] text-ink-muted uppercase tracking-wider">
+                        AI Compatibility Estimate
+                      </p>
+                      <p className="text-2xl font-semibold font-mono text-ink">
+                        {selected.compatibilityScore} / 100
+                      </p>
+                    </div>
+                    <Button
+                      size="sm"
+                      variant="secondary"
+                      onClick={handleDownloadReport}
+                      title="Download report as Markdown"
+                    >
+                      <Download className="w-3.5 h-3.5" />
+                      Export
+                    </Button>
                   </div>
                 </div>
 
@@ -314,7 +432,7 @@ export function ResumeAnalyzerPage() {
 
                 <Card>
                   <CardHeader
-                    title="Missing Relevant Skills"
+                    title="Missing Relevant Skills &amp; Keywords"
                     description="Recommended for the target role"
                   />
                   <div className="flex flex-wrap gap-1.5 mt-3">
@@ -417,6 +535,16 @@ export function ResumeAnalyzerPage() {
           )}
         </div>
       </div>
+
+      <ConfirmModal
+        open={Boolean(deleteTarget)}
+        onClose={() => setDeleteTarget(null)}
+        onConfirm={confirmDelete}
+        loading={deleting}
+        title="Delete resume analysis?"
+        description={`This will permanently remove the saved report for "${deleteTarget?.targetRole || ''}".`}
+        confirmLabel="Delete Report"
+      />
     </div>
   );
 }

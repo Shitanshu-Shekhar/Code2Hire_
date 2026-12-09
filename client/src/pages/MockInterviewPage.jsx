@@ -8,6 +8,7 @@ import {
   Trash2,
 } from 'lucide-react';
 import { interviewService } from '../services/interviewService';
+import { useToast } from '../context/ToastContext';
 import { Card, CardHeader } from '../components/ui/Card';
 import { Badge } from '../components/ui/Badge';
 import { Button } from '../components/ui/Button';
@@ -16,6 +17,7 @@ import { Select } from '../components/ui/Select';
 import { Textarea } from '../components/ui/Textarea';
 import { ProgressBar } from '../components/ui/ProgressBar';
 import { EmptyState } from '../components/ui/EmptyState';
+import { ConfirmModal } from '../components/ui/ConfirmModal';
 
 const DEFAULT_META = {
   categories: ['Java', 'DSA', 'MERN Stack', 'DBMS', 'Operating Systems', 'Computer Networks', 'OOP', 'HR', 'Behavioral'],
@@ -25,6 +27,8 @@ const DEFAULT_META = {
 
 export function MockInterviewPage() {
   const [searchParams, setSearchParams] = useSearchParams();
+  const { notify } = useToast();
+
   const [meta, setMeta] = useState(DEFAULT_META);
   const [sessions, setSessions] = useState([]);
   const [activeSession, setActiveSession] = useState(null);
@@ -43,6 +47,9 @@ export function MockInterviewPage() {
   const [submittingAnswer, setSubmittingAnswer] = useState(false);
   const [error, setError] = useState('');
 
+  const [deleteTarget, setDeleteTarget] = useState(null);
+  const [deleting, setDeleting] = useState(false);
+
   useEffect(() => {
     (async () => {
       try {
@@ -60,7 +67,7 @@ export function MockInterviewPage() {
           setAnswers(detail.data.answers);
         }
       } catch {
-        // ignore load failure
+        // ignore initial load error
       }
     })();
   }, []);
@@ -92,8 +99,10 @@ export function MockInterviewPage() {
       setAnswers(initialAnswers);
       setAnswerText('');
       setSearchParams({ session: session._id });
+      notify(`Started ${config.category} mock interview.`);
     } catch (err) {
       setError(err.message || 'Failed to start AI mock interview.');
+      notify(err.message || 'Could not start interview.', 'error');
     } finally {
       setStarting(false);
     }
@@ -120,24 +129,36 @@ export function MockInterviewPage() {
       setSessions((prev) =>
         prev.map((s) => (s._id === updatedSession._id ? updatedSession : s))
       );
+      notify(
+        updatedSession.status === 'completed'
+          ? 'Interview completed! Final report generated.'
+          : `Question ${pendingQuestion.questionNumber} evaluated.`
+      );
     } catch (err) {
       setError(err.message || 'Failed to evaluate answer.');
+      notify(err.message || 'Answer evaluation failed.', 'error');
     } finally {
       setSubmittingAnswer(false);
     }
   };
 
-  const handleDeleteSession = async (id) => {
+  const confirmDeleteSession = async () => {
+    if (!deleteTarget) return;
+    setDeleting(true);
     try {
-      await interviewService.deleteSession(id);
-      setSessions((prev) => prev.filter((s) => s._id !== id));
-      if (activeSession?._id === id) {
+      await interviewService.deleteSession(deleteTarget._id);
+      setSessions((prev) => prev.filter((s) => s._id !== deleteTarget._id));
+      if (activeSession?._id === deleteTarget._id) {
         setActiveSession(null);
         setAnswers([]);
         setSearchParams({});
       }
+      notify('Interview session deleted.', 'info');
+      setDeleteTarget(null);
     } catch (err) {
-      setError(err.message || 'Failed to delete session.');
+      notify(err.message || 'Failed to delete session.', 'error');
+    } finally {
+      setDeleting(false);
     }
   };
 
@@ -267,7 +288,7 @@ export function MockInterviewPage() {
                           aria-label="Delete session"
                           onClick={(e) => {
                             e.stopPropagation();
-                            handleDeleteSession(s._id);
+                            setDeleteTarget(s);
                           }}
                           className="p-1 text-ink-muted hover:text-red-600 rounded"
                         >
@@ -459,7 +480,7 @@ export function MockInterviewPage() {
                         value={answerText}
                         onChange={(e) => setAnswerText(e.target.value)}
                       />
-                      <div className="flex items-center justify-between">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
                         <span className="text-[11px] text-ink-muted">
                           AI will evaluate accuracy, clarity, explanation quality &amp; completeness.
                         </span>
@@ -476,6 +497,16 @@ export function MockInterviewPage() {
           )}
         </div>
       </div>
+
+      <ConfirmModal
+        open={Boolean(deleteTarget)}
+        onClose={() => setDeleteTarget(null)}
+        onConfirm={confirmDeleteSession}
+        loading={deleting}
+        title="Delete interview session?"
+        description={`This will permanently delete the ${deleteTarget?.category || ''} interview session and all saved answers.`}
+        confirmLabel="Delete Session"
+      />
     </div>
   );
 }

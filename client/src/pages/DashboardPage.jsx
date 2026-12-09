@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ResponsiveContainer,
@@ -19,6 +19,9 @@ import {
   CalendarDays,
   Building2,
   FileSearch,
+  Compass,
+  PlayCircle,
+  CheckCircle2,
 } from 'lucide-react';
 import { dashboardService } from '../services/dashboardService';
 import { Card, CardHeader } from '../components/ui/Card';
@@ -34,6 +37,17 @@ export function DashboardPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [activityMetric, setActivityMetric] = useState('totalActions');
+
+  const todayFormatted = useMemo(
+    () =>
+      new Date().toLocaleDateString('en-US', {
+        weekday: 'long',
+        month: 'short',
+        day: 'numeric',
+        year: 'numeric',
+      }),
+    []
+  );
 
   useEffect(() => {
     let active = true;
@@ -55,11 +69,18 @@ export function DashboardPage() {
   if (loading) {
     return (
       <div className="space-y-6">
-        <div className="h-8 w-64 bg-surface-tertiary rounded animate-pulse" />
+        <div className="h-10 w-72 bg-surface-tertiary rounded animate-pulse" />
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {[1, 2, 3, 4].map((i) => (
-            <div key={i} className="h-28 bg-surface-secondary border border-border rounded-lg animate-pulse" />
+            <div
+              key={i}
+              className="h-28 bg-surface-secondary border border-border rounded-lg animate-pulse"
+            />
           ))}
+        </div>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <div className="lg:col-span-7 h-72 bg-surface-secondary border border-border rounded-lg animate-pulse" />
+          <div className="lg:col-span-5 h-72 bg-surface-secondary border border-border rounded-lg animate-pulse" />
         </div>
       </div>
     );
@@ -81,6 +102,7 @@ export function DashboardPage() {
     companyProgress,
     recentInterviews,
     upcomingContests,
+    continueLearning,
   } = data;
 
   const isBrandNewUser =
@@ -89,23 +111,72 @@ export function DashboardPage() {
     stats.resumeAnalysesCount === 0 &&
     stats.overallProgressPercent === 0;
 
+  // Build dynamic recommendations strictly from real DB metrics
+  const recommendations = [];
+  if (stats.totalSolved === 0) {
+    recommendations.push({
+      title: 'Solve your first DSA problem',
+      detail: 'Start with Easy Arrays or Strings in the 90-problem catalog to ignite your streak.',
+      to: '/dsa?difficulty=Easy',
+      cta: 'Open DSA Tracker',
+    });
+  } else if (continueLearning?.suggestedTopic) {
+    recommendations.push({
+      title: `Continue ${continueLearning.suggestedTopic.topic}`,
+      detail: `${continueLearning.suggestedTopic.solved}/${continueLearning.suggestedTopic.total} completed in this topic.`,
+      to: `/dsa?topic=${encodeURIComponent(continueLearning.suggestedTopic.topic)}`,
+      cta: 'Practice topic',
+    });
+  }
+
+  if (stats.resumeAnalysesCount === 0) {
+    recommendations.push({
+      title: 'Audit your PDF resume with Gemini AI',
+      detail: 'Identify missing skills and rewrite weak bullets for your target engineering role.',
+      to: '/resume-analyzer',
+      cta: 'Analyze Resume',
+    });
+  }
+
+  if (stats.completedInterviewsCount === 0) {
+    recommendations.push({
+      title: 'Run a baseline Mock Interview',
+      detail: 'Test Java, DSA, MERN, DBMS, or Behavioral readiness with structured rubric scoring.',
+      to: '/mock-interview',
+      cta: 'Start Interview',
+    });
+  }
+
+  if (continueLearning?.nextCompanyTrack) {
+    const c = continueLearning.nextCompanyTrack;
+    recommendations.push({
+      title: `Advance ${c.name} preparation`,
+      detail: `${c.completedCount}/${c.totalChecklistCount} checklist items completed (${c.percent}%).`,
+      to: `/companies/${c.slug}`,
+      cta: 'Open Track',
+    });
+  }
+
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-2 border-b border-border">
         <div>
-          <h1 className="text-xl font-semibold tracking-tight text-ink">
+          <p className="text-[11px] font-mono text-ink-muted">{todayFormatted}</p>
+          <h1 className="text-xl font-semibold tracking-tight text-ink mt-1">
             Welcome back, {user?.name?.split(' ')[0] || 'Student'}
           </h1>
-          <p className="text-xs text-ink-secondary mt-1">
-            Target Role: <span className="font-medium text-ink">{user?.targetRole || 'Software Engineer'}</span>
-            {' · '}All metrics below are computed directly from your saved activity.
-          </p>
+          <div className="flex flex-wrap items-center gap-2 mt-1.5 text-xs text-ink-secondary">
+            <span>Target Role:</span>
+            <Badge variant="blue">{user?.targetRole || 'Software Engineer'}</Badge>
+            {user?.college && <span className="text-ink-muted">· {user.college}</span>}
+          </div>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <Link to="/dsa">
             <Button variant="secondary" size="sm">
+              <Code2 className="w-3.5 h-3.5" />
               Practice DSA
             </Button>
           </Link>
@@ -128,7 +199,8 @@ export function DashboardPage() {
                 Your workspace starts at zero—take your first placement prep step
               </h2>
               <p className="text-xs text-ink-secondary mt-1">
-                Mark your first DSA problem as solved, upload your resume for an AI review, or complete a mock interview session.
+                Every number on this dashboard reflects real saved database records. Solve a problem,
+                analyze a PDF resume, or complete an interview to populate your analytics.
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-2 shrink-0">
@@ -151,14 +223,17 @@ export function DashboardPage() {
 
       {/* Top KPI Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <Card>
+        <Card className="hover:border-border-strong transition-colors">
           <div className="flex items-center justify-between text-xs text-ink-muted">
-            <span>DSA Questions Solved</span>
+            <span>Problems Solved</span>
             <Code2 className="w-4 h-4" />
           </div>
           <p className="text-2xl font-semibold font-mono text-ink mt-2">
             {stats.totalSolved}
-            <span className="text-sm font-normal text-ink-muted"> / {stats.totalQuestionsCatalog}</span>
+            <span className="text-sm font-normal text-ink-muted">
+              {' '}
+              / {stats.totalQuestionsCatalog}
+            </span>
           </p>
           <ProgressBar
             value={stats.totalSolved}
@@ -167,7 +242,7 @@ export function DashboardPage() {
           />
         </Card>
 
-        <Card>
+        <Card className="hover:border-border-strong transition-colors">
           <div className="flex items-center justify-between text-xs text-ink-muted">
             <span>Current Streak</span>
             <Flame className="w-4 h-4" />
@@ -176,11 +251,11 @@ export function DashboardPage() {
             {stats.currentStreak} {stats.currentStreak === 1 ? 'day' : 'days'}
           </p>
           <p className="text-xs text-ink-muted mt-2">
-            Active on consecutive days with coding or AI practice
+            Consecutive UTC days with saved coding or AI activity
           </p>
         </Card>
 
-        <Card>
+        <Card className="hover:border-border-strong transition-colors">
           <div className="flex items-center justify-between text-xs text-ink-muted">
             <span>Overall Preparation</span>
             <Target className="w-4 h-4" />
@@ -191,7 +266,7 @@ export function DashboardPage() {
           <ProgressBar value={stats.overallProgressPercent} className="mt-3" />
         </Card>
 
-        <Card>
+        <Card className="hover:border-border-strong transition-colors">
           <div className="flex items-center justify-between text-xs text-ink-muted">
             <span>AI Sessions &amp; Resumes</span>
             <MessageSquareCode className="w-4 h-4" />
@@ -200,8 +275,109 @@ export function DashboardPage() {
             {stats.completedInterviewsCount + stats.resumeAnalysesCount}
           </p>
           <p className="text-xs text-ink-muted mt-2">
-            {stats.completedInterviewsCount} interviews · {stats.resumeAnalysesCount} resume reports
+            {stats.completedInterviewsCount} completed interviews · {stats.resumeAnalysesCount} resume reports
           </p>
+        </Card>
+      </div>
+
+      {/* Continue Learning & Recommended Next Steps */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <Card className="lg:col-span-5">
+          <CardHeader
+            title="Continue Learning"
+            description="Pick up where you left off"
+            action={<PlayCircle className="w-4 h-4 text-ink-muted" />}
+          />
+          <div className="mt-4 space-y-3">
+            {continueLearning?.inProgressInterview && (
+              <Link
+                to={`/mock-interview?session=${continueLearning.inProgressInterview._id}`}
+                className="block p-3 rounded-md border border-indigo-200 dark:border-indigo-900/70 bg-surface-secondary hover:border-border-strong transition-colors"
+              >
+                <div className="flex items-center justify-between text-xs">
+                  <Badge variant="amber">Active Interview</Badge>
+                  <span className="font-mono text-ink-muted">
+                    Q{continueLearning.inProgressInterview.currentQuestionIndex}/
+                    {continueLearning.inProgressInterview.totalQuestions}
+                  </span>
+                </div>
+                <p className="text-xs font-semibold text-ink mt-2">
+                  {continueLearning.inProgressInterview.category} ·{' '}
+                  {continueLearning.inProgressInterview.jobRole}
+                </p>
+                <p className="text-[11px] text-ink-muted mt-0.5">
+                  Click to resume unanswered question →
+                </p>
+              </Link>
+            )}
+
+            {continueLearning?.suggestedTopic && (
+              <Link
+                to={`/dsa?topic=${encodeURIComponent(continueLearning.suggestedTopic.topic)}`}
+                className="block p-3 rounded-md border border-border bg-surface-secondary/50 hover:border-border-strong transition-colors"
+              >
+                <div className="flex items-center justify-between text-xs mb-1.5">
+                  <span className="font-medium text-ink">
+                    DSA Focus: {continueLearning.suggestedTopic.topic}
+                  </span>
+                  <span className="font-mono text-ink-muted">
+                    {continueLearning.suggestedTopic.solved}/{continueLearning.suggestedTopic.total}
+                  </span>
+                </div>
+                <ProgressBar
+                  value={continueLearning.suggestedTopic.solved}
+                  max={continueLearning.suggestedTopic.total}
+                />
+              </Link>
+            )}
+
+            {continueLearning?.nextCompanyTrack && (
+              <Link
+                to={`/companies/${continueLearning.nextCompanyTrack.slug}`}
+                className="block p-3 rounded-md border border-border bg-surface-secondary/50 hover:border-border-strong transition-colors"
+              >
+                <div className="flex items-center justify-between text-xs mb-1.5">
+                  <span className="font-medium text-ink">
+                    Company Track: {continueLearning.nextCompanyTrack.name}
+                  </span>
+                  <span className="font-mono text-ink-muted">
+                    {continueLearning.nextCompanyTrack.percent}%
+                  </span>
+                </div>
+                <ProgressBar value={continueLearning.nextCompanyTrack.percent} />
+              </Link>
+            )}
+          </div>
+        </Card>
+
+        <Card className="lg:col-span-7">
+          <CardHeader
+            title="Recommended Next Steps"
+            description="Tailored directly from your current preparation state"
+            action={<Compass className="w-4 h-4 text-ink-muted" />}
+          />
+          <div className="mt-4 divide-y divide-border">
+            {recommendations.slice(0, 3).map((rec) => (
+              <div
+                key={rec.title}
+                className="py-3 first:pt-0 last:pb-0 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+              >
+                <div className="flex items-start gap-2.5">
+                  <CheckCircle2 className="w-4 h-4 text-indigo-500 shrink-0 mt-0.5" />
+                  <div>
+                    <p className="text-xs font-semibold text-ink">{rec.title}</p>
+                    <p className="text-xs text-ink-muted mt-0.5">{rec.detail}</p>
+                  </div>
+                </div>
+                <Link to={rec.to} className="shrink-0">
+                  <Button size="sm" variant="secondary">
+                    {rec.cta}
+                    <ArrowRight className="w-3 h-3" />
+                  </Button>
+                </Link>
+              </div>
+            ))}
+          </div>
         </Card>
       </div>
 
@@ -297,11 +473,7 @@ export function DashboardPage() {
                       {bucket.solved} / {bucket.total}
                     </span>
                   </div>
-                  <ProgressBar
-                    value={bucket.solved}
-                    max={bucket.total}
-                    barClassName={barClass}
-                  />
+                  <ProgressBar value={bucket.solved} max={bucket.total} barClassName={barClass} />
                 </div>
               );
             })}
@@ -351,7 +523,7 @@ export function DashboardPage() {
 
         <Card className="lg:col-span-6">
           <CardHeader
-            title="Recently Solved Questions"
+            title="Recent Activity"
             description="Latest completed DSA problems"
             action={
               <Link to="/dsa" className="text-xs font-medium text-ink hover:underline">

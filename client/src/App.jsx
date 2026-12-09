@@ -1,6 +1,7 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { ThemeProvider } from './context/ThemeContext';
 import { AuthProvider } from './context/AuthContext';
+import { ToastProvider } from './context/ToastContext';
 import { ProtectedRoute } from './components/layout/ProtectedRoute';
 import { AppShell } from './components/layout/AppShell';
 import { LandingPage } from './pages/LandingPage';
@@ -16,42 +17,46 @@ import { ContestsPage } from './pages/ContestsPage';
 import { AnalyticsPage } from './pages/AnalyticsPage';
 import { BookmarksPage } from './pages/BookmarksPage';
 import { ProfilePage } from './pages/ProfilePage';
+import { SettingsPage } from './pages/SettingsPage';
 
 export default function App() {
   return (
     <ThemeProvider>
-      <AuthProvider>
-        <BrowserRouter>
-          <Routes>
-            {/* Public routes */}
-            <Route path="/" element={<LandingPage />} />
-            <Route path="/login" element={<LoginPage />} />
-            <Route path="/register" element={<RegisterPage />} />
+      <ToastProvider>
+        <AuthProvider>
+          <BrowserRouter>
+            <Routes>
+              {/* Public routes */}
+              <Route path="/" element={<LandingPage />} />
+              <Route path="/login" element={<LoginPage />} />
+              <Route path="/register" element={<RegisterPage />} />
 
-            {/* Protected student workspace */}
-            <Route
-              element={
-                <ProtectedRoute>
-                  <AppShell />
-                </ProtectedRoute>
-              }
-            >
-              <Route path="/dashboard" element={<DashboardPage />} />
-              <Route path="/dsa" element={<DsaTrackerPage />} />
-              <Route path="/companies" element={<CompaniesPage />} />
-              <Route path="/companies/:slug" element={<CompanyDetailPage />} />
-              <Route path="/resume-analyzer" element={<ResumeAnalyzerPage />} />
-              <Route path="/mock-interview" element={<MockInterviewPage />} />
-              <Route path="/contests" element={<ContestsPage />} />
-              <Route path="/analytics" element={<AnalyticsPage />} />
-              <Route path="/bookmarks" element={<BookmarksPage />} />
-              <Route path="/profile" element={<ProfilePage />} />
-            </Route>
+              {/* Protected student workspace */}
+              <Route
+                element={
+                  <ProtectedRoute>
+                    <AppShell />
+                  </ProtectedRoute>
+                }
+              >
+                <Route path="/dashboard" element={<DashboardPage />} />
+                <Route path="/dsa" element={<DsaTrackerPage />} />
+                <Route path="/companies" element={<CompaniesPage />} />
+                <Route path="/companies/:slug" element={<CompanyDetailPage />} />
+                <Route path="/resume-analyzer" element={<ResumeAnalyzerPage />} />
+                <Route path="/mock-interview" element={<MockInterviewPage />} />
+                <Route path="/contests" element={<ContestsPage />} />
+                <Route path="/analytics" element={<AnalyticsPage />} />
+                <Route path="/bookmarks" element={<BookmarksPage />} />
+                <Route path="/profile" element={<ProfilePage />} />
+                <Route path="/settings" element={<SettingsPage />} />
+              </Route>
 
-            <Route path="*" element={<Navigate to="/" replace />} />
-          </Routes>
-        </BrowserRouter>
-      </AuthProvider>
+              <Route path="*" element={<Navigate to="/" replace />} />
+            </Routes>
+          </BrowserRouter>
+        </AuthProvider>
+      </ToastProvider>
     </ThemeProvider>
   );
 }

@@ -5,9 +5,12 @@ import { Button } from './components/ui/Button';
 import { DifficultyBadge } from './components/ui/Badge';
 import { ProgressBar } from './components/ui/ProgressBar';
 import { EmptyState } from './components/ui/EmptyState';
+import { ConfirmModal } from './components/ui/ConfirmModal';
 import { LandingPage } from './pages/LandingPage';
+import { SettingsPage } from './pages/SettingsPage';
 import { ThemeProvider } from './context/ThemeContext';
 import { AuthProvider } from './context/AuthContext';
+import { ToastProvider } from './context/ToastContext';
 
 // Provide minimal localStorage shim for Node SSR test environment
 if (typeof globalThis.localStorage === 'undefined') {
@@ -55,5 +58,29 @@ describe('Code2Hire UI Primitives & Landing Page', () => {
     expect(html).toContain('Get Started');
     expect(html).toContain('Explore Features');
     expect(html).toContain('Wissen Technology');
+  });
+
+  it('renders SettingsPage and ConfirmModal cleanly', () => {
+    const html = renderToStaticMarkup(
+      <MemoryRouter>
+        <ThemeProvider>
+          <ToastProvider>
+            <AuthProvider>
+              <SettingsPage />
+              <ConfirmModal
+                open={true}
+                onClose={() => {}}
+                onConfirm={() => {}}
+                title="Delete report?"
+              />
+            </AuthProvider>
+          </ToastProvider>
+        </ThemeProvider>
+      </MemoryRouter>
+    );
+    expect(html).toContain('Workspace Settings');
+    expect(html).toContain('Light Theme');
+    expect(html).toContain('Dark Theme');
+    expect(html).toContain('Delete report?');
   });
 });

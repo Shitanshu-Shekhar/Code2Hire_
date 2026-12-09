@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Plus, Save, X } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import { useToast } from '../context/ToastContext';
 import { userService } from '../services/userService';
 import { Card, CardHeader } from '../components/ui/Card';
 import { Input } from '../components/ui/Input';
@@ -9,6 +10,7 @@ import { Badge } from '../components/ui/Badge';
 
 export function ProfilePage() {
   const { user, updateUser } = useAuth();
+  const { notify } = useToast();
 
   const [form, setForm] = useState({
     name: user?.name || '',
@@ -57,8 +59,10 @@ export function ProfilePage() {
       });
       updateUser(res.data.user);
       setSuccessMsg('Profile updated successfully.');
+      notify('Profile updated successfully.');
     } catch (err) {
       setError(err.message || 'Failed to update profile.');
+      notify(err.message || 'Failed to update profile.', 'error');
     } finally {
       setSaving(false);
     }

@@ -17,16 +17,16 @@
 }
 
 .dark {
-  --surface: #0a0a0c;
-  --surface-secondary: #111114;
-  --surface-tertiary: #18181d;
-  --border: #23232a;
-  --border-strong: #34343f;
-  --ink: #f4f4f5;
-  --ink-secondary: #a1a1aa;
-  --ink-muted: #71717a;
-  --accent: #f4f4f5;
-  --accent-hover: #e4e4e7;
+  --surface: #0f1117;
+  --surface-secondary: #161922;
+  --surface-tertiary: #1e222e;
+  --border: #262b38;
+  --border-strong: #353b4d;
+  --ink: #edf0f7;
+  --ink-secondary: #a0a8ba;
+  --ink-muted: #70798f;
+  --accent: #f4f6fb;
+  --accent-hover: #e2e8f0;
   --accent-subtle: #1e293b;
 }
 
@@ -40,12 +40,43 @@
   body {
     background-color: var(--surface);
     color: var(--ink);
-    transition: background-color 150ms ease, color 150ms ease;
+    transition: background-color 180ms ease, color 180ms ease;
+    overflow-x: hidden;
   }
 
   * {
     border-color: var(--border);
   }
+}
+
+@keyframes c2hFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes c2hToastIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-page-enter {
+  animation: c2hFadeIn 160ms ease-out both;
+}
+
+.animate-toast-in {
+  animation: c2hToastIn 160ms ease-out both;
 }
 
 /* Subtle scrollbar for tables and sidebars */

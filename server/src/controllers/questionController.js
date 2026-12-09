@@ -9,6 +9,7 @@ export const getQuestions = asyncHandler(async (req, res) => {
     search = '',
     topic = '',
     difficulty = '',
+    company = '',
     status = '',
     page = 1,
     limit = 20,
@@ -24,17 +25,27 @@ export const getQuestions = asyncHandler(async (req, res) => {
   if (difficulty && DSA_DIFFICULTIES.includes(difficulty)) {
     query.difficulty = difficulty;
   }
+  if (company.trim()) {
+    query.companyTags = company.trim();
+  }
   if (search.trim()) {
     const regex = new RegExp(search.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i');
     query.$or = [{ title: regex }, { topic: regex }, { companyTags: regex }];
   }
 
   const [allCatalogQuestions, allMatchingQuestions, userProgressRows, userBookmarks] = await Promise.all([
-    DSAQuestion.find().select('_id topic').lean(),
+    DSAQuestion.find().select('_id topic companyTags').lean(),
     DSAQuestion.find(query).sort({ order: 1, createdAt: 1 }).lean(),
     UserProgress.find({ userId }).lean(),
     Bookmark.find({ userId, itemType: 'question' }).lean(),
   ]);
+
+  const companySet = new Set();
+  for (const catQ of allCatalogQuestions) {
+    for (const tag of catQ.companyTags || []) {
+      companySet.add(tag);
+    }
+  }
 
   const progressMap = new Map(userProgressRows.map((p) => [p.questionId.toString(), p]));
   const bookmarkSet = new Set(userBookmarks.map((b) => b.questionId?.toString()).filter(Boolean));
@@ -92,6 +103,7 @@ export const getQuestions = asyncHandler(async (req, res) => {
       filters: {
         topics: DSA_TOPICS,
         difficulties: DSA_DIFFICULTIES,
+        companies: Array.from(companySet).sort(),
       },
       topicStats: Array.from(topicStatsMap.values()),
     },
