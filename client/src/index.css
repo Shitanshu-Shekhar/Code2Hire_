@@ -43,12 +43,66 @@
   body {
     background-color: var(--surface);
     color: var(--ink);
-    transition: background-color 180ms ease, color 180ms ease;
+    transition: background-color 240ms ease, color 240ms ease, border-color 240ms ease;
     overflow-x: hidden;
   }
 
   * {
     border-color: var(--border);
+  }
+}
+
+@keyframes c2hShimmer {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(260%) skewX(-18deg);
+  }
+}
+
+.c2h-badge-shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(37, 99, 235, 0.16),
+    transparent
+  );
+  animation: c2hShimmer 3.2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.dark .c2h-badge-shimmer::after {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(96, 165, 250, 0.22),
+    transparent
+  );
+}
+
+.c2h-dot-grid {
+  background-image: radial-gradient(rgba(100, 116, 139, 0.26) 1px, transparent 1px);
+  background-size: 24px 24px;
+  -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 32%, #000 35%, transparent 100%);
+  mask-image: radial-gradient(ellipse 75% 65% at 50% 32%, #000 35%, transparent 100%);
+}
+
+.dark .c2h-dot-grid {
+  background-image: radial-gradient(rgba(148, 163, 184, 0.22) 1px, transparent 1px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .c2h-badge-shimmer::after {
+    animation: none;
   }
 }
 

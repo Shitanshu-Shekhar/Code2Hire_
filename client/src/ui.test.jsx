@@ -59,6 +59,9 @@ describe('Code2Hire UI Primitives & Landing Page', () => {
     expect(html).toContain('Your Preparation. Your Progress. Your Next Opportunity.');
     expect(html).toContain('Get Started');
     expect(html).toContain('Explore Features');
+    expect(html).toContain('Placement Readiness 72%');
+    expect(html).toContain('Check your readiness in 30 seconds');
+    expect(html).toContain('90+ curated problems');
     expect(html).toContain('Wissen Technology');
   });
 

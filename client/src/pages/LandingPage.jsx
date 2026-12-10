@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import { MotionConfig, motion, useReducedMotion } from 'framer-motion';
 import {
   ArrowRight,
   BarChart3,
@@ -12,12 +13,13 @@ import {
   FileSearch,
   Layers,
   MessageSquareCode,
-  ShieldCheck,
-  Sparkles,
   Target,
   UserPlus,
 } from 'lucide-react';
-import { PublicNavbar } from '../components/layout/PublicNavbar';
+import { Navbar } from '../components/landing/Navbar';
+import { Hero } from '../components/landing/Hero';
+import { ReadinessQuiz } from '../components/landing/ReadinessQuiz';
+import { StatsStrip } from '../components/landing/StatsStrip';
 import { Footer } from '../components/layout/Footer';
 import { Button } from '../components/ui/Button';
 import { Badge, DifficultyBadge } from '../components/ui/Badge';
@@ -148,6 +150,7 @@ const READINESS_PILLARS = [
 
 export function LandingPage() {
   const navigate = useNavigate();
+  const prefersReducedMotion = useReducedMotion();
   const [activeScreen, setActiveScreen] = useState('dashboard');
   const [dsaRows, setDsaRows] = useState(INITIAL_DSA_ROWS);
   const [checklist, setChecklist] = useState(INITIAL_WISSEN_CHECKLIST);
@@ -160,6 +163,15 @@ export function LandingPage() {
   const solvedPreviewCount = dsaRows.filter((r) => r.solved).length;
   const checklistDoneCount = checklist.filter((c) => c.done).length;
 
+  const revealProps = prefersReducedMotion
+    ? {}
+    : {
+        initial: { opacity: 0, y: 18 },
+        whileInView: { opacity: 1, y: 0 },
+        viewport: { once: true, amount: 0.15 },
+        transition: { duration: 0.45, ease: 'easeOut' },
+      };
+
   const handleQuickStartSubmit = (e) => {
     e.preventDefault();
     const params = new URLSearchParams();
@@ -170,257 +182,153 @@ export function LandingPage() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-surface text-ink">
-      <PublicNavbar />
+    <MotionConfig reducedMotion="user">
+      <div className="min-h-screen flex flex-col bg-surface text-ink">
+        <Navbar />
 
-      <main className="flex-1">
-        {/* 1. Hero Section — Clean White Canvas */}
-        <section className="relative overflow-hidden border-b border-border bg-surface">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-16 pb-20 lg:pt-24 lg:pb-24">
-            <div className="max-w-3xl mx-auto text-center space-y-6">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-accent-border bg-accent-subtle text-xs font-medium text-accent">
-                <Sparkles className="w-3.5 h-3.5" />
-                <span>AI-Powered Placement Preparation Platform</span>
-              </div>
+        <main className="flex-1">
+          {/* 1. Hero Section + 3D Scroll-linked Product Preview */}
+          <Hero />
 
-              <h1 className="text-3xl sm:text-5xl font-bold tracking-tight text-ink leading-[1.12]">
-                Your Preparation. Your Progress. Your Next Opportunity.
-              </h1>
+          {/* 2. Interactive 30-Second Placement Readiness Quiz */}
+          <ReadinessQuiz />
 
-              <p className="text-base sm:text-lg text-ink-secondary leading-relaxed max-w-2xl mx-auto">
-                Everything you need to prepare for software engineering interviews, track your coding
-                progress and improve your placement readiness.
-              </p>
+          {/* 3. Animated Key Platform Stats Strip */}
+          <StatsStrip />
 
-              <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
-                <Link to="/register">
-                  <Button variant="brand" size="lg" className="rounded-lg px-6">
-                    Get Started
-                    <ArrowRight className="w-4 h-4" />
-                  </Button>
-                </Link>
-                <a href="#inside-app">
-                  <Button variant="secondary" size="lg" className="rounded-lg px-6">
-                    Explore Features
-                  </Button>
-                </a>
-              </div>
+          {/* 4. Core Features Section */}
+          <section id="features" className="border-b border-border bg-surface">
+            <div className="max-w-6xl mx-auto px-4 sm:px-6 py-20 lg:py-24">
+              <motion.div {...revealProps} className="max-w-2xl mb-12">
+                <p className="text-xs font-semibold uppercase tracking-widest text-accent">
+                  Core Features
+                </p>
+                <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-ink mt-2">
+                  Focused tools for every stage of technical hiring
+                </h2>
+                <p className="text-sm text-ink-secondary mt-3 leading-relaxed">
+                  Replace scattered spreadsheets, bookmarks, and interview notes with a unified
+                  placement platform engineered for clarity.
+                </p>
+              </motion.div>
 
-              <div className="pt-3 flex flex-wrap items-center justify-center gap-6 text-xs text-ink-muted">
-                <span className="inline-flex items-center gap-1.5">
-                  <ShieldCheck className="w-3.5 h-3.5 text-accent" />
-                  Private JWT-secured student accounts
-                </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-accent" />
-                  90 curated LeetCode problems
-                </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-accent" />
-                  Real MongoDB analytics
-                </span>
-              </div>
-            </div>
-
-            {/* Hero Product Window Mockup */}
-            <div className="mt-14 max-w-5xl mx-auto rounded-lg border border-border bg-surface shadow-sm overflow-hidden">
-              <div className="px-4 py-3 border-b border-border bg-surface-secondary flex items-center justify-between">
-                <div className="flex items-center gap-2">
-                  <span className="w-2.5 h-2.5 rounded-full bg-slate-300 dark:bg-slate-600" />
-                  <span className="w-2.5 h-2.5 rounded-full bg-slate-300 dark:bg-slate-600" />
-                  <span className="w-2.5 h-2.5 rounded-full bg-slate-300 dark:bg-slate-600" />
-                  <span className="ml-2 text-xs font-mono text-ink-muted">
-                    code2hire.app / dashboard
-                  </span>
-                </div>
-                <Badge variant="blue">Live Workspace Preview</Badge>
-              </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-12">
-                {/* Mini Sidebar Preview */}
-                <div className="hidden md:block md:col-span-3 border-r border-border p-4 bg-surface space-y-4 text-xs">
-                  <div className="space-y-1">
-                    <p className="text-[10px] font-semibold uppercase tracking-wider text-ink-muted px-2">
-                      Workspace
-                    </p>
-                    {['Dashboard', 'DSA Tracker', 'Company Prep', 'Contests'].map((item, idx) => (
-                      <div
-                        key={item}
-                        className={`px-2.5 py-1.5 rounded-md font-medium ${
-                          idx === 0
-                            ? 'bg-accent-subtle text-accent border border-accent-border'
-                            : 'text-ink-secondary'
-                        }`}
-                      >
-                        {item}
+              <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                {CORE_FEATURES.map((feature, idx) => {
+                  const Icon = feature.icon;
+                  return (
+                    <motion.div
+                      key={feature.title}
+                      initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true, amount: 0.15 }}
+                      transition={{
+                        duration: 0.4,
+                        delay: prefersReducedMotion ? 0 : idx * 0.05,
+                        ease: 'easeOut',
+                      }}
+                      className="p-6 rounded-lg border border-border bg-surface-secondary/50 hover:border-accent-border hover:bg-surface transition-all shadow-[0_1px_2px_rgba(15,23,42,0.02)]"
+                    >
+                      <div className="w-10 h-10 rounded-lg bg-accent-subtle border border-accent-border text-accent flex items-center justify-center mb-4">
+                        <Icon className="w-5 h-5" />
                       </div>
-                    ))}
-                  </div>
-                  <div className="space-y-1">
-                    <p className="text-[10px] font-semibold uppercase tracking-wider text-ink-muted px-2">
-                      AI Preparation
-                    </p>
-                    {['Resume Analyzer', 'Voice Interview', 'Mock Interview'].map((item) => (
-                      <div key={item} className="px-2.5 py-1.5 rounded-md text-ink-secondary">
-                        {item}
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Main Snapshot */}
-                <div className="md:col-span-9 p-5 sm:p-6 space-y-5 bg-surface-secondary/50">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <div>
-                      <p className="text-sm font-semibold text-ink">Student Placement Overview</p>
-                      <p className="text-xs text-ink-muted">
-                        All counts start at zero and reflect real database records
+                      <h3 className="text-sm font-semibold text-ink">{feature.title}</h3>
+                      <p className="text-xs text-ink-secondary leading-relaxed mt-2">
+                        {feature.description}
                       </p>
-                    </div>
-                    <Badge variant="neutral">Target: Software Engineer</Badge>
-                  </div>
+                    </motion.div>
+                  );
+                })}
+              </div>
+            </div>
+          </section>
 
-                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                    <div className="p-3.5 rounded-lg border border-border bg-surface">
-                      <p className="text-[11px] text-ink-muted">Problems Solved</p>
-                      <p className="text-lg font-semibold font-mono text-ink mt-1">0 / 90</p>
-                    </div>
-                    <div className="p-3.5 rounded-lg border border-border bg-surface">
-                      <p className="text-[11px] text-ink-muted">Current Streak</p>
-                      <p className="text-lg font-semibold font-mono text-ink mt-1">0 days</p>
-                    </div>
-                    <div className="p-3.5 rounded-lg border border-border bg-surface">
-                      <p className="text-[11px] text-ink-muted">Company Tracks</p>
-                      <p className="text-lg font-semibold font-mono text-ink mt-1">8 Ready</p>
-                    </div>
-                    <div className="p-3.5 rounded-lg border border-border bg-surface">
-                      <p className="text-[11px] text-ink-muted">AI Modules</p>
-                      <p className="text-lg font-semibold font-mono text-ink mt-1">Gemini</p>
-                    </div>
-                  </div>
+          {/* 5. Clean Light "How It Works" Section */}
+          <section
+            id="how-it-works"
+            className="relative overflow-hidden bg-surface-secondary text-ink border-b border-border"
+          >
+            <div className="max-w-6xl mx-auto px-4 sm:px-6 py-20 lg:py-24">
+              <motion.div {...revealProps} className="max-w-2xl mb-14">
+                <p className="text-xs font-semibold uppercase tracking-widest text-accent">
+                  How It Works
+                </p>
+                <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-ink mt-3 leading-tight">
+                  Students don&apos;t just practice.
+                  <br />
+                  They get interview-ready.
+                </h2>
+                <p className="text-sm text-ink-secondary mt-4 leading-relaxed">
+                  From an empty profile to confident technical rounds—here is the exact workflow
+                  students follow inside Code2Hire.
+                </p>
+              </motion.div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+                {WORKFLOW_STEPS.map((item, idx) => {
+                  const Icon = item.icon;
+                  return (
+                    <motion.div
+                      key={item.step}
+                      initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true, amount: 0.15 }}
+                      transition={{
+                        duration: 0.4,
+                        delay: prefersReducedMotion ? 0 : idx * 0.05,
+                        ease: 'easeOut',
+                      }}
+                      className="p-5 rounded-lg border border-border bg-surface space-y-3 hover:border-accent-border transition-colors"
+                    >
+                      <div className="w-10 h-10 rounded-lg border border-accent-border bg-accent-subtle flex items-center justify-center text-accent">
+                        <Icon className="w-5 h-5" />
+                      </div>
+                      <p className="text-[11px] font-mono font-semibold tracking-wider text-accent">
+                        {item.step}
+                      </p>
+                      <h3 className="text-sm font-semibold text-ink">{item.title}</h3>
+                      <p className="text-xs text-ink-secondary leading-relaxed">{item.description}</p>
+                    </motion.div>
+                  );
+                })}
+              </div>
+            </div>
+          </section>
+
+          {/* 6. "Inside the App" Interactive Product Showcase */}
+          <section
+            id="inside-app"
+            className="border-b border-border bg-surface"
+          >
+            <div className="max-w-6xl mx-auto px-4 sm:px-6 py-20 lg:py-24">
+              <motion.div {...revealProps} className="text-center max-w-2xl mx-auto mb-10">
+                <p className="text-xs font-semibold uppercase tracking-widest text-accent">
+                  Inside the App
+                </p>
+                <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-ink mt-2">
+                  Real screens. No filler.
+                </h2>
+                <p className="text-sm text-ink-secondary mt-3">
+                  Switch between modules below to interact with the actual Code2Hire workspace experience.
+                </p>
+
+                {/* Pill Tab Switcher */}
+                <div className="mt-7 inline-flex flex-wrap items-center justify-center gap-1 p-1.5 rounded-lg bg-surface-secondary border border-border shadow-sm">
+                  {INSIDE_TABS.map((tab) => (
+                    <button
+                      key={tab.id}
+                      type="button"
+                      onClick={() => setActiveScreen(tab.id)}
+                      className={`px-4 py-1.5 text-xs font-medium rounded-md transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
+                        activeScreen === tab.id
+                          ? 'bg-accent text-white shadow-sm'
+                          : 'text-ink-secondary hover:text-ink hover:bg-surface'
+                      }`}
+                    >
+                      {tab.label}
+                    </button>
+                  ))}
                 </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* 2. Features Section — Light Grey Subtle Contrast */}
-        <section id="features" className="border-b border-border bg-surface-secondary">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 py-20 lg:py-24">
-            <div className="max-w-2xl mb-12">
-              <p className="text-xs font-semibold uppercase tracking-widest text-accent">
-                Core Features
-              </p>
-              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-ink mt-2">
-                Focused tools for every stage of technical hiring
-              </h2>
-              <p className="text-sm text-ink-secondary mt-3 leading-relaxed">
-                Replace scattered spreadsheets, bookmarks, and interview notes with a unified
-                placement platform engineered for clarity.
-              </p>
-            </div>
-
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-              {CORE_FEATURES.map((feature) => {
-                const Icon = feature.icon;
-                return (
-                  <div
-                    key={feature.title}
-                    className="p-6 rounded-lg border border-border bg-surface hover:border-accent-border transition-colors shadow-[0_1px_2px_rgba(15,23,42,0.02)]"
-                  >
-                    <div className="w-10 h-10 rounded-lg bg-accent-subtle border border-accent-border text-accent flex items-center justify-center mb-4">
-                      <Icon className="w-5 h-5" />
-                    </div>
-                    <h3 className="text-sm font-semibold text-ink">{feature.title}</h3>
-                    <p className="text-xs text-ink-secondary leading-relaxed mt-2">
-                      {feature.description}
-                    </p>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        </section>
-
-        {/* 3. Clean Light "How It Works" Section */}
-        <section
-          id="how-it-works"
-          className="relative overflow-hidden bg-surface text-ink border-b border-border"
-        >
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 py-20 lg:py-24">
-            <div className="max-w-2xl mb-14">
-              <p className="text-xs font-semibold uppercase tracking-widest text-accent">
-                How It Works
-              </p>
-              <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-ink mt-3 leading-tight">
-                Students don&apos;t just practice.
-                <br />
-                They get interview-ready.
-              </h2>
-              <p className="text-sm text-ink-secondary mt-4 leading-relaxed">
-                From an empty profile to confident technical rounds—here is the exact workflow
-                students follow inside Code2Hire.
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-              {WORKFLOW_STEPS.map((item) => {
-                const Icon = item.icon;
-                return (
-                  <div
-                    key={item.step}
-                    className="p-5 rounded-lg border border-border bg-surface-secondary/60 space-y-3"
-                  >
-                    <div className="w-10 h-10 rounded-lg border border-accent-border bg-accent-subtle flex items-center justify-center text-accent">
-                      <Icon className="w-5 h-5" />
-                    </div>
-                    <p className="text-[11px] font-mono font-semibold tracking-wider text-accent">
-                      {item.step}
-                    </p>
-                    <h3 className="text-sm font-semibold text-ink">{item.title}</h3>
-                    <p className="text-xs text-ink-secondary leading-relaxed">{item.description}</p>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        </section>
-
-        {/* 4. "Inside the App" Interactive Product Showcase */}
-        <section
-          id="inside-app"
-          className="border-b border-border bg-surface-secondary"
-        >
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 py-20 lg:py-24">
-            <div className="text-center max-w-2xl mx-auto mb-10">
-              <p className="text-xs font-semibold uppercase tracking-widest text-accent">
-                Inside the App
-              </p>
-              <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-ink mt-2">
-                Real screens. No filler.
-              </h2>
-              <p className="text-sm text-ink-secondary mt-3">
-                Switch between modules below to interact with the actual Code2Hire workspace experience.
-              </p>
-
-              {/* Pill Tab Switcher */}
-              <div className="mt-7 inline-flex flex-wrap items-center justify-center gap-1 p-1.5 rounded-lg bg-surface border border-border shadow-sm">
-                {INSIDE_TABS.map((tab) => (
-                  <button
-                    key={tab.id}
-                    type="button"
-                    onClick={() => setActiveScreen(tab.id)}
-                    className={`px-4 py-1.5 text-xs font-medium rounded-md transition-colors ${
-                      activeScreen === tab.id
-                        ? 'bg-accent text-white shadow-sm'
-                        : 'text-ink-secondary hover:text-ink hover:bg-surface-secondary'
-                    }`}
-                  >
-                    {tab.label}
-                  </button>
-                ))}
-              </div>
-            </div>
+              </motion.div>
 
             {/* Interactive Mockup Frame */}
             <div className="max-w-3xl mx-auto rounded-lg border border-border bg-surface shadow-sm overflow-hidden">
@@ -645,10 +553,10 @@ export function LandingPage() {
           </div>
         </section>
 
-        {/* 5. "Why Code2Hire" Editorial Story + Placement Pillars */}
-        <section id="why-code2hire" className="border-b border-border bg-surface">
+        {/* 7. "Why Code2Hire" Editorial Story + Placement Pillars */}
+        <section id="why-code2hire" className="border-b border-border bg-surface-secondary">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 py-20 lg:py-24">
-            <div className="max-w-3xl mx-auto text-center space-y-4">
+            <motion.div {...revealProps} className="max-w-3xl mx-auto text-center space-y-4">
               <p className="text-xs font-semibold uppercase tracking-widest text-accent">
                 Why Code2Hire
               </p>
@@ -661,13 +569,21 @@ export function LandingPage() {
                 Code2Hire brings every workflow together into one fast, developer-focused workspace
                 backed by real data.
               </p>
-            </div>
+            </motion.div>
 
             <div className="grid md:grid-cols-3 gap-5 mt-14">
-              {READINESS_PILLARS.map((pillar) => (
-                <div
+              {READINESS_PILLARS.map((pillar, idx) => (
+                <motion.div
                   key={pillar.title}
-                  className="p-6 rounded-lg border border-border bg-surface-secondary/70 flex flex-col justify-between"
+                  initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.15 }}
+                  transition={{
+                    duration: 0.4,
+                    delay: prefersReducedMotion ? 0 : idx * 0.06,
+                    ease: 'easeOut',
+                  }}
+                  className="p-6 rounded-lg border border-border bg-surface flex flex-col justify-between hover:border-accent-border transition-colors"
                 >
                   <div>
                     <p className="text-[11px] font-mono font-semibold text-accent">
@@ -681,17 +597,20 @@ export function LandingPage() {
                   <p className="text-[11px] font-mono text-ink-muted pt-4 mt-5 border-t border-border">
                     {pillar.meta}
                   </p>
-                </div>
+                </motion.div>
               ))}
             </div>
           </div>
         </section>
 
-        {/* 6. Clean Blue + White CTA Card + Quick Start Form */}
-        <section className="bg-surface-secondary py-20 lg:py-24">
+        {/* 8. Clean Blue + White CTA Card + Quick Start Form */}
+        <section className="bg-surface py-20 lg:py-24">
           <div className="max-w-5xl mx-auto px-4 sm:px-6 space-y-12">
             {/* Clean Light Blue Highlighted CTA Banner */}
-            <div className="rounded-xl border border-accent-border bg-surface px-6 py-12 sm:px-12 sm:py-14 text-center shadow-sm">
+            <motion.div
+              {...revealProps}
+              className="rounded-xl border border-accent-border bg-surface-secondary/70 px-6 py-12 sm:px-12 sm:py-14 text-center shadow-sm"
+            >
               <p className="text-xs font-semibold uppercase tracking-widest text-accent">
                 Get Started
               </p>
@@ -703,10 +622,14 @@ export function LandingPage() {
                 across DSA, companies, resumes, and mock interviews.
               </p>
               <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
-                <Link to="/register">
-                  <Button variant="brand" size="lg" className="rounded-lg px-7">
-                    Create Free Account
-                    <ArrowRight className="w-4 h-4" />
+                <Link to="/register" className="group">
+                  <Button
+                    variant="brand"
+                    size="lg"
+                    className="rounded-lg px-7 hover:-translate-y-0.5 hover:shadow-[0_10px_24px_-6px_rgba(37,99,235,0.42)] transition-all"
+                  >
+                    <span>Create Free Account</span>
+                    <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
                   </Button>
                 </Link>
                 <Link to="/login">
@@ -715,10 +638,13 @@ export function LandingPage() {
                   </Button>
                 </Link>
               </div>
-            </div>
+            </motion.div>
 
             {/* Bottom Split Section — Pre-fill Onboarding & Launch */}
-            <div className="grid md:grid-cols-12 gap-8 items-center rounded-xl border border-border bg-surface p-7 sm:p-10 shadow-sm">
+            <motion.div
+              {...revealProps}
+              className="grid md:grid-cols-12 gap-8 items-center rounded-xl border border-border bg-surface p-7 sm:p-10 shadow-sm"
+            >
               <div className="md:col-span-5 space-y-3">
                 <p className="text-xs font-semibold uppercase tracking-widest text-accent">
                   Start Your Track
@@ -797,12 +723,13 @@ export function LandingPage() {
                   <ArrowRight className="w-4 h-4" />
                 </Button>
               </form>
-            </div>
+            </motion.div>
           </div>
         </section>
       </main>
 
       <Footer />
     </div>
+    </MotionConfig>
   );
 }
