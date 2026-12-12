@@ -10,6 +10,8 @@ import { LandingPage } from './pages/LandingPage';
 import { SettingsPage } from './pages/SettingsPage';
 import { VoiceInterviewPage } from './pages/VoiceInterviewPage';
 import { PlacementReadinessPage } from './pages/PlacementReadinessPage';
+import { CompetitiveHubPage } from './pages/CompetitiveHubPage';
+import { ContestHistoryPage } from './pages/ContestHistoryPage';
 import { ThemeProvider } from './context/ThemeContext';
 import { AuthProvider } from './context/AuthContext';
 import { ToastProvider } from './context/ToastContext';
@@ -105,5 +107,22 @@ describe('Code2Hire UI Primitives & Landing Page', () => {
     expect(html).toContain('AI Voice Mock Interview');
     expect(html).toContain('Start Voice Interview');
     expect(html).toContain('AI Placement Readiness Engine');
+  });
+
+  it('renders CompetitiveHubPage and ContestHistoryPage cleanly', () => {
+    const html = renderToStaticMarkup(
+      <MemoryRouter>
+        <ThemeProvider>
+          <ToastProvider>
+            <AuthProvider>
+              <CompetitiveHubPage />
+              <ContestHistoryPage />
+            </AuthProvider>
+          </ToastProvider>
+        </ThemeProvider>
+      </MemoryRouter>
+    );
+    expect(html).toContain('Competitive Programming Hub');
+    expect(html).toContain('Unified Contest History');
   });
 });

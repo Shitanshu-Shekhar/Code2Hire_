@@ -16,6 +16,8 @@ import { MockInterviewPage } from './pages/MockInterviewPage';
 import { VoiceInterviewPage } from './pages/VoiceInterviewPage';
 import { PlacementReadinessPage } from './pages/PlacementReadinessPage';
 import { ContestsPage } from './pages/ContestsPage';
+import { CompetitiveHubPage } from './pages/CompetitiveHubPage';
+import { ContestHistoryPage } from './pages/ContestHistoryPage';
 import { AnalyticsPage } from './pages/AnalyticsPage';
 import { BookmarksPage } from './pages/BookmarksPage';
 import { ProfilePage } from './pages/ProfilePage';
@@ -49,6 +51,8 @@ export default function App() {
                 <Route path="/voice-interview" element={<VoiceInterviewPage />} />
                 <Route path="/mock-interview" element={<MockInterviewPage />} />
                 <Route path="/placement-readiness" element={<PlacementReadinessPage />} />
+                <Route path="/cp-hub" element={<CompetitiveHubPage />} />
+                <Route path="/cp-contests" element={<ContestHistoryPage />} />
                 <Route path="/contests" element={<ContestsPage />} />
                 <Route path="/analytics" element={<AnalyticsPage />} />
                 <Route path="/bookmarks" element={<BookmarksPage />} />

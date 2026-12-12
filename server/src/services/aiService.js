@@ -757,3 +757,56 @@ Return ONLY valid JSON:
     ).trim(),
   };
 }
+
+export async function generatePlatformInsightsWithAI({
+  leetcodeSummary,
+  codeforcesSummary,
+  algorithmicSummary,
+}) {
+  const prompt = `
+You are a competitive programming coach helping a computer science student improve on LeetCode and Codeforces.
+Analyze ONLY the verified statistics provided below. Do not invent unsolved problem counts or unrecorded contests.
+
+LEETCODE METRICS:
+${JSON.stringify(leetcodeSummary || { connected: false })}
+
+CODEFORCES METRICS:
+${JSON.stringify(codeforcesSummary || { connected: false })}
+
+ALGORITHMIC SUMMARY:
+${JSON.stringify(algorithmicSummary)}
+
+Return STRICT JSON matching this schema:
+{
+  "summary": string (2 concise sentences summarizing current level and momentum),
+  "recommendations": [
+    {
+      "title": string (short actionable title),
+      "focusArea": string (e.g. "Dynamic Programming", "Contest Speed", "Medium Consistency"),
+      "rationale": string (reference actual numbers from the input metrics),
+      "actionPlan": string (concrete practice plan for the next 7-14 days),
+      "priority": "High" | "Medium" | "Low"
+    }
+  ]
+}
+`.trim();
+
+  const raw = await generateStructuredJson(prompt);
+  const recs = Array.isArray(raw.recommendations)
+    ? raw.recommendations
+        .filter((r) => r && r.title)
+        .slice(0, 5)
+        .map((r) => ({
+          title: String(r.title).trim(),
+          focusArea: String(r.focusArea || 'Problem Solving').trim(),
+          rationale: String(r.rationale || '').trim(),
+          actionPlan: String(r.actionPlan || '').trim(),
+          priority: ['High', 'Medium', 'Low'].includes(r.priority) ? r.priority : 'Medium',
+        }))
+    : [];
+
+  return {
+    summary: String(raw.summary || '').trim(),
+    recommendations: recs,
+  };
+}

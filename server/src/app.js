@@ -18,6 +18,7 @@ import contestRoutes from './routes/contestRoutes.js';
 import bookmarkRoutes from './routes/bookmarkRoutes.js';
 import searchRoutes from './routes/searchRoutes.js';
 import readinessRoutes from './routes/readinessRoutes.js';
+import platformRoutes from './routes/platformRoutes.js';
 
 const app = express();
 
@@ -74,6 +75,7 @@ app.use('/api/contests', contestRoutes);
 app.use('/api/bookmarks', bookmarkRoutes);
 app.use('/api/search', searchRoutes);
 app.use('/api/readiness', readinessRoutes);
+app.use('/api/platforms', platformRoutes);
 
 app.use(notFoundHandler);
 app.use(errorHandler);

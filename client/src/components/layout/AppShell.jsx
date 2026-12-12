@@ -24,6 +24,8 @@ import {
   ExternalLink,
   Mic,
   Compass,
+  Trophy,
+  TrendingUp,
 } from 'lucide-react';
 import { Logo } from '../ui/Logo';
 import { ThemeToggle } from '../ui/ThemeToggle';
@@ -41,7 +43,8 @@ const NAV_GROUPS = [
       { to: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
       { to: '/dsa', label: 'DSA Tracker', icon: Code2 },
       { to: '/companies', label: 'Company Preparation', icon: Building2 },
-      { to: '/contests', label: 'Contests', icon: CalendarDays },
+      { to: '/cp-hub', label: 'Competitive Hub', icon: Trophy },
+      { to: '/contests', label: 'Upcoming Contests', icon: CalendarDays },
     ],
   },
   {
@@ -56,6 +59,7 @@ const NAV_GROUPS = [
     label: 'Insights',
     items: [
       { to: '/placement-readiness', label: 'Placement Readiness', icon: Compass },
+      { to: '/cp-contests', label: 'CP Contest History', icon: TrendingUp },
       { to: '/analytics', label: 'Analytics', icon: BarChart3 },
       { to: '/bookmarks', label: 'Bookmarks', icon: Bookmark },
     ],
