@@ -2,8 +2,8 @@ import { useMemo } from 'react';
 
 function getIntensityClass(count) {
   if (!count || count <= 0) return 'bg-surface-tertiary';
-  if (count === 1) return 'bg-blue-200 dark:bg-blue-900/70';
-  if (count <= 3) return 'bg-blue-400 dark:bg-blue-700';
+  if (count === 1) return 'bg-blue-200 dark:bg-[#27282C]';
+  if (count <= 3) return 'bg-blue-400 dark:bg-[#52525B]';
   return 'bg-accent';
 }
 
@@ -106,8 +106,8 @@ export function ActivityHeatmap({
         <div className="flex items-center gap-1.5">
           <span>Less</span>
           <span className="w-2.5 h-2.5 rounded-[2px] bg-surface-tertiary" />
-          <span className="w-2.5 h-2.5 rounded-[2px] bg-blue-200 dark:bg-blue-900/70" />
-          <span className="w-2.5 h-2.5 rounded-[2px] bg-blue-400 dark:bg-blue-700" />
+          <span className="w-2.5 h-2.5 rounded-[2px] bg-blue-200 dark:bg-[#27282C]" />
+          <span className="w-2.5 h-2.5 rounded-[2px] bg-blue-400 dark:bg-[#52525B]" />
           <span className="w-2.5 h-2.5 rounded-[2px] bg-accent" />
           <span>More</span>
         </div>

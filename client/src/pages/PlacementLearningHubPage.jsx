@@ -312,7 +312,7 @@ export function PlacementLearningHubPage() {
                   onClick={() => setDsaLangTab(lang)}
                   className={`px-4 py-1.5 text-xs font-medium rounded-md transition-colors ${
                     dsaLangTab === lang
-                      ? 'bg-accent text-white shadow-sm'
+                      ? 'bg-accent text-accent-ink shadow-sm'
                       : 'text-ink-secondary hover:text-ink'
                   }`}
                 >

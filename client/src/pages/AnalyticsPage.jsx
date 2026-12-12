@@ -121,8 +121,8 @@ export function AnalyticsPage() {
                   type="monotone"
                   dataKey="cumulativeSolved"
                   name="Cumulative Solved"
-                  stroke="#2563EB"
-                  fill="#2563EB"
+                  stroke="var(--accent)"
+                  fill="var(--accent)"
                   fillOpacity={0.14}
                   strokeWidth={2}
                 />
@@ -153,7 +153,7 @@ export function AnalyticsPage() {
                   tickLine={false}
                 />
                 <Tooltip contentStyle={TOOLTIP_STYLE} />
-                <Bar dataKey="solved" name="Solved" fill="#2563EB" radius={[4, 4, 0, 0]} maxBarSize={36} />
+                <Bar dataKey="solved" name="Solved" fill="var(--accent)" radius={[4, 4, 0, 0]} maxBarSize={36} />
                 <Bar dataKey="total" name="Total Catalog" fill="var(--border-strong)" radius={[4, 4, 0, 0]} maxBarSize={36} />
               </BarChart>
             </ResponsiveContainer>
@@ -188,7 +188,7 @@ export function AnalyticsPage() {
                   tick={{ fontSize: 11, fill: 'var(--ink-secondary)' }}
                 />
                 <Tooltip contentStyle={TOOLTIP_STYLE} />
-                <Bar dataKey="solved" name="Solved" fill="#2563EB" radius={[0, 4, 4, 0]} />
+                <Bar dataKey="solved" name="Solved" fill="var(--accent)" radius={[0, 4, 4, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -216,8 +216,8 @@ export function AnalyticsPage() {
                   tickLine={false}
                 />
                 <Tooltip contentStyle={TOOLTIP_STYLE} />
-                <Bar dataKey="questionsSolved" name="DSA Solved" fill="#2563EB" radius={[4, 4, 0, 0]} maxBarSize={28} />
-                <Bar dataKey="interviewsCompleted" name="Interviews" fill="#60A5FA" radius={[4, 4, 0, 0]} maxBarSize={28} />
+                <Bar dataKey="questionsSolved" name="DSA Solved" fill="var(--accent)" radius={[4, 4, 0, 0]} maxBarSize={28} />
+                <Bar dataKey="interviewsCompleted" name="Interviews" fill="var(--chart-secondary)" radius={[4, 4, 0, 0]} maxBarSize={28} />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -318,7 +318,7 @@ export function AnalyticsPage() {
                     <Bar
                       dataKey="score"
                       name="Compatibility Estimate (%)"
-                      fill="#2563EB"
+                      fill="var(--accent)"
                       radius={[4, 4, 0, 0]}
                       maxBarSize={36}
                     />

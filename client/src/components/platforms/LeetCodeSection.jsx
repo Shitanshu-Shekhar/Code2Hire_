@@ -46,7 +46,7 @@ export function LeetCodeSection({ connection, data, heatmapDays = [] }) {
 
   const diffChartData = [
     { name: 'Easy', count: data.easySolved ?? 0, fill: '#10b981' },
-    { name: 'Medium', count: data.mediumSolved ?? 0, fill: '#2563eb' },
+    { name: 'Medium', count: data.mediumSolved ?? 0, fill: 'var(--accent)' },
     { name: 'Hard', count: data.hardSolved ?? 0, fill: '#ef4444' },
   ];
 
@@ -189,9 +189,9 @@ export function LeetCodeSection({ connection, data, heatmapDays = [] }) {
                     type="monotone"
                     dataKey="rating"
                     name="Rating"
-                    stroke="#2563EB"
+                    stroke="var(--accent)"
                     strokeWidth={2}
-                    dot={{ r: 3, fill: '#2563EB' }}
+                    dot={{ r: 3, fill: 'var(--accent)' }}
                   />
                 </LineChart>
               </ResponsiveContainer>

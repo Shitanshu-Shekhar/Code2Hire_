@@ -280,7 +280,7 @@ export function DsaTrackerPage() {
             }}
             className={`px-3 py-1.5 text-xs font-medium rounded-lg border shrink-0 transition-colors ${
               topic === ''
-                ? 'bg-accent text-white border-transparent shadow-sm'
+                ? 'bg-accent text-accent-ink border-transparent shadow-sm'
                 : 'bg-surface text-ink-secondary border-border hover:text-ink hover:bg-surface-secondary'
             }`}
           >
@@ -296,7 +296,7 @@ export function DsaTrackerPage() {
               }}
               className={`px-3 py-1.5 text-xs font-medium rounded-lg border shrink-0 transition-colors ${
                 topic === ts.topic
-                  ? 'bg-accent text-white border-transparent shadow-sm'
+                  ? 'bg-accent text-accent-ink border-transparent shadow-sm'
                   : 'bg-surface text-ink-secondary border-border hover:text-ink hover:bg-surface-secondary'
               }`}
             >

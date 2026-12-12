@@ -412,7 +412,7 @@ export function ResumeAnalyzerPage() {
                             selected.compatibilityScore >= 75
                               ? '#10b981'
                               : selected.compatibilityScore >= 50
-                                ? '#2563eb'
+                                ? 'var(--accent)'
                                 : '#ef4444'
                           }
                           strokeWidth="6"
@@ -545,7 +545,7 @@ export function ResumeAnalyzerPage() {
                           onClick={() => setQuestionTab(tab.id)}
                           className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors ${
                             questionTab === tab.id
-                              ? 'bg-accent text-white border-transparent'
+                              ? 'bg-accent text-accent-ink border-transparent'
                               : 'bg-surface text-ink-secondary border-border hover:text-ink'
                           }`}
                         >

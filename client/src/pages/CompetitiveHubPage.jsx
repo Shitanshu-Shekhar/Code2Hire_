@@ -287,7 +287,7 @@ export function CompetitiveHubPage() {
                         onClick={() => setRange(opt.id)}
                         className={`px-3 py-1.5 text-xs font-medium rounded-lg border transition-colors ${
                           range === opt.id
-                            ? 'bg-accent text-white border-transparent shadow-sm'
+                            ? 'bg-accent text-accent-ink border-transparent shadow-sm'
                             : 'bg-surface text-ink-secondary border-border hover:text-ink hover:bg-surface-secondary'
                         }`}
                       >
@@ -398,8 +398,8 @@ export function CompetitiveHubPage() {
                           <YAxis allowDecimals={false} tick={{ fontSize: 11, fill: 'var(--ink-muted)' }} axisLine={false} tickLine={false} />
                           <Tooltip contentStyle={TOOLTIP_STYLE} />
                           <Legend wrapperStyle={{ fontSize: '11px' }} />
-                          <Bar dataKey="leetcode" name="LeetCode" fill="#2563EB" radius={[4, 4, 0, 0]} maxBarSize={26} />
-                          <Bar dataKey="codeforces" name="Codeforces" fill="#60A5FA" radius={[4, 4, 0, 0]} maxBarSize={26} />
+                          <Bar dataKey="leetcode" name="LeetCode" fill="var(--accent)" radius={[4, 4, 0, 0]} maxBarSize={26} />
+                          <Bar dataKey="codeforces" name="Codeforces" fill="var(--chart-secondary)" radius={[4, 4, 0, 0]} maxBarSize={26} />
                         </BarChart>
                       </ResponsiveContainer>
                     </div>
@@ -422,7 +422,7 @@ export function CompetitiveHubPage() {
                           <Tooltip contentStyle={TOOLTIP_STYLE} />
                           <Legend wrapperStyle={{ fontSize: '11px' }} />
                           <Bar dataKey="easy" name="Easy" fill="#10b981" radius={[3, 3, 0, 0]} maxBarSize={24} />
-                          <Bar dataKey="medium" name="Medium" fill="#2563EB" radius={[3, 3, 0, 0]} maxBarSize={24} />
+                          <Bar dataKey="medium" name="Medium" fill="var(--accent)" radius={[3, 3, 0, 0]} maxBarSize={24} />
                           <Bar dataKey="hard" name="Hard" fill="#ef4444" radius={[3, 3, 0, 0]} maxBarSize={24} />
                         </BarChart>
                       </ResponsiveContainer>

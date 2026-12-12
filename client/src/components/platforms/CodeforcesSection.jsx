@@ -155,9 +155,9 @@ export function CodeforcesSection({ connection, data, heatmapDays = [] }) {
                     type="monotone"
                     dataKey="rating"
                     name="Rating"
-                    stroke="#2563EB"
+                    stroke="var(--accent)"
                     strokeWidth={2}
-                    dot={ratingSeries.length <= 25 ? { r: 3, fill: '#2563EB' } : false}
+                    dot={ratingSeries.length <= 25 ? { r: 3, fill: 'var(--accent)' } : false}
                   />
                 </LineChart>
               </ResponsiveContainer>
@@ -177,7 +177,7 @@ export function CodeforcesSection({ connection, data, heatmapDays = [] }) {
                 <XAxis dataKey="range" tick={{ fontSize: 10, fill: 'var(--ink-muted)' }} axisLine={false} tickLine={false} />
                 <YAxis allowDecimals={false} tick={{ fontSize: 11, fill: 'var(--ink-muted)' }} axisLine={false} tickLine={false} />
                 <Tooltip contentStyle={TOOLTIP_STYLE} />
-                <Bar dataKey="count" name="Solved" fill="#2563EB" radius={[4, 4, 0, 0]} maxBarSize={36} />
+                <Bar dataKey="count" name="Solved" fill="var(--accent)" radius={[4, 4, 0, 0]} maxBarSize={36} />
               </BarChart>
             </ResponsiveContainer>
           </div>

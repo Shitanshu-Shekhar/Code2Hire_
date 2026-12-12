@@ -1,7 +1,7 @@
 export function Card({ children, className = '', padding = 'p-5', ...props }) {
   return (
     <div
-      className={`bg-surface border border-border rounded-lg shadow-[0_1px_2px_rgba(15,23,42,0.03)] ${padding} ${className}`}
+      className={`bg-surface border border-border rounded-lg shadow-[0_1px_2px_rgba(15,23,42,0.03)] dark:shadow-[0_1px_3px_rgba(0,0,0,0.4)] ${padding} ${className}`}
       {...props}
     >
       {children}

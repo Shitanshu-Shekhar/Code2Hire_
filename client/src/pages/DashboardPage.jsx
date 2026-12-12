@@ -456,7 +456,7 @@ export function DashboardPage() {
                         ? 'Mock Interviews'
                         : 'Total Actions'
                   }
-                  fill="#2563EB"
+                  fill="var(--accent)"
                   radius={[5, 5, 0, 0]}
                   maxBarSize={36}
                 />

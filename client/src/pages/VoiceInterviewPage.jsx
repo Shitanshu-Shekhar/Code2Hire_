@@ -325,7 +325,7 @@ export function VoiceInterviewPage() {
         const x = i * (barWidth + 4);
         const y = (height - barHeight) / 2;
 
-        ctx.fillStyle = '#3B82F6';
+        ctx.fillStyle = document.documentElement.classList.contains('dark') ? '#E5E5E5' : '#3B82F6';
         ctx.beginPath();
         ctx.roundRect(x, y, barWidth, barHeight, 2);
         ctx.fill();
@@ -865,7 +865,7 @@ export function VoiceInterviewPage() {
                   <div
                     className={`w-12 h-12 rounded-lg flex items-center justify-center border transition-all ${
                       isAiSpeaking
-                        ? 'bg-accent-subtle border-accent ring-4 ring-blue-500/15'
+                        ? 'bg-accent-subtle border-accent ring-4 ring-blue-500/15 dark:ring-white/10'
                         : 'bg-accent-subtle/70 border-accent-border'
                     }`}
                   >
@@ -905,7 +905,7 @@ export function VoiceInterviewPage() {
                     {activeQuestion.categoryTag}
                   </span>
                   {activeQuestion.isFollowUp && (
-                    <span className="px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200 dark:bg-blue-950/50 dark:text-blue-300 dark:border-blue-900 text-[11px]">
+                    <span className="px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200 dark:bg-[#D6B45A]/10 dark:text-[#D6B45A] dark:border-[#D6B45A]/30 text-[11px]">
                       Adaptive Follow-up
                     </span>
                   )}

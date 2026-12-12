@@ -469,7 +469,7 @@ export function PlacementReadinessPage() {
                             type="monotone"
                             dataKey="score"
                             name="Readiness Score (%)"
-                            stroke="#2563EB"
+                            stroke="var(--accent)"
                             strokeWidth={2}
                             dot={{ r: 3 }}
                           />

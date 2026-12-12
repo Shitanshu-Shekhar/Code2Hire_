@@ -17,11 +17,11 @@ const TRUST_ITEMS = [
 ];
 
 const STUDENT_AVATARS = [
-  { initials: 'SS', bg: 'bg-blue-600 text-white' },
-  { initials: 'AK', bg: 'bg-sky-500 text-white' },
-  { initials: 'PR', bg: 'bg-indigo-600 text-white' },
-  { initials: 'NM', bg: 'bg-slate-700 text-white' },
-  { initials: 'RV', bg: 'bg-blue-500 text-white' },
+  { initials: 'SS', bg: 'bg-blue-600 text-white dark:bg-[#222326] dark:text-[#F5F5F5] dark:border dark:border-[#3A3B3F]' },
+  { initials: 'AK', bg: 'bg-sky-500 text-white dark:bg-[#222326] dark:text-[#F5F5F5] dark:border dark:border-[#3A3B3F]' },
+  { initials: 'PR', bg: 'bg-indigo-600 text-white dark:bg-[#222326] dark:text-[#F5F5F5] dark:border dark:border-[#3A3B3F]' },
+  { initials: 'NM', bg: 'bg-slate-700 text-white dark:bg-[#222326] dark:text-[#F5F5F5] dark:border dark:border-[#3A3B3F]' },
+  { initials: 'RV', bg: 'bg-blue-500 text-white dark:bg-[#222326] dark:text-[#F5F5F5] dark:border dark:border-[#3A3B3F]' },
 ];
 
 export function Hero() {
@@ -73,21 +73,21 @@ export function Hero() {
     <section
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className="relative overflow-hidden border-b border-border bg-surface"
+      className="relative overflow-hidden border-b border-border bg-surface-main"
     >
       {/* Dot-grid pattern fading toward edges */}
       <div aria-hidden="true" className="absolute inset-0 c2h-dot-grid pointer-events-none" />
 
-      {/* Soft blue/indigo radial glow behind headline */}
+      {/* Soft radial glow behind headline */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_62%_48%_at_50%_18%,rgba(37,99,235,0.12),rgba(79,70,229,0.05)_50%,transparent_80%)] dark:bg-[radial-gradient(ellipse_62%_48%_at_50%_18%,rgba(59,130,246,0.20),rgba(99,102,241,0.08)_50%,transparent_80%)]"
+        className="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_62%_48%_at_50%_18%,rgba(37,99,235,0.12),rgba(79,70,229,0.05)_50%,transparent_80%)] dark:bg-[radial-gradient(ellipse_62%_48%_at_50%_18%,rgba(229,229,229,0.05),transparent_75%)]"
       />
 
-      {/* 2 Slow-floating blurred gradient blobs (20s loop) */}
+      {/* 2 Slow-floating blurred gradient blobs (light theme only for crisp matte charcoal dark mode) */}
       <motion.div
         aria-hidden="true"
-        className="absolute -top-24 left-[8%] w-72 h-72 rounded-full bg-blue-400/15 dark:bg-blue-500/15 blur-3xl pointer-events-none"
+        className="dark:hidden absolute -top-24 left-[8%] w-72 h-72 rounded-full bg-blue-400/15 blur-3xl pointer-events-none"
         animate={
           prefersReducedMotion
             ? undefined
@@ -97,7 +97,7 @@ export function Hero() {
       />
       <motion.div
         aria-hidden="true"
-        className="absolute top-16 right-[6%] w-80 h-80 rounded-full bg-indigo-400/15 dark:bg-indigo-500/15 blur-3xl pointer-events-none"
+        className="dark:hidden absolute top-16 right-[6%] w-80 h-80 rounded-full bg-indigo-400/15 blur-3xl pointer-events-none"
         animate={
           prefersReducedMotion
             ? undefined
@@ -125,10 +125,10 @@ export function Hero() {
             className="inline-flex justify-center"
           >
             <div className="relative overflow-hidden c2h-badge-shimmer inline-flex items-center gap-2 px-3 py-1 rounded-full border border-accent-border bg-surface/90 text-xs font-medium text-ink shadow-sm">
-              <span className="px-1.5 py-0.5 rounded-full bg-accent text-white text-[10px] font-semibold leading-none tracking-wide">
+              <span className="px-1.5 py-0.5 rounded-full bg-accent text-accent-ink dark:bg-[#D6B45A]/15 dark:text-[#D6B45A] text-[10px] font-semibold leading-none tracking-wide">
                 New
               </span>
-              <Sparkles className="w-3.5 h-3.5 text-accent shrink-0" />
+              <Sparkles className="w-3.5 h-3.5 text-accent dark:text-[#D6B45A] shrink-0" />
               <span className="text-accent font-medium">
                 AI-Powered Placement Preparation Platform
               </span>
@@ -152,7 +152,7 @@ export function Hero() {
                 variants={headlineItem}
                 className={`inline-block ${idx < HEADLINE_PHRASES.length - 1 ? 'mr-2.5' : ''} ${
                   phrase.highlight
-                    ? 'bg-gradient-to-r from-[#2563EB] via-[#3B82F6] to-[#4F46E5] dark:from-[#60A5FA] dark:via-[#3B82F6] dark:to-[#818CF8] bg-clip-text text-transparent'
+                    ? 'bg-gradient-to-r from-[#2563EB] via-[#3B82F6] to-[#4F46E5] dark:from-[#FFFFFF] dark:via-[#E5E5E5] dark:to-[#A1A1AA] bg-clip-text text-transparent'
                     : ''
                 }`}
               >
@@ -181,7 +181,7 @@ export function Hero() {
           >
             <Link
               to="/register"
-              className="group inline-flex items-center justify-center gap-2 h-11 px-6 text-sm font-medium rounded-lg bg-accent text-white hover:bg-accent-hover shadow-sm hover:-translate-y-0.5 hover:shadow-[0_12px_26px_-6px_rgba(37,99,235,0.48)] transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
+              className="group inline-flex items-center justify-center gap-2 h-11 px-6 text-sm font-medium rounded-lg bg-accent text-accent-ink hover:bg-accent-hover shadow-sm hover:-translate-y-0.5 hover:shadow-[0_12px_26px_-6px_rgba(37,99,235,0.48)] dark:hover:shadow-[0_8px_20px_-6px_rgba(0,0,0,0.65)] transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
             >
               <span>Get Started</span>
               <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />

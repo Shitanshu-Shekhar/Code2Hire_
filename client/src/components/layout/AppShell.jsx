@@ -202,12 +202,20 @@ export function AppShell() {
             className="focus:outline-none"
           >
             {isRail ? (
-              <svg viewBox="0 0 64 64" fill="none" className="w-7 h-7 rounded-lg" aria-label="Code2Hire">
-                <rect x="2" y="2" width="60" height="60" rx="14" fill="#2563EB" />
-                <path d="M21 27L12.5 34L21 41" stroke="#DBEAFE" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" />
-                <path d="M43 27L51.5 34L43 41" stroke="#DBEAFE" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" />
-                <path d="M24.5 27.5C25.5 23.8 28.8 22 32.5 22.5C36 23 38 25.8 36.5 29.2C34.8 33 27 36.5 24 44.5H37.5" stroke="#FFFFFF" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
+              <>
+                <svg viewBox="0 0 64 64" fill="none" className="w-7 h-7 rounded-lg dark:hidden" aria-label="Code2Hire">
+                  <rect x="2" y="2" width="60" height="60" rx="14" fill="#2563EB" />
+                  <path d="M21 27L12.5 34L21 41" stroke="#DBEAFE" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" />
+                  <path d="M43 27L51.5 34L43 41" stroke="#DBEAFE" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" />
+                  <path d="M24.5 27.5C25.5 23.8 28.8 22 32.5 22.5C36 23 38 25.8 36.5 29.2C34.8 33 27 36.5 24 44.5H37.5" stroke="#FFFFFF" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+                <svg viewBox="0 0 64 64" fill="none" className="w-7 h-7 rounded-lg hidden dark:block" aria-label="Code2Hire">
+                  <rect x="2" y="2" width="60" height="60" rx="14" fill="#191A1C" stroke="#292A2D" strokeWidth="2.5" />
+                  <path d="M21 27L12.5 34L21 41" stroke="#A1A1AA" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" />
+                  <path d="M43 27L51.5 34L43 41" stroke="#A1A1AA" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" />
+                  <path d="M24.5 27.5C25.5 23.8 28.8 22 32.5 22.5C36 23 38 25.8 36.5 29.2C34.8 33 27 36.5 24 44.5H37.5" stroke="#F5F5F5" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </>
             ) : (
               <Logo size="sm" />
             )}
@@ -259,15 +267,15 @@ export function AppShell() {
                           isRail ? 'justify-center px-2 py-2.5' : 'gap-2.5 px-2.5 py-2'
                         } text-xs font-medium rounded-lg transition-colors ${
                           isActive
-                            ? 'bg-accent-subtle text-accent border border-accent-border'
-                            : 'text-ink-secondary hover:text-ink hover:bg-surface-secondary border border-transparent'
+                            ? 'bg-nav-active text-nav-active-text border border-nav-active-border dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]'
+                            : 'text-ink-secondary hover:text-ink hover:bg-surface-hover border border-transparent'
                         }`
                       }
                     >
                       <Icon className="w-4 h-4 shrink-0" />
                       {!isRail && <span className="truncate">{item.label}</span>}
                       {isRail && (
-                        <span className="pointer-events-none absolute left-full ml-2 px-2 py-1 rounded bg-slate-900 text-white dark:bg-zinc-100 dark:text-zinc-950 text-[11px] font-medium whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity z-50 shadow-md">
+                        <span className="pointer-events-none absolute left-full ml-2 px-2 py-1 rounded bg-slate-900 text-white dark:bg-[#222326] dark:text-[#F5F5F5] dark:border dark:border-[#292A2D] text-[11px] font-medium whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity z-50 shadow-md">
                           {item.label}
                         </span>
                       )}
@@ -293,7 +301,7 @@ export function AppShell() {
           )}
 
           {!isRail && (
-            <div className="px-2.5 py-2 rounded-md bg-surface-secondary border border-border">
+            <div className="px-2.5 py-2 rounded-md bg-surface border border-border">
               <p className="text-xs font-medium text-ink truncate">{user?.name || 'Student'}</p>
               <p className="text-[11px] text-ink-muted truncate">
                 {user?.targetRole || 'Software Engineer'}
@@ -323,10 +331,10 @@ export function AppShell() {
   }, [location.pathname]);
 
   return (
-    <div className="min-h-screen flex bg-surface-secondary text-ink">
+    <div className="min-h-screen flex bg-surface-content text-ink">
       {/* Desktop Collapsible Sidebar */}
       <aside
-        className={`hidden lg:block shrink-0 border-r border-border bg-surface sticky top-0 h-screen transition-[width] duration-200 ${
+        className={`hidden lg:block shrink-0 border-r border-border bg-surface-sidebar sticky top-0 h-screen transition-[width] duration-200 ${
           collapsed ? 'w-[68px]' : 'w-60'
         }`}
       >
@@ -336,8 +344,8 @@ export function AppShell() {
       {/* Mobile Drawer */}
       {mobileOpen && (
         <div className="fixed inset-0 z-50 lg:hidden flex">
-          <div className="fixed inset-0 bg-black/40" onClick={() => setMobileOpen(false)} />
-          <aside className="relative w-64 max-w-[82vw] bg-surface border-r border-border h-full z-10">
+          <div className="fixed inset-0 bg-black/55" onClick={() => setMobileOpen(false)} />
+          <aside className="relative w-64 max-w-[82vw] bg-surface-sidebar border-r border-border h-full z-10">
             {renderSidebar(true)}
           </aside>
         </div>
@@ -345,7 +353,7 @@ export function AppShell() {
 
       {/* Main Content */}
       <div className="flex-1 min-w-0 flex flex-col">
-        <header className="sticky top-0 z-30 h-14 border-b border-border bg-surface/95 backdrop-blur-sm px-4 sm:px-6 flex items-center justify-between gap-4">
+        <header className="sticky top-0 z-30 h-14 border-b border-border bg-surface-main/95 backdrop-blur-sm px-4 sm:px-6 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3 min-w-0">
             <button
               type="button"
@@ -392,7 +400,7 @@ export function AppShell() {
                 aria-expanded={profileMenuOpen}
                 className="inline-flex items-center gap-2 h-8 pl-1.5 pr-2.5 rounded-md border border-border bg-surface hover:bg-surface-secondary transition-colors text-xs"
               >
-                <span className="w-5 h-5 rounded-full bg-accent-subtle text-accent border border-accent-border font-semibold text-[11px] flex items-center justify-center">
+                <span className="w-5 h-5 rounded-full bg-accent-subtle text-ink border border-accent-border font-semibold text-[11px] flex items-center justify-center">
                   {userInitials}
                 </span>
                 <span className="hidden sm:inline font-medium text-ink max-w-[120px] truncate">

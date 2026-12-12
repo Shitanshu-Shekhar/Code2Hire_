@@ -36,8 +36,8 @@ const HEATMAP_LEVELS = [
 
 const LEVEL_CLASSES = [
   'bg-surface-tertiary',
-  'bg-blue-200 dark:bg-blue-900/70',
-  'bg-blue-400 dark:bg-blue-600',
+  'bg-blue-200 dark:bg-[#27282C]',
+  'bg-blue-400 dark:bg-[#52525B]',
   'bg-accent',
 ];
 
@@ -94,15 +94,15 @@ export function DashboardPreview() {
                 transformPerspective: 1200,
               }
         }
-        className="p-[1px] rounded-2xl bg-gradient-to-b from-blue-500/45 via-indigo-500/20 to-border shadow-[0_24px_60px_-15px_rgba(37,99,235,0.18)] dark:shadow-[0_24px_60px_-12px_rgba(37,99,235,0.30)]"
+        className="p-[1px] rounded-2xl bg-gradient-to-b from-blue-500/45 via-indigo-500/20 to-border dark:from-[#3A3B3F] dark:via-[#292A2D] dark:to-[#292A2D] shadow-[0_24px_60px_-15px_rgba(37,99,235,0.18)] dark:shadow-[0_24px_60px_-12px_rgba(0,0,0,0.7)]"
       >
         <div className="rounded-[15px] bg-surface overflow-hidden">
           {/* Top Chrome Bar */}
           <div className="px-4 py-3 border-b border-border bg-surface-secondary flex items-center justify-between gap-3">
             <div className="flex items-center gap-2">
-              <span className="w-2.5 h-2.5 rounded-full bg-slate-300 dark:bg-slate-600" />
-              <span className="w-2.5 h-2.5 rounded-full bg-slate-300 dark:bg-slate-600" />
-              <span className="w-2.5 h-2.5 rounded-full bg-slate-300 dark:bg-slate-600" />
+              <span className="w-2.5 h-2.5 rounded-full bg-slate-300 dark:bg-[#3A3B3F]" />
+              <span className="w-2.5 h-2.5 rounded-full bg-slate-300 dark:bg-[#3A3B3F]" />
+              <span className="w-2.5 h-2.5 rounded-full bg-slate-300 dark:bg-[#3A3B3F]" />
               <span className="ml-2 text-xs font-mono text-ink-muted">
                 code2hire.app / dashboard
               </span>
@@ -122,7 +122,7 @@ export function DashboardPreview() {
                     key={item}
                     className={`px-2.5 py-1.5 rounded-md font-medium ${
                       idx === 0
-                        ? 'bg-accent-subtle text-accent border border-accent-border'
+                        ? 'bg-nav-active text-nav-active-text border border-nav-active-border'
                         : 'text-ink-secondary'
                     }`}
                   >

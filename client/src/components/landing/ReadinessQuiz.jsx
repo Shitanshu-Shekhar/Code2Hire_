@@ -281,7 +281,7 @@ export function ReadinessQuiz() {
                       <Button
                         variant="brand"
                         size="lg"
-                        className="rounded-lg hover:-translate-y-0.5 hover:shadow-[0_10px_24px_-6px_rgba(37,99,235,0.42)] transition-all"
+                        className="rounded-lg hover:-translate-y-0.5 hover:shadow-[0_10px_24px_-6px_rgba(37,99,235,0.42)] dark:hover:shadow-[0_8px_20px_-6px_rgba(0,0,0,0.6)] transition-all"
                       >
                         <span>Get your full plan</span>
                         <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />

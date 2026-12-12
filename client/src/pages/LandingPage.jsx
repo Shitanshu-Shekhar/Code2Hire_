@@ -320,7 +320,7 @@ export function LandingPage() {
                       onClick={() => setActiveScreen(tab.id)}
                       className={`px-4 py-1.5 text-xs font-medium rounded-md transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
                         activeScreen === tab.id
-                          ? 'bg-accent text-white shadow-sm'
+                          ? 'bg-accent text-accent-ink shadow-sm'
                           : 'text-ink-secondary hover:text-ink hover:bg-surface'
                       }`}
                     >
@@ -626,7 +626,7 @@ export function LandingPage() {
                   <Button
                     variant="brand"
                     size="lg"
-                    className="rounded-lg px-7 hover:-translate-y-0.5 hover:shadow-[0_10px_24px_-6px_rgba(37,99,235,0.42)] transition-all"
+                    className="rounded-lg px-7 hover:-translate-y-0.5 hover:shadow-[0_10px_24px_-6px_rgba(37,99,235,0.42)] dark:hover:shadow-[0_8px_20px_-6px_rgba(0,0,0,0.6)] transition-all"
                   >
                     <span>Create Free Account</span>
                     <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />

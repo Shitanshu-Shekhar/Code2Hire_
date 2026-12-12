@@ -41,7 +41,7 @@ export function ToastProvider({ children }) {
                 <AlertCircle className="w-4 h-4 text-red-600 dark:text-red-400 shrink-0 mt-0.5" />
               )}
               {toast.type === 'info' && (
-                <Info className="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0 mt-0.5" />
+                <Info className="w-4 h-4 text-blue-600 dark:text-[#E5E5E5] shrink-0 mt-0.5" />
               )}
               <span className="flex-1 leading-relaxed">{toast.message}</span>
               <button

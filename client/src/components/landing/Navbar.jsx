@@ -49,14 +49,14 @@ export function Navbar() {
     <header
       className={`sticky top-0 z-40 transition-all duration-200 ${
         scrolled
-          ? 'bg-surface/80 dark:bg-surface/85 backdrop-blur-md border-b border-border shadow-[0_1px_12px_rgba(15,23,42,0.06)]'
+          ? 'bg-surface/95 dark:bg-[#101112]/95 backdrop-blur-md border-b border-border shadow-[0_1px_12px_rgba(15,23,42,0.06)] dark:shadow-[0_1px_12px_rgba(0,0,0,0.45)]'
           : 'bg-transparent border-b border-transparent'
       }`}
     >
       {/* Thin Scroll Progress Bar at top edge */}
       <motion.div
         aria-hidden="true"
-        className="fixed top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-[#2563EB] to-[#4F46E5] origin-left z-50 pointer-events-none"
+        className="fixed top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-[#2563EB] to-[#4F46E5] dark:from-[#E5E5E5] dark:to-[#71717A] origin-left z-50 pointer-events-none"
         style={{ scaleX: prefersReducedMotion ? scrollYProgress : smoothProgress }}
       />
 

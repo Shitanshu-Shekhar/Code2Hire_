@@ -46,7 +46,7 @@ export function ContestHistorySection({
               onClick={() => onFilterChange(tab.id)}
               className={`px-3 py-1.5 text-xs font-medium rounded-lg border transition-colors ${
                 platformFilter === tab.id
-                  ? 'bg-accent text-white border-transparent shadow-sm'
+                  ? 'bg-accent text-accent-ink border-transparent shadow-sm'
                   : 'bg-surface text-ink-secondary border-border hover:text-ink hover:bg-surface-secondary'
               }`}
             >
@@ -79,7 +79,7 @@ export function ContestHistorySection({
                   <XAxis dataKey="dateLabel" tick={{ fontSize: 11, fill: 'var(--ink-muted)' }} axisLine={false} tickLine={false} />
                   <YAxis domain={['auto', 'auto']} tick={{ fontSize: 11, fill: 'var(--ink-muted)' }} axisLine={false} tickLine={false} />
                   <Tooltip contentStyle={TOOLTIP_STYLE} />
-                  <Line type="monotone" dataKey="rating" name="LC Rating" stroke="#2563EB" strokeWidth={2} dot={{ r: 2.5, fill: '#2563EB' }} />
+                  <Line type="monotone" dataKey="rating" name="LC Rating" stroke="var(--accent)" strokeWidth={2} dot={{ r: 2.5, fill: 'var(--accent)' }} />
                 </LineChart>
               </ResponsiveContainer>
             )}
@@ -103,7 +103,7 @@ export function ContestHistorySection({
                   <XAxis dataKey="dateLabel" tick={{ fontSize: 11, fill: 'var(--ink-muted)' }} axisLine={false} tickLine={false} />
                   <YAxis domain={['auto', 'auto']} tick={{ fontSize: 11, fill: 'var(--ink-muted)' }} axisLine={false} tickLine={false} />
                   <Tooltip contentStyle={TOOLTIP_STYLE} />
-                  <Line type="monotone" dataKey="rating" name="CF Rating" stroke="#0EA5E9" strokeWidth={2} dot={cfSeries.length <= 25 ? { r: 2.5, fill: '#0EA5E9' } : false} />
+                  <Line type="monotone" dataKey="rating" name="CF Rating" stroke="var(--chart-secondary)" strokeWidth={2} dot={cfSeries.length <= 25 ? { r: 2.5, fill: 'var(--chart-secondary)' } : false} />
                 </LineChart>
               </ResponsiveContainer>
             )}
