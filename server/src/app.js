@@ -19,6 +19,7 @@ import bookmarkRoutes from './routes/bookmarkRoutes.js';
 import searchRoutes from './routes/searchRoutes.js';
 import readinessRoutes from './routes/readinessRoutes.js';
 import platformRoutes from './routes/platformRoutes.js';
+import learningRoutes from './routes/learningRoutes.js';
 
 const app = express();
 
@@ -76,6 +77,7 @@ app.use('/api/bookmarks', bookmarkRoutes);
 app.use('/api/search', searchRoutes);
 app.use('/api/readiness', readinessRoutes);
 app.use('/api/platforms', platformRoutes);
+app.use('/api/learning', learningRoutes);
 
 app.use(notFoundHandler);
 app.use(errorHandler);

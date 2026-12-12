@@ -12,6 +12,7 @@ import { VoiceInterviewPage } from './pages/VoiceInterviewPage';
 import { PlacementReadinessPage } from './pages/PlacementReadinessPage';
 import { CompetitiveHubPage } from './pages/CompetitiveHubPage';
 import { ContestHistoryPage } from './pages/ContestHistoryPage';
+import { PlacementLearningHubPage } from './pages/PlacementLearningHubPage';
 import { ThemeProvider } from './context/ThemeContext';
 import { AuthProvider } from './context/AuthContext';
 import { ToastProvider } from './context/ToastContext';
@@ -124,5 +125,20 @@ describe('Code2Hire UI Primitives & Landing Page', () => {
     );
     expect(html).toContain('Competitive Programming Hub');
     expect(html).toContain('Unified Contest History');
+  });
+
+  it('renders PlacementLearningHubPage cleanly', () => {
+    const html = renderToStaticMarkup(
+      <MemoryRouter>
+        <ThemeProvider>
+          <ToastProvider>
+            <AuthProvider>
+              <PlacementLearningHubPage />
+            </AuthProvider>
+          </ToastProvider>
+        </ThemeProvider>
+      </MemoryRouter>
+    );
+    expect(html).toContain('Placement Learning Hub');
   });
 });

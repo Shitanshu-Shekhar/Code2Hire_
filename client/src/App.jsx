@@ -18,6 +18,7 @@ import { PlacementReadinessPage } from './pages/PlacementReadinessPage';
 import { ContestsPage } from './pages/ContestsPage';
 import { CompetitiveHubPage } from './pages/CompetitiveHubPage';
 import { ContestHistoryPage } from './pages/ContestHistoryPage';
+import { PlacementLearningHubPage } from './pages/PlacementLearningHubPage';
 import { AnalyticsPage } from './pages/AnalyticsPage';
 import { BookmarksPage } from './pages/BookmarksPage';
 import { ProfilePage } from './pages/ProfilePage';
@@ -53,6 +54,7 @@ export default function App() {
                 <Route path="/placement-readiness" element={<PlacementReadinessPage />} />
                 <Route path="/cp-hub" element={<CompetitiveHubPage />} />
                 <Route path="/cp-contests" element={<ContestHistoryPage />} />
+                <Route path="/learning-hub" element={<PlacementLearningHubPage />} />
                 <Route path="/contests" element={<ContestsPage />} />
                 <Route path="/analytics" element={<AnalyticsPage />} />
                 <Route path="/bookmarks" element={<BookmarksPage />} />
