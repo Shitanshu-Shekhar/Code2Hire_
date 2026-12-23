@@ -683,7 +683,7 @@ export function LandingPage() {
                     <input
                       id="qs-name"
                       type="text"
-                      placeholder="Shitanshu Shekhar"
+                      placeholder="Enter your name"
                       value={starterName}
                       onChange={(e) => setStarterName(e.target.value)}
                       className="w-full h-10 px-3 text-sm bg-surface text-ink border border-border rounded-lg focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent/20"

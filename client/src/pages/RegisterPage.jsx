@@ -87,7 +87,7 @@ export function RegisterPage() {
                 label="Full name"
                 name="name"
                 required
-                placeholder="Shitanshu Shekhar"
+                placeholder="Enter your name"
                 value={form.name}
                 onChange={handleChange('name')}
               />
