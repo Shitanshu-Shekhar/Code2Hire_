@@ -183,7 +183,7 @@ export function LandingPage() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen flex flex-col bg-surface text-ink">
+      <div className="min-h-screen flex flex-col bg-surface-main text-ink">
         <Navbar />
 
         <main className="flex-1">
@@ -197,7 +197,7 @@ export function LandingPage() {
           <StatsStrip />
 
           {/* 4. Core Features Section */}
-          <section id="features" className="border-b border-border bg-surface">
+          <section id="features" className="border-b border-border bg-surface-main">
             <div className="max-w-6xl mx-auto px-4 sm:px-6 py-20 lg:py-24">
               <motion.div {...revealProps} className="max-w-2xl mb-12">
                 <p className="text-xs font-semibold uppercase tracking-widest text-accent">
@@ -226,7 +226,7 @@ export function LandingPage() {
                         delay: prefersReducedMotion ? 0 : idx * 0.05,
                         ease: 'easeOut',
                       }}
-                      className="p-6 rounded-lg border border-border bg-surface-secondary/50 hover:border-accent-border hover:bg-surface transition-all shadow-[0_1px_2px_rgba(15,23,42,0.02)]"
+                      className="p-6 rounded-lg border border-border bg-surface-secondary/50 dark:bg-surface hover:border-accent-border dark:hover:border-border-strong hover:bg-surface dark:hover:bg-surface-elevated transition-all duration-200 shadow-[var(--shadow-card)]"
                     >
                       <div className="w-10 h-10 rounded-lg bg-accent-subtle border border-accent-border text-accent flex items-center justify-center mb-4">
                         <Icon className="w-5 h-5" />
@@ -277,7 +277,7 @@ export function LandingPage() {
                         delay: prefersReducedMotion ? 0 : idx * 0.05,
                         ease: 'easeOut',
                       }}
-                      className="p-5 rounded-lg border border-border bg-surface space-y-3 hover:border-accent-border transition-colors"
+                      className="p-5 rounded-lg border border-border bg-surface space-y-3 hover:border-accent-border dark:hover:border-border-strong transition-colors duration-200"
                     >
                       <div className="w-10 h-10 rounded-lg border border-accent-border bg-accent-subtle flex items-center justify-center text-accent">
                         <Icon className="w-5 h-5" />
@@ -297,7 +297,7 @@ export function LandingPage() {
           {/* 6. "Inside the App" Interactive Product Showcase */}
           <section
             id="inside-app"
-            className="border-b border-border bg-surface"
+            className="border-b border-border bg-surface-main"
           >
             <div className="max-w-6xl mx-auto px-4 sm:px-6 py-20 lg:py-24">
               <motion.div {...revealProps} className="text-center max-w-2xl mx-auto mb-10">
@@ -413,7 +413,7 @@ export function LandingPage() {
                         >
                           <span className="inline-flex items-center gap-2.5 font-medium text-ink">
                             {row.solved ? (
-                              <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                              <CheckCircle2 className="w-4 h-4 text-success-ink shrink-0" />
                             ) : (
                               <Circle className="w-4 h-4 text-ink-muted shrink-0" />
                             )}
@@ -462,7 +462,7 @@ export function LandingPage() {
                         >
                           <span className="inline-flex items-center gap-2.5">
                             {item.done ? (
-                              <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                              <CheckCircle2 className="w-4 h-4 text-success-ink shrink-0" />
                             ) : (
                               <Circle className="w-4 h-4 text-ink-muted shrink-0" />
                             )}
@@ -604,7 +604,7 @@ export function LandingPage() {
         </section>
 
         {/* 8. Clean Blue + White CTA Card + Quick Start Form */}
-        <section className="bg-surface py-20 lg:py-24">
+        <section className="bg-surface-main py-20 lg:py-24">
           <div className="max-w-5xl mx-auto px-4 sm:px-6 space-y-12">
             {/* Clean Light Blue Highlighted CTA Banner */}
             <motion.div
@@ -686,7 +686,7 @@ export function LandingPage() {
                       placeholder="Enter your name"
                       value={starterName}
                       onChange={(e) => setStarterName(e.target.value)}
-                      className="w-full h-10 px-3 text-sm bg-surface text-ink border border-border rounded-lg focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent/20"
+                      className="w-full h-10 px-3 text-sm bg-surface text-ink border border-border rounded-lg placeholder:text-ink-muted hover:border-border-strong focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent/25 transition-colors"
                     />
                   </div>
                   <div>
@@ -699,7 +699,7 @@ export function LandingPage() {
                       placeholder="you@college.edu"
                       value={starterEmail}
                       onChange={(e) => setStarterEmail(e.target.value)}
-                      className="w-full h-10 px-3 text-sm bg-surface text-ink border border-border rounded-lg focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent/20"
+                      className="w-full h-10 px-3 text-sm bg-surface text-ink border border-border rounded-lg placeholder:text-ink-muted hover:border-border-strong focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent/25 transition-colors"
                     />
                   </div>
                 </div>

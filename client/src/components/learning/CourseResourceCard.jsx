@@ -41,7 +41,7 @@ export function CourseResourceCard({
   };
 
   return (
-    <Card className="flex flex-col justify-between gap-4 hover:border-accent-border transition-colors">
+    <Card className="flex flex-col justify-between gap-4 hover:border-accent-border dark:hover:border-border-strong dark:hover:bg-surface-elevated transition-all duration-200">
       <div className="space-y-3">
         <div className="flex items-start justify-between gap-3">
           <div className="flex flex-wrap items-center gap-1.5">
@@ -65,8 +65,8 @@ export function CourseResourceCard({
             }
             className={`p-1.5 rounded-md border transition-colors shrink-0 ${
               resource.isBookmarked
-                ? 'border-amber-300 bg-amber-50 text-amber-700 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-300'
-                : 'border-border text-ink-muted hover:text-ink hover:bg-surface-secondary'
+                ? 'border-warning-border bg-warning-subtle text-warning-ink'
+                : 'border-border text-ink-muted hover:text-ink hover:bg-surface-hover'
             }`}
           >
             <Bookmark
@@ -115,7 +115,7 @@ export function CourseResourceCard({
                 className="w-full flex items-center gap-2 px-2 py-1.5 rounded-md text-left text-xs hover:bg-surface-secondary transition-colors"
               >
                 {done ? (
-                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                  <CheckCircle2 className="w-3.5 h-3.5 text-success-ink shrink-0" />
                 ) : (
                   <Circle className="w-3.5 h-3.5 text-ink-muted shrink-0" />
                 )}
@@ -155,7 +155,7 @@ export function CourseResourceCard({
           >
             <CheckCircle2
               className={`w-3.5 h-3.5 ${
-                resource.status === 'completed' ? 'text-emerald-600 dark:text-emerald-400' : ''
+                resource.status === 'completed' ? 'text-success-ink' : ''
               }`}
             />
             {resource.status === 'completed' ? 'Completed' : 'Mark Complete'}

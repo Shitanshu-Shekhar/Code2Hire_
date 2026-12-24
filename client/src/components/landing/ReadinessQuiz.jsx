@@ -107,7 +107,7 @@ export function ReadinessQuiz() {
   };
 
   return (
-    <section className="border-b border-border bg-surface">
+    <section className="border-b border-border bg-surface-main">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 py-16 lg:py-20">
         <motion.div
           initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
@@ -180,7 +180,7 @@ export function ReadinessQuiz() {
                           className={`group text-left p-4 rounded-lg border transition-all duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-1 ${
                             isSelected
                               ? 'border-accent bg-accent-subtle text-ink shadow-sm'
-                              : 'border-border bg-surface hover:border-accent-border hover:bg-surface-secondary'
+                              : 'border-border bg-surface hover:border-border-strong hover:bg-surface-hover'
                           }`}
                         >
                           <div className="flex items-center justify-between gap-2">
@@ -252,7 +252,7 @@ export function ReadinessQuiz() {
                     </div>
 
                     <div className="space-y-1.5 text-left">
-                      <div className="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-600 dark:text-emerald-400">
+                      <div className="inline-flex items-center gap-1.5 text-xs font-medium text-success-ink">
                         <CheckCircle2 className="w-3.5 h-3.5" />
                         Estimated Benchmark Score
                       </div>

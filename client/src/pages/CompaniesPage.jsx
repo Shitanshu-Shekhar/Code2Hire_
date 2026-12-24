@@ -66,7 +66,7 @@ export function CompaniesPage() {
       </div>
 
       {error && (
-        <div className="p-3 rounded border border-red-200 bg-red-50 text-xs text-red-700">
+        <div className="p-3 rounded border border-error-border bg-error-subtle text-xs text-error-ink">
           {error}
         </div>
       )}
@@ -81,7 +81,7 @@ export function CompaniesPage() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {companies.map((company) => (
             <Link key={company._id} to={`/companies/${company.slug}`} className="group block">
-              <Card className="h-full flex flex-col justify-between hover:border-accent-border transition-colors">
+              <Card className="h-full flex flex-col justify-between hover:border-accent-border dark:hover:border-border-strong dark:hover:bg-surface-elevated transition-all duration-200">
                 <div>
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex items-center gap-2.5">
@@ -102,8 +102,8 @@ export function CompaniesPage() {
                       aria-label={`Bookmark ${company.name}`}
                       className={`p-1.5 rounded border transition-colors ${
                         company.isBookmarked
-                          ? 'border-amber-300 bg-amber-50 text-amber-700 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-300'
-                          : 'border-transparent text-ink-muted hover:text-ink hover:bg-surface-tertiary'
+                          ? 'border-warning-border bg-warning-subtle text-warning-ink'
+                          : 'border-transparent text-ink-muted hover:text-ink hover:bg-surface-hover'
                       }`}
                     >
                       <Bookmark className="w-3.5 h-3.5" />

@@ -66,9 +66,9 @@ export function AuthProvider({ children }) {
     }
   };
 
-  const updateUser = (updatedUser) => {
+  const updateUser = useCallback((updatedUser) => {
     setUser(updatedUser);
-  };
+  }, []);
 
   return (
     <AuthContext.Provider

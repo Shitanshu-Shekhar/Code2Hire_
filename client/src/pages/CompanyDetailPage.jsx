@@ -127,7 +127,7 @@ export function CompanyDetailPage() {
   if (error || !company) {
     return (
       <Card>
-        <p className="text-sm text-red-600 dark:text-red-400">{error || 'Company not found.'}</p>
+        <p className="text-sm text-error-ink">{error || 'Company not found.'}</p>
         <Link to="/companies" className="text-xs font-medium text-ink underline mt-3 inline-block">
           Back to Companies
         </Link>
@@ -156,7 +156,7 @@ export function CompanyDetailPage() {
           <Button variant="secondary" size="sm" onClick={toggleBookmark}>
             <Bookmark
               className={`w-3.5 h-3.5 ${
-                company.isBookmarked ? 'text-amber-500 fill-amber-500' : ''
+                company.isBookmarked ? 'text-warning-ink fill-current' : ''
               }`}
             />
             {company.isBookmarked ? 'Bookmarked' : 'Bookmark'}
@@ -202,7 +202,7 @@ export function CompanyDetailPage() {
                 >
                   <div className="flex items-start gap-2.5">
                     {checked ? (
-                      <CheckSquare className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
+                      <CheckSquare className="w-4 h-4 text-success-ink shrink-0 mt-0.5" />
                     ) : (
                       <Square className="w-4 h-4 text-ink-muted shrink-0 mt-0.5" />
                     )}

@@ -1,7 +1,8 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, CheckCircle2, Sparkles } from 'lucide-react';
+import { ArrowRight, CheckCircle2 } from 'lucide-react';
 import { motion, useMotionTemplate, useMotionValue, useReducedMotion } from 'framer-motion';
 import { Button } from '../ui/Button';
+import { useTheme } from '../../context/ThemeContext';
 import { DashboardPreview } from './DashboardPreview';
 
 const HEADLINE_PHRASES = [
@@ -17,19 +18,21 @@ const TRUST_ITEMS = [
 ];
 
 const STUDENT_AVATARS = [
-  { initials: 'SS', bg: 'bg-blue-600 text-white dark:bg-[#222326] dark:text-[#F5F5F5] dark:border dark:border-[#3A3B3F]' },
-  { initials: 'AK', bg: 'bg-sky-500 text-white dark:bg-[#222326] dark:text-[#F5F5F5] dark:border dark:border-[#3A3B3F]' },
-  { initials: 'PR', bg: 'bg-indigo-600 text-white dark:bg-[#222326] dark:text-[#F5F5F5] dark:border dark:border-[#3A3B3F]' },
-  { initials: 'NM', bg: 'bg-slate-700 text-white dark:bg-[#222326] dark:text-[#F5F5F5] dark:border dark:border-[#3A3B3F]' },
-  { initials: 'RV', bg: 'bg-blue-500 text-white dark:bg-[#222326] dark:text-[#F5F5F5] dark:border dark:border-[#3A3B3F]' },
+  { initials: 'SS', bg: 'bg-blue-600 text-white dark:bg-surface-elevated dark:text-ink dark:border dark:border-border' },
+  { initials: 'AK', bg: 'bg-sky-500 text-white dark:bg-surface-elevated dark:text-ink dark:border dark:border-border' },
+  { initials: 'PR', bg: 'bg-indigo-600 text-white dark:bg-surface-elevated dark:text-ink dark:border dark:border-border' },
+  { initials: 'NM', bg: 'bg-slate-700 text-white dark:bg-surface-elevated dark:text-ink dark:border dark:border-border' },
+  { initials: 'RV', bg: 'bg-blue-500 text-white dark:bg-surface-elevated dark:text-ink dark:border dark:border-border' },
 ];
 
 export function Hero() {
+  const { isDark } = useTheme();
   const prefersReducedMotion = useReducedMotion();
   const mouseX = useMotionValue(-999);
   const mouseY = useMotionValue(-999);
 
-  const spotlightBackground = useMotionTemplate`radial-gradient(480px circle at ${mouseX}px ${mouseY}px, rgba(37, 99, 235, 0.09), transparent 75%)`;
+  const spotlightColor = isDark ? 'rgba(255, 255, 255, 0.045)' : 'rgba(37, 99, 235, 0.09)';
+  const spotlightBackground = useMotionTemplate`radial-gradient(480px circle at ${mouseX}px ${mouseY}px, ${spotlightColor}, transparent 75%)`;
 
   const handleMouseMove = (e) => {
     if (prefersReducedMotion) return;
@@ -124,13 +127,12 @@ export function Hero() {
             transition={{ duration: 0.35, ease: 'easeOut' }}
             className="inline-flex justify-center"
           >
-            <div className="relative overflow-hidden c2h-badge-shimmer inline-flex items-center gap-2 px-3 py-1 rounded-full border border-accent-border bg-surface/90 text-xs font-medium text-ink shadow-sm">
+            <div className="relative overflow-hidden c2h-badge-shimmer inline-flex items-center gap-2 px-3 py-1 rounded-full border border-accent-border bg-surface/90 dark:bg-surface-elevated/90 text-xs font-medium text-ink shadow-sm">
               <span className="px-1.5 py-0.5 rounded-full bg-accent text-accent-ink dark:bg-[#D6B45A]/15 dark:text-[#D6B45A] text-[10px] font-semibold leading-none tracking-wide">
                 New
               </span>
-              <Sparkles className="w-3.5 h-3.5 text-accent dark:text-[#D6B45A] shrink-0" />
               <span className="text-accent font-medium">
-                AI-Powered Placement Preparation Platform
+                Learn. Practice. Prepare. Get Hired.
               </span>
             </div>
           </motion.div>

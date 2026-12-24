@@ -111,7 +111,7 @@ export function ContestsPage() {
       </div>
 
       {error && (
-        <div className="p-3 rounded border border-red-200 bg-red-50 text-xs text-red-700 dark:border-red-900 dark:bg-red-950/40 dark:text-red-300">
+        <div className="p-3 rounded border border-error-border bg-error-subtle text-xs text-error-ink">
           {error}
         </div>
       )}

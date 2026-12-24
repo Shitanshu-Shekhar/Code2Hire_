@@ -176,7 +176,7 @@ export function PlacementLearningHubPage() {
       </div>
 
       {error && (
-        <div className="p-3 rounded-md border border-red-200 bg-red-50 text-xs text-red-700 dark:border-red-900 dark:bg-red-950/40 dark:text-red-300">
+        <div className="p-3 rounded-md border border-error-border bg-error-subtle text-xs text-error-ink">
           {error}
         </div>
       )}
@@ -202,7 +202,7 @@ export function PlacementLearningHubPage() {
           <Card>
             <div className="flex items-center justify-between text-xs text-ink-muted">
               <span>Revision Queue</span>
-              <RotateCcw className="w-4 h-4 text-amber-500" />
+              <RotateCcw className="w-4 h-4 text-warning-ink" />
             </div>
             <p className="text-2xl font-bold font-mono text-ink mt-1.5">
               {stats.revisionSheetCount}
@@ -227,7 +227,7 @@ export function PlacementLearningHubPage() {
           <Card>
             <div className="flex items-center justify-between text-xs text-ink-muted">
               <span>Saved Bookmarks</span>
-              <Bookmark className="w-4 h-4 text-amber-500" />
+              <Bookmark className="w-4 h-4 text-warning-ink" />
             </div>
             <p className="text-2xl font-bold font-mono text-ink mt-1.5">
               {stats.bookmarkedResourcesCount + stats.bookmarkedQuestionsCount}
@@ -331,7 +331,7 @@ export function PlacementLearningHubPage() {
               value={courseSearch}
               onChange={(e) => setCourseSearch(e.target.value)}
               placeholder="Search playlists or subjects..."
-              className="w-full h-9 pl-8 pr-3 text-xs bg-surface text-ink border border-border rounded-md placeholder:text-ink-muted focus:outline-none focus:border-accent"
+              className="w-full h-9 pl-8 pr-3 text-xs bg-surface text-ink border border-border rounded-md placeholder:text-ink-muted hover:border-border-strong focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent/25 transition-colors"
             />
           </div>
         </div>

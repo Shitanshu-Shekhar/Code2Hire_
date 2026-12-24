@@ -60,6 +60,12 @@ const userSchema = new mongoose.Schema(
       trim: true,
       default: '',
     },
+    avatarUrl: {
+      type: String,
+      trim: true,
+      maxlength: [350000, 'Profile photo payload exceeds size limit'],
+      default: '',
+    },
   },
   {
     timestamps: true,
@@ -78,6 +84,7 @@ userSchema.methods.toSafeJSON = function toSafeJSON() {
     technicalSkills: this.technicalSkills,
     githubUrl: this.githubUrl,
     linkedinUrl: this.linkedinUrl,
+    avatarUrl: this.avatarUrl || '',
     createdAt: this.createdAt,
     updatedAt: this.updatedAt,
   };

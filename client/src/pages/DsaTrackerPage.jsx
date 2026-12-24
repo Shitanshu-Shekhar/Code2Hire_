@@ -327,7 +327,7 @@ export function DsaTrackerPage() {
                   setPage(1);
                 }}
                 placeholder="e.g. LRU Cache, Two Sum..."
-                className="w-full h-9 pl-8 pr-3 text-sm bg-surface text-ink border border-border rounded-md placeholder:text-ink-muted focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent/20"
+                className="w-full h-9 pl-8 pr-3 text-sm bg-surface text-ink border border-border rounded-md placeholder:text-ink-muted hover:border-border-strong focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent/25 transition-colors"
               />
             </div>
           </div>
@@ -409,7 +409,7 @@ export function DsaTrackerPage() {
       </Card>
 
       {error && (
-        <div className="p-3 rounded-md border border-red-200 bg-red-50 text-xs text-red-700 dark:border-red-900 dark:bg-red-950/40 dark:text-red-300">
+        <div className="p-3 rounded-md border border-error-border bg-error-subtle text-xs text-error-ink">
           {error}
         </div>
       )}
@@ -459,7 +459,7 @@ export function DsaTrackerPage() {
                           className="text-ink-muted hover:text-ink transition-colors disabled:opacity-50"
                         >
                           {isSolved ? (
-                            <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+                            <CheckCircle2 className="w-4 h-4 text-success-ink" />
                           ) : (
                             <Circle className="w-4 h-4" />
                           )}
@@ -535,8 +535,8 @@ export function DsaTrackerPage() {
                             aria-label="Toggle bookmark"
                             className={`p-1.5 rounded border transition-colors ${
                               q.isBookmarked
-                                ? 'border-amber-300 bg-amber-50 text-amber-700 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-300'
-                                : 'border-transparent text-ink-muted hover:text-ink hover:bg-surface-tertiary'
+                                ? 'border-warning-border bg-warning-subtle text-warning-ink'
+                                : 'border-transparent text-ink-muted hover:text-ink hover:bg-surface-hover'
                             }`}
                           >
                             <Bookmark className="w-3.5 h-3.5" />
@@ -588,7 +588,7 @@ export function DsaTrackerPage() {
       >
         <form onSubmit={handleSaveNotes} className="space-y-4">
           {modalError && (
-            <div className="p-2.5 rounded border border-red-200 bg-red-50 text-xs text-red-700 dark:border-red-900 dark:bg-red-950/40 dark:text-red-300">
+            <div className="p-2.5 rounded border border-error-border bg-error-subtle text-xs text-error-ink">
               {modalError}
             </div>
           )}

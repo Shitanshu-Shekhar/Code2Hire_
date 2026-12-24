@@ -1,15 +1,20 @@
-export function Logo({ size = 'md', showTagline = false }) {
-  const iconSize = size === 'sm' ? 'w-7 h-7' : 'w-8 h-8';
-  const textSize = size === 'sm' ? 'text-sm' : 'text-[15px]';
+const SIZE_MAP = {
+  sm: 'w-7 h-7',
+  md: 'w-8 h-8',
+  lg: 'w-10 h-10',
+};
+
+export function LogoMark({ size = 'md', className = '' }) {
+  const iconSize = SIZE_MAP[size] || SIZE_MAP.md;
 
   return (
-    <div className="inline-flex items-center gap-2.5 select-none">
-      {/* Light mode blue badge emblem (untouched) */}
+    <>
+      {/* Light mode blue badge emblem */}
       <svg
         viewBox="0 0 64 64"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
-        className={`${iconSize} shrink-0 rounded-lg dark:hidden`}
+        className={`${iconSize} shrink-0 rounded-lg dark:hidden ${className}`}
         aria-hidden="true"
       >
         <rect x="2" y="2" width="60" height="60" rx="14" fill="#2563EB" />
@@ -51,15 +56,15 @@ export function Logo({ size = 'md', showTagline = false }) {
         />
       </svg>
 
-      {/* Dark mode sleek minimal monochrome charcoal emblem */}
+      {/* Dark mode sleek minimal charcoal emblem (#202124 card + #303136 border) */}
       <svg
         viewBox="0 0 64 64"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
-        className={`${iconSize} shrink-0 rounded-lg hidden dark:block`}
+        className={`${iconSize} shrink-0 rounded-lg hidden dark:block ${className}`}
         aria-hidden="true"
       >
-        <rect x="2" y="2" width="60" height="60" rx="14" fill="#191A1C" stroke="#292A2D" strokeWidth="2.5" />
+        <rect x="2" y="2" width="60" height="60" rx="14" fill="#202124" stroke="#303136" strokeWidth="2.5" />
         <rect x="39" y="13" width="13" height="10" rx="2" fill="#E5E5E5" />
         <path
           d="M43 13V11C43 10.45 43.45 10 44 10H47C47.55 10 48 10.45 48 11V13"
@@ -97,6 +102,24 @@ export function Logo({ size = 'md', showTagline = false }) {
           strokeLinejoin="round"
         />
       </svg>
+    </>
+  );
+}
+
+export function Logo({ size = 'md', showTagline = false, iconOnly = false }) {
+  const textSize = size === 'sm' ? 'text-sm' : size === 'lg' ? 'text-base' : 'text-[15px]';
+
+  if (iconOnly) {
+    return (
+      <div className="inline-flex items-center justify-center select-none" aria-label="Code2Hire">
+        <LogoMark size={size} />
+      </div>
+    );
+  }
+
+  return (
+    <div className="inline-flex items-center gap-2.5 select-none">
+      <LogoMark size={size} />
 
       <div className="leading-none">
         <span className={`font-bold tracking-tight text-ink ${textSize}`}>

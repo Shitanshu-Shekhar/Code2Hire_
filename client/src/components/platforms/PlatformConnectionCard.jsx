@@ -100,7 +100,7 @@ export function PlatformConnectionCard({
 
       <form onSubmit={handleConnect} className="mt-4 space-y-4">
         {error && (
-          <div className="p-3 rounded-md border border-red-200 bg-red-50 text-xs text-red-700 dark:border-red-900 dark:bg-red-950/40 dark:text-red-300">
+          <div className="p-3 rounded-md border border-error-border bg-error-subtle text-xs text-error-ink">
             {error}
           </div>
         )}
@@ -131,7 +131,7 @@ export function PlatformConnectionCard({
                     type="button"
                     onClick={() => onDisconnectRequest('leetcode')}
                     title="Disconnect LeetCode"
-                    className="text-[11px] text-red-600 dark:text-red-400 hover:underline inline-flex items-center gap-1"
+                    className="text-[11px] text-error-ink hover:underline inline-flex items-center gap-1"
                   >
                     <Unplug className="w-3 h-3" />
                     Disconnect
@@ -167,8 +167,8 @@ export function PlatformConnectionCard({
               <p
                 className={`text-[11px] flex items-center gap-1.5 ${
                   verifyFeedback.leetcode.ok
-                    ? 'text-emerald-600 dark:text-emerald-400'
-                    : 'text-red-600 dark:text-red-400'
+                    ? 'text-success-ink'
+                    : 'text-error-ink'
                 }`}
               >
                 {verifyFeedback.leetcode.ok && <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />}
@@ -202,7 +202,7 @@ export function PlatformConnectionCard({
                     type="button"
                     onClick={() => onDisconnectRequest('codeforces')}
                     title="Disconnect Codeforces"
-                    className="text-[11px] text-red-600 dark:text-red-400 hover:underline inline-flex items-center gap-1"
+                    className="text-[11px] text-error-ink hover:underline inline-flex items-center gap-1"
                   >
                     <Unplug className="w-3 h-3" />
                     Disconnect
@@ -238,8 +238,8 @@ export function PlatformConnectionCard({
               <p
                 className={`text-[11px] flex items-center gap-1.5 ${
                   verifyFeedback.codeforces.ok
-                    ? 'text-emerald-600 dark:text-emerald-400'
-                    : 'text-red-600 dark:text-red-400'
+                    ? 'text-success-ink'
+                    : 'text-error-ink'
                 }`}
               >
                 {verifyFeedback.codeforces.ok && <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />}

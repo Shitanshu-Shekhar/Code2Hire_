@@ -49,7 +49,7 @@ export function Navbar() {
     <header
       className={`sticky top-0 z-40 transition-all duration-200 ${
         scrolled
-          ? 'bg-surface/95 dark:bg-[#101112]/95 backdrop-blur-md border-b border-border shadow-[0_1px_12px_rgba(15,23,42,0.06)] dark:shadow-[0_1px_12px_rgba(0,0,0,0.45)]'
+          ? 'bg-surface-main/95 backdrop-blur-md border-b border-border shadow-[0_1px_12px_rgba(15,23,42,0.06)] dark:shadow-[0_1px_12px_rgba(0,0,0,0.5)]'
           : 'bg-transparent border-b border-transparent'
       }`}
     >
@@ -130,7 +130,7 @@ export function Navbar() {
             animate={prefersReducedMotion ? { opacity: 1 } : { opacity: 1, height: 'auto' }}
             exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, height: 0 }}
             transition={{ duration: 0.22, ease: 'easeOut' }}
-            className="md:hidden overflow-hidden border-t border-border bg-surface/95 backdrop-blur-md"
+            className="md:hidden overflow-hidden border-t border-border bg-surface-elevated/95 backdrop-blur-md"
           >
             <div className="px-4 py-4 space-y-3">
               <div className="flex flex-col space-y-1 text-xs font-medium text-ink-secondary">

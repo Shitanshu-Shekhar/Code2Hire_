@@ -35,9 +35,9 @@ const HEATMAP_LEVELS = [
 ];
 
 const LEVEL_CLASSES = [
-  'bg-surface-tertiary',
-  'bg-blue-200 dark:bg-[#27282C]',
-  'bg-blue-400 dark:bg-[#52525B]',
+  'bg-surface-tertiary dark:bg-[#141517] border border-transparent dark:border-[#2A2B30]',
+  'bg-blue-200 dark:bg-[#303136]',
+  'bg-blue-400 dark:bg-[#71717A]',
   'bg-accent',
 ];
 
@@ -94,15 +94,15 @@ export function DashboardPreview() {
                 transformPerspective: 1200,
               }
         }
-        className="p-[1px] rounded-2xl bg-gradient-to-b from-blue-500/45 via-indigo-500/20 to-border dark:from-[#3A3B3F] dark:via-[#292A2D] dark:to-[#292A2D] shadow-[0_24px_60px_-15px_rgba(37,99,235,0.18)] dark:shadow-[0_24px_60px_-12px_rgba(0,0,0,0.7)]"
+        className="p-[1px] rounded-2xl bg-gradient-to-b from-blue-500/45 via-indigo-500/20 to-border dark:from-[#3F4147] dark:via-[#303136] dark:to-[#303136] shadow-[0_24px_60px_-15px_rgba(37,99,235,0.18)] dark:shadow-[0_24px_60px_-12px_rgba(0,0,0,0.75)]"
       >
         <div className="rounded-[15px] bg-surface overflow-hidden">
           {/* Top Chrome Bar */}
           <div className="px-4 py-3 border-b border-border bg-surface-secondary flex items-center justify-between gap-3">
             <div className="flex items-center gap-2">
-              <span className="w-2.5 h-2.5 rounded-full bg-slate-300 dark:bg-[#3A3B3F]" />
-              <span className="w-2.5 h-2.5 rounded-full bg-slate-300 dark:bg-[#3A3B3F]" />
-              <span className="w-2.5 h-2.5 rounded-full bg-slate-300 dark:bg-[#3A3B3F]" />
+              <span className="w-2.5 h-2.5 rounded-full bg-slate-300 dark:bg-[#303136]" />
+              <span className="w-2.5 h-2.5 rounded-full bg-slate-300 dark:bg-[#303136]" />
+              <span className="w-2.5 h-2.5 rounded-full bg-slate-300 dark:bg-[#303136]" />
               <span className="ml-2 text-xs font-mono text-ink-muted">
                 code2hire.app / dashboard
               </span>
@@ -192,7 +192,7 @@ export function DashboardPreview() {
                       Placement Readiness {TARGET_READINESS}%
                     </p>
                     <p className="text-[11px] text-ink-muted mt-0.5 inline-flex items-center gap-1">
-                      <TrendingUp className="w-3 h-3 text-emerald-500" />
+                      <TrendingUp className="w-3 h-3 text-success-ink" />
                       Target: Software Engineer
                     </p>
                   </div>

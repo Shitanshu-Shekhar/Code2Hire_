@@ -55,7 +55,7 @@ export function BookmarksPage() {
       </div>
 
       {error && (
-        <div className="p-3 rounded border border-red-200 bg-red-50 text-xs text-red-700">
+        <div className="p-3 rounded border border-error-border bg-error-subtle text-xs text-error-ink">
           {error}
         </div>
       )}
@@ -127,7 +127,7 @@ export function BookmarksPage() {
                 type="button"
                 onClick={() => setDeleteTarget(bm)}
                 aria-label="Remove bookmark"
-                className="p-1.5 text-ink-muted hover:text-red-600 rounded hover:bg-surface-secondary transition-colors shrink-0"
+                className="p-1.5 text-ink-muted hover:text-error-ink rounded hover:bg-surface-hover transition-colors shrink-0"
               >
                 <Trash2 className="w-4 h-4" />
               </button>

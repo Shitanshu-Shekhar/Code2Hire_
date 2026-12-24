@@ -176,7 +176,7 @@ export function MockInterviewPage() {
       {error && (
         <div
           role="alert"
-          className="p-3 rounded border border-red-200 bg-red-50 text-xs text-red-700 dark:border-red-900 dark:bg-red-950/40 dark:text-red-300"
+          className="p-3 rounded border border-error-border bg-error-subtle text-xs text-error-ink"
         >
           {error}
         </div>
@@ -290,7 +290,7 @@ export function MockInterviewPage() {
                             e.stopPropagation();
                             setDeleteTarget(s);
                           }}
-                          className="p-1 text-ink-muted hover:text-red-600 rounded"
+                          className="p-1 text-ink-muted hover:text-error-ink rounded transition-colors"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
                         </button>
@@ -383,7 +383,7 @@ export function MockInterviewPage() {
                         <ul className="space-y-1 text-ink-secondary">
                           {activeSession.summary.strengths?.map((s, idx) => (
                             <li key={idx} className="flex items-start gap-1.5">
-                              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
+                              <CheckCircle2 className="w-3.5 h-3.5 text-success-ink shrink-0 mt-0.5" />
                               <span>{s}</span>
                             </li>
                           ))}

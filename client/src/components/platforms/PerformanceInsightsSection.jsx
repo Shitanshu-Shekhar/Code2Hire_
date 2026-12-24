@@ -56,7 +56,7 @@ export function PerformanceInsightsSection({
           <CardHeader
             title="Weak Areas & Difficulty Balance"
             description="Identified directly from lower-volume tags and tier distribution"
-            action={<AlertTriangle className="w-4 h-4 text-amber-500" />}
+            action={<AlertTriangle className="w-4 h-4 text-warning-ink" />}
           />
           <div className="mt-4 space-y-4">
             {/* Difficulty Balance */}
@@ -68,7 +68,7 @@ export function PerformanceInsightsSection({
               <div className="grid grid-cols-3 gap-2 font-mono text-center">
                 <div className="p-2 rounded bg-surface border border-border">
                   <span className="text-[10px] text-ink-muted block">{'Easy / <=1100'}</span>
-                  <strong className="text-emerald-600 dark:text-emerald-400">{diff.easy}</strong>
+                  <strong className="text-success-ink">{diff.easy}</strong>
                 </div>
                 <div className="p-2 rounded bg-surface border border-border">
                   <span className="text-[10px] text-ink-muted block">Medium / 12-1500</span>
@@ -76,7 +76,7 @@ export function PerformanceInsightsSection({
                 </div>
                 <div className="p-2 rounded bg-surface border border-border">
                   <span className="text-[10px] text-ink-muted block">Hard / 1600+</span>
-                  <strong className="text-red-600 dark:text-red-400">{diff.hard}</strong>
+                  <strong className="text-error-ink">{diff.hard}</strong>
                 </div>
               </div>
             </div>
@@ -156,8 +156,8 @@ export function PerformanceInsightsSection({
                       <strong
                         className={`font-mono ${
                           trend.netChangeRecent5 >= 0
-                            ? 'text-emerald-600 dark:text-emerald-400'
-                            : 'text-red-600 dark:text-red-400'
+                            ? 'text-success-ink'
+                            : 'text-error-ink'
                         }`}
                       >
                         {trend.netChangeRecent5 >= 0 ? `+${trend.netChangeRecent5}` : trend.netChangeRecent5}
@@ -204,7 +204,7 @@ export function PerformanceInsightsSection({
         </div>
 
         {insights.aiError && (
-          <div className="mt-4 p-3 rounded-md border border-red-200 bg-red-50 text-xs text-red-700 dark:border-red-900 dark:bg-red-950/40 dark:text-red-300">
+          <div className="mt-4 p-3 rounded-md border border-error-border bg-error-subtle text-xs text-error-ink">
             {insights.aiError}
           </div>
         )}

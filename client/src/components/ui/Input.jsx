@@ -15,12 +15,12 @@ export const Input = forwardRef(function Input(
       <input
         ref={ref}
         id={inputId}
-        className={`w-full h-9 px-3 text-sm bg-surface text-ink border border-border rounded-md placeholder:text-ink-muted focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent/20 transition-colors disabled:opacity-60 ${
-          error ? 'border-red-500 focus:border-red-500' : ''
+        className={`w-full h-9 px-3 text-sm bg-surface text-ink border border-border rounded-md placeholder:text-ink-muted hover:border-border-strong focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent/25 transition-colors duration-200 disabled:opacity-60 disabled:cursor-not-allowed ${
+          error ? 'border-error focus:border-error focus:ring-error/20' : ''
         } ${className}`}
         {...props}
       />
-      {error && <p className="text-xs text-red-600 dark:text-red-400">{error}</p>}
+      {error && <p className="text-xs text-error-ink">{error}</p>}
       {!error && hint && <p className="text-xs text-ink-muted">{hint}</p>}
     </div>
   );

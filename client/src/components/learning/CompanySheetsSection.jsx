@@ -8,9 +8,9 @@ import { EmptyState } from '../ui/EmptyState';
 import { CourseResourceCard } from './CourseResourceCard';
 
 const STATUS_BUTTONS = [
-  { id: 'solved', label: 'Solved', activeCls: 'bg-emerald-600 text-white border-transparent' },
-  { id: 'revision', label: 'Revision', activeCls: 'bg-amber-500 text-white border-transparent' },
-  { id: 'unsolved', label: 'Unsolved', activeCls: 'bg-surface-tertiary text-ink border-border-strong' },
+  { id: 'solved', label: 'Solved', activeCls: 'bg-success text-white dark:text-[#101112] border-transparent font-semibold' },
+  { id: 'revision', label: 'Revision', activeCls: 'bg-warning text-white dark:text-[#101112] border-transparent font-semibold' },
+  { id: 'unsolved', label: 'Unsolved', activeCls: 'bg-surface-tertiary text-ink border-border-strong font-medium' },
 ];
 
 export function CompanySheetsSection({
@@ -70,7 +70,7 @@ export function CompanySheetsSection({
               value={filters.companySearch || ''}
               onChange={(e) => onFilterChange('companySearch', e.target.value)}
               placeholder="Search company (e.g. Wissen, Google)..."
-              className="w-full h-8 pl-8 pr-3 text-xs bg-surface text-ink border border-border rounded-md placeholder:text-ink-muted focus:outline-none focus:border-accent"
+              className="w-full h-8 pl-8 pr-3 text-xs bg-surface text-ink border border-border rounded-md placeholder:text-ink-muted hover:border-border-strong focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent/25 transition-colors"
             />
           </div>
         </div>
@@ -120,7 +120,7 @@ export function CompanySheetsSection({
                 <div className="flex items-center justify-between text-[10px] text-ink-muted">
                   <span>{c.progressPercent}% solved</span>
                   {c.revision > 0 && (
-                    <span className="text-amber-600 dark:text-amber-400">
+                    <span className="text-warning-ink">
                       {c.revision} revision
                     </span>
                   )}
@@ -146,7 +146,7 @@ export function CompanySheetsSection({
                 value={filters.search}
                 onChange={(e) => onFilterChange('search', e.target.value)}
                 placeholder="Search title, topic, or company..."
-                className="w-full h-9 pl-8 pr-3 text-sm bg-surface text-ink border border-border rounded-md placeholder:text-ink-muted focus:outline-none focus:border-accent"
+                className="w-full h-9 pl-8 pr-3 text-sm bg-surface text-ink border border-border rounded-md placeholder:text-ink-muted hover:border-border-strong focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent/25 transition-colors"
               />
             </div>
           </div>
@@ -308,8 +308,8 @@ export function CompanySheetsSection({
                             }
                             className={`p-1.5 rounded border transition-colors ${
                               q.isBookmarked
-                                ? 'border-amber-300 bg-amber-50 text-amber-700 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-300'
-                                : 'border-border text-ink-muted hover:text-ink hover:bg-surface-secondary'
+                                ? 'border-warning-border bg-warning-subtle text-warning-ink'
+                                : 'border-border text-ink-muted hover:text-ink hover:bg-surface-hover'
                             }`}
                           >
                             <Bookmark

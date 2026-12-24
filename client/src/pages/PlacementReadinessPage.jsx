@@ -29,6 +29,12 @@ import { Select } from '../components/ui/Select';
 import { ProgressBar } from '../components/ui/ProgressBar';
 import { EmptyState } from '../components/ui/EmptyState';
 import { ConfirmModal } from '../components/ui/ConfirmModal';
+import {
+  CHART_AXIS_TICK,
+  CHART_TOOLTIP_ITEM_STYLE,
+  CHART_TOOLTIP_LABEL_STYLE,
+  CHART_TOOLTIP_STYLE,
+} from '../utils/chartTheme';
 
 const TARGET_COMPANIES = [
   'General Software Engineering',
@@ -199,7 +205,7 @@ export function PlacementReadinessPage() {
       {error && (
         <div
           role="alert"
-          className="p-3.5 rounded-xl border border-red-200 bg-red-50 text-xs text-red-700 dark:border-red-900 dark:bg-red-950/40 dark:text-red-300 flex items-start gap-2"
+          className="p-3.5 rounded-xl border border-error-border bg-error-subtle text-xs text-error-ink flex items-start gap-2"
         >
           <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
           <span>{error}</span>
@@ -405,7 +411,7 @@ export function PlacementReadinessPage() {
                         <ul className="space-y-1 text-ink-secondary">
                           {selectedReport.strengths?.map((s, i) => (
                             <li key={i} className="flex items-start gap-1.5">
-                              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
+                              <CheckCircle2 className="w-3.5 h-3.5 text-success-ink shrink-0 mt-0.5" />
                               <span>{s}</span>
                             </li>
                           ))}
@@ -443,27 +449,23 @@ export function PlacementReadinessPage() {
                           data={historyChartData}
                           margin={{ top: 8, right: 12, left: -20, bottom: 0 }}
                         >
-                          <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" vertical={false} />
+                          <CartesianGrid strokeDasharray="3 3" stroke="var(--chart-grid)" vertical={false} />
                           <XAxis
                             dataKey="date"
-                            tick={{ fontSize: 11, fill: 'var(--ink-muted)' }}
+                            tick={CHART_AXIS_TICK}
                             axisLine={false}
                             tickLine={false}
                           />
                           <YAxis
                             domain={[0, 100]}
-                            tick={{ fontSize: 11, fill: 'var(--ink-muted)' }}
+                            tick={CHART_AXIS_TICK}
                             axisLine={false}
                             tickLine={false}
                           />
                           <Tooltip
-                            contentStyle={{
-                              backgroundColor: 'var(--surface)',
-                              borderColor: 'var(--border)',
-                              borderRadius: '6px',
-                              fontSize: '12px',
-                              color: 'var(--ink)',
-                            }}
+                            contentStyle={CHART_TOOLTIP_STYLE}
+                            itemStyle={CHART_TOOLTIP_ITEM_STYLE}
+                            labelStyle={CHART_TOOLTIP_LABEL_STYLE}
                           />
                           <Line
                             type="monotone"
@@ -587,7 +589,7 @@ export function PlacementReadinessPage() {
                             e.stopPropagation();
                             setDeleteTarget(item);
                           }}
-                          className="p-1 text-ink-muted hover:text-red-600 rounded"
+                          className="p-1 text-ink-muted hover:text-error-ink rounded transition-colors"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
                         </button>

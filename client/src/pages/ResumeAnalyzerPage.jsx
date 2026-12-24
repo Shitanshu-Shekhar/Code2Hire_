@@ -243,7 +243,7 @@ export function ResumeAnalyzerPage() {
               {error && (
                 <div
                   role="alert"
-                  className="p-3 rounded border border-red-200 bg-red-50 text-xs text-red-700 dark:border-red-900 dark:bg-red-950/40 dark:text-red-300"
+                  className="p-3 rounded border border-error-border bg-error-subtle text-xs text-error-ink"
                 >
                   {error}
                 </div>
@@ -365,7 +365,7 @@ export function ResumeAnalyzerPage() {
                               e.stopPropagation();
                               setDeleteTarget(item);
                             }}
-                            className="p-1 text-ink-muted hover:text-red-600 rounded"
+                            className="p-1 text-ink-muted hover:text-error-ink rounded transition-colors"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
                           </button>
@@ -410,10 +410,10 @@ export function ResumeAnalyzerPage() {
                           fill="none"
                           stroke={
                             selected.compatibilityScore >= 75
-                              ? '#10b981'
+                              ? 'var(--chart-success)'
                               : selected.compatibilityScore >= 50
                                 ? 'var(--accent)'
-                                : '#ef4444'
+                                : 'var(--chart-error)'
                           }
                           strokeWidth="6"
                           strokeLinecap="round"
@@ -450,7 +450,7 @@ export function ResumeAnalyzerPage() {
                 <ProgressBar value={selected.compatibilityScore} className="mt-4" />
 
                 <div className="mt-4 p-3 rounded-md border border-border bg-surface-secondary/70 flex items-start gap-2 text-xs text-ink-secondary">
-                  <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5 text-amber-600 dark:text-amber-400" />
+                  <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5 text-warning-ink" />
                   <p>
                     <strong className="text-ink">Disclaimer:</strong>{' '}
                     {selected.scoreDisclaimer ||
@@ -666,14 +666,14 @@ export function ResumeAnalyzerPage() {
                         className="p-3.5 rounded-md border border-border bg-surface-secondary/40 space-y-2 text-xs"
                       >
                         <div>
-                          <span className="font-mono text-[11px] text-red-600 dark:text-red-400">
+                          <span className="font-mono text-[11px] text-error-ink">
                             ORIGINAL
                           </span>
                           <p className="text-ink-secondary mt-0.5">{bp.original}</p>
                         </div>
                         <p className="text-ink-muted">Why: {bp.reason}</p>
                         <div className="pt-1 border-t border-border">
-                          <span className="font-mono text-[11px] text-emerald-600 dark:text-emerald-400">
+                          <span className="font-mono text-[11px] text-success-ink">
                             SUGGESTED
                           </span>
                           <p className="text-ink font-medium mt-0.5">{bp.suggestion}</p>

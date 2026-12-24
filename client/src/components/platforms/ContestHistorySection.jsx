@@ -11,14 +11,12 @@ import {
 import { Card, CardHeader } from '../ui/Card';
 import { Badge } from '../ui/Badge';
 import { EmptyState } from '../ui/EmptyState';
-
-const TOOLTIP_STYLE = {
-  backgroundColor: 'var(--surface)',
-  border: '1px solid var(--border)',
-  borderRadius: '6px',
-  fontSize: '12px',
-  color: 'var(--ink)',
-};
+import {
+  CHART_AXIS_TICK,
+  CHART_TOOLTIP_ITEM_STYLE,
+  CHART_TOOLTIP_LABEL_STYLE,
+  CHART_TOOLTIP_STYLE,
+} from '../../utils/chartTheme';
 
 export function ContestHistorySection({
   contestsData,
@@ -75,10 +73,14 @@ export function ContestHistorySection({
             ) : (
               <ResponsiveContainer width="100%" height="100%">
                 <LineChart data={lcSeries} margin={{ top: 8, right: 12, left: -12, bottom: 0 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" vertical={false} />
-                  <XAxis dataKey="dateLabel" tick={{ fontSize: 11, fill: 'var(--ink-muted)' }} axisLine={false} tickLine={false} />
-                  <YAxis domain={['auto', 'auto']} tick={{ fontSize: 11, fill: 'var(--ink-muted)' }} axisLine={false} tickLine={false} />
-                  <Tooltip contentStyle={TOOLTIP_STYLE} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="var(--chart-grid)" vertical={false} />
+                  <XAxis dataKey="dateLabel" tick={CHART_AXIS_TICK} axisLine={false} tickLine={false} />
+                  <YAxis domain={['auto', 'auto']} tick={CHART_AXIS_TICK} axisLine={false} tickLine={false} />
+                  <Tooltip
+                    contentStyle={CHART_TOOLTIP_STYLE}
+                    itemStyle={CHART_TOOLTIP_ITEM_STYLE}
+                    labelStyle={CHART_TOOLTIP_LABEL_STYLE}
+                  />
                   <Line type="monotone" dataKey="rating" name="LC Rating" stroke="var(--accent)" strokeWidth={2} dot={{ r: 2.5, fill: 'var(--accent)' }} />
                 </LineChart>
               </ResponsiveContainer>
@@ -99,10 +101,14 @@ export function ContestHistorySection({
             ) : (
               <ResponsiveContainer width="100%" height="100%">
                 <LineChart data={cfSeries} margin={{ top: 8, right: 12, left: -12, bottom: 0 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" vertical={false} />
-                  <XAxis dataKey="dateLabel" tick={{ fontSize: 11, fill: 'var(--ink-muted)' }} axisLine={false} tickLine={false} />
-                  <YAxis domain={['auto', 'auto']} tick={{ fontSize: 11, fill: 'var(--ink-muted)' }} axisLine={false} tickLine={false} />
-                  <Tooltip contentStyle={TOOLTIP_STYLE} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="var(--chart-grid)" vertical={false} />
+                  <XAxis dataKey="dateLabel" tick={CHART_AXIS_TICK} axisLine={false} tickLine={false} />
+                  <YAxis domain={['auto', 'auto']} tick={CHART_AXIS_TICK} axisLine={false} tickLine={false} />
+                  <Tooltip
+                    contentStyle={CHART_TOOLTIP_STYLE}
+                    itemStyle={CHART_TOOLTIP_ITEM_STYLE}
+                    labelStyle={CHART_TOOLTIP_LABEL_STYLE}
+                  />
                   <Line type="monotone" dataKey="rating" name="CF Rating" stroke="var(--chart-secondary)" strokeWidth={2} dot={cfSeries.length <= 25 ? { r: 2.5, fill: 'var(--chart-secondary)' } : false} />
                 </LineChart>
               </ResponsiveContainer>

@@ -201,24 +201,7 @@ export function AppShell() {
             onClick={() => setMobileOpen(false)}
             className="focus:outline-none"
           >
-            {isRail ? (
-              <>
-                <svg viewBox="0 0 64 64" fill="none" className="w-7 h-7 rounded-lg dark:hidden" aria-label="Code2Hire">
-                  <rect x="2" y="2" width="60" height="60" rx="14" fill="#2563EB" />
-                  <path d="M21 27L12.5 34L21 41" stroke="#DBEAFE" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" />
-                  <path d="M43 27L51.5 34L43 41" stroke="#DBEAFE" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" />
-                  <path d="M24.5 27.5C25.5 23.8 28.8 22 32.5 22.5C36 23 38 25.8 36.5 29.2C34.8 33 27 36.5 24 44.5H37.5" stroke="#FFFFFF" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-                <svg viewBox="0 0 64 64" fill="none" className="w-7 h-7 rounded-lg hidden dark:block" aria-label="Code2Hire">
-                  <rect x="2" y="2" width="60" height="60" rx="14" fill="#191A1C" stroke="#292A2D" strokeWidth="2.5" />
-                  <path d="M21 27L12.5 34L21 41" stroke="#A1A1AA" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" />
-                  <path d="M43 27L51.5 34L43 41" stroke="#A1A1AA" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" />
-                  <path d="M24.5 27.5C25.5 23.8 28.8 22 32.5 22.5C36 23 38 25.8 36.5 29.2C34.8 33 27 36.5 24 44.5H37.5" stroke="#F5F5F5" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-              </>
-            ) : (
-              <Logo size="sm" />
-            )}
+            {isRail ? <Logo size="sm" iconOnly /> : <Logo size="sm" />}
           </NavLink>
 
           {isMobile ? (
@@ -275,7 +258,7 @@ export function AppShell() {
                       <Icon className="w-4 h-4 shrink-0" />
                       {!isRail && <span className="truncate">{item.label}</span>}
                       {isRail && (
-                        <span className="pointer-events-none absolute left-full ml-2 px-2 py-1 rounded bg-slate-900 text-white dark:bg-[#222326] dark:text-[#F5F5F5] dark:border dark:border-[#292A2D] text-[11px] font-medium whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity z-50 shadow-md">
+                        <span className="pointer-events-none absolute left-full ml-2 px-2 py-1 rounded bg-slate-900 text-white dark:bg-surface-elevated dark:text-ink dark:border dark:border-border text-[11px] font-medium whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity z-50 shadow-md">
                           {item.label}
                         </span>
                       )}
@@ -400,9 +383,17 @@ export function AppShell() {
                 aria-expanded={profileMenuOpen}
                 className="inline-flex items-center gap-2 h-8 pl-1.5 pr-2.5 rounded-md border border-border bg-surface hover:bg-surface-secondary transition-colors text-xs"
               >
-                <span className="w-5 h-5 rounded-full bg-accent-subtle text-ink border border-accent-border font-semibold text-[11px] flex items-center justify-center">
-                  {userInitials}
-                </span>
+                {user?.avatarUrl ? (
+                  <img
+                    src={user.avatarUrl}
+                    alt={user.name || 'User'}
+                    className="w-5 h-5 rounded-full object-cover border border-border"
+                  />
+                ) : (
+                  <span className="w-5 h-5 rounded-full bg-accent-subtle text-ink border border-accent-border font-semibold text-[11px] flex items-center justify-center">
+                    {userInitials}
+                  </span>
+                )}
                 <span className="hidden sm:inline font-medium text-ink max-w-[120px] truncate">
                   {user?.name?.split(' ')[0] || 'Account'}
                 </span>
@@ -410,7 +401,7 @@ export function AppShell() {
               </button>
 
               {profileMenuOpen && (
-                <div className="absolute right-0 mt-1.5 w-56 rounded-lg border border-border bg-surface shadow-lg py-1.5 z-50 animate-toast-in">
+                <div className="absolute right-0 mt-1.5 w-56 rounded-lg border border-border-strong bg-surface-elevated shadow-[var(--shadow-elevated)] py-1.5 z-50 animate-dropdown-in">
                   <div className="px-3 py-2 border-b border-border">
                     <p className="text-xs font-semibold text-ink truncate">{user?.name}</p>
                     <p className="text-[11px] text-ink-muted truncate">{user?.email}</p>
@@ -422,7 +413,7 @@ export function AppShell() {
                         setProfileMenuOpen(false);
                         navigate('/profile');
                       }}
-                      className="w-full px-3 py-1.5 text-left text-xs text-ink-secondary hover:text-ink hover:bg-surface-secondary flex items-center gap-2"
+                      className="w-full px-3 py-1.5 text-left text-xs text-ink-secondary hover:text-ink hover:bg-surface-hover flex items-center gap-2 transition-colors"
                     >
                       <UserCircle className="w-3.5 h-3.5" />
                       Profile
@@ -433,7 +424,7 @@ export function AppShell() {
                         setProfileMenuOpen(false);
                         navigate('/settings');
                       }}
-                      className="w-full px-3 py-1.5 text-left text-xs text-ink-secondary hover:text-ink hover:bg-surface-secondary flex items-center gap-2"
+                      className="w-full px-3 py-1.5 text-left text-xs text-ink-secondary hover:text-ink hover:bg-surface-hover flex items-center gap-2 transition-colors"
                     >
                       <Settings className="w-3.5 h-3.5" />
                       Settings
@@ -444,7 +435,7 @@ export function AppShell() {
                         toggleTheme();
                         setProfileMenuOpen(false);
                       }}
-                      className="w-full px-3 py-1.5 text-left text-xs text-ink-secondary hover:text-ink hover:bg-surface-secondary flex items-center gap-2"
+                      className="w-full px-3 py-1.5 text-left text-xs text-ink-secondary hover:text-ink hover:bg-surface-hover flex items-center gap-2 transition-colors"
                     >
                       {theme === 'dark' ? (
                         <Sun className="w-3.5 h-3.5" />
@@ -458,7 +449,7 @@ export function AppShell() {
                     <button
                       type="button"
                       onClick={handleLogout}
-                      className="w-full px-3 py-1.5 text-left text-xs text-red-600 dark:text-red-400 hover:bg-surface-secondary flex items-center gap-2"
+                      className="w-full px-3 py-1.5 text-left text-xs text-error-ink hover:bg-surface-hover flex items-center gap-2 transition-colors"
                     >
                       <LogOut className="w-3.5 h-3.5" />
                       Sign Out
@@ -478,12 +469,12 @@ export function AppShell() {
       {/* Global Search Overlay (Ctrl+K) */}
       {paletteOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-start justify-center pt-16 sm:pt-20 p-4 bg-black/50 backdrop-blur-[1px]"
+          className="fixed inset-0 z-50 flex items-start justify-center pt-16 sm:pt-20 p-4 bg-black/50 dark:bg-black/70 backdrop-blur-[2px]"
           onClick={(e) => {
             if (e.target === e.currentTarget) setPaletteOpen(false);
           }}
         >
-          <div className="w-full max-w-lg bg-surface border border-border rounded-lg shadow-xl overflow-hidden animate-toast-in">
+          <div className="w-full max-w-lg bg-surface-elevated border border-border rounded-xl shadow-[var(--shadow-elevated)] overflow-hidden animate-toast-in">
             <div className="flex items-center gap-2 px-3.5 py-2.5 border-b border-border">
               <Search className="w-4 h-4 text-ink-muted shrink-0" />
               <input
@@ -634,7 +625,7 @@ export function AppShell() {
                           className="w-full flex items-center justify-between px-2.5 py-2 text-xs rounded-md hover:bg-surface-secondary text-left transition-colors"
                         >
                           <span className="inline-flex items-center gap-2 font-medium text-ink">
-                            <Bookmark className="w-3.5 h-3.5 text-amber-500" />
+                            <Bookmark className="w-3.5 h-3.5 text-warning-ink" />
                             {label}
                           </span>
                           <span className="text-[11px] text-ink-muted capitalize">

@@ -8,5 +8,6 @@ const router = Router();
 
 router.get('/profile', protect, getProfile);
 router.put('/profile', protect, updateProfileValidator, validateRequest, updateProfile);
+router.patch('/profile', protect, updateProfileValidator, validateRequest, updateProfile);
 
 export default router;

@@ -3,8 +3,24 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta id="theme-color-meta" name="theme-color" content="#ffffff" />
+    <link id="favicon-link" rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>Code2Hire – Prepare Smart. Practice Better. Get Hired.</title>
+    <script>
+      (function () {
+        try {
+          var theme = localStorage.getItem('code2hire_theme') === 'dark' ? 'dark' : 'light';
+          var root = document.documentElement;
+          root.classList.toggle('dark', theme === 'dark');
+          root.dataset.theme = theme;
+          root.style.colorScheme = theme;
+          var meta = document.getElementById('theme-color-meta');
+          if (meta) meta.setAttribute('content', theme === 'dark' ? '#101112' : '#ffffff');
+          var icon = document.getElementById('favicon-link');
+          if (icon) icon.setAttribute('href', theme === 'dark' ? '/favicon-dark.svg' : '/favicon.svg');
+        } catch (e) {}
+      })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link

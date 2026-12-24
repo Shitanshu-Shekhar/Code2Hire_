@@ -3,6 +3,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { MemoryRouter } from 'react-router-dom';
 import { Button } from './components/ui/Button';
 import { DifficultyBadge } from './components/ui/Badge';
+import { Logo } from './components/ui/Logo';
 import { ProgressBar } from './components/ui/ProgressBar';
 import { EmptyState } from './components/ui/EmptyState';
 import { ConfirmModal } from './components/ui/ConfirmModal';
@@ -13,6 +14,13 @@ import { PlacementReadinessPage } from './pages/PlacementReadinessPage';
 import { CompetitiveHubPage } from './pages/CompetitiveHubPage';
 import { ContestHistoryPage } from './pages/ContestHistoryPage';
 import { PlacementLearningHubPage } from './pages/PlacementLearningHubPage';
+import { ProfilePage } from './pages/ProfilePage';
+import {
+  dedupeSkills,
+  isValidGithubUrl,
+  isValidLinkedinUrl,
+  validateProfileForm,
+} from './utils/profileValidation';
 import { ThemeProvider } from './context/ThemeContext';
 import { AuthProvider } from './context/AuthContext';
 import { ToastProvider } from './context/ToastContext';
@@ -140,5 +148,63 @@ describe('Code2Hire UI Primitives & Landing Page', () => {
       </MemoryRouter>
     );
     expect(html).toContain('Placement Learning Hub');
+  });
+
+  it('renders dual-theme Logo marks and preserves stored dark theme preference', () => {
+    globalThis.localStorage.setItem('code2hire_theme', 'dark');
+    const html = renderToStaticMarkup(
+      <ThemeProvider>
+        <Logo showTagline />
+        <Logo iconOnly size="sm" />
+      </ThemeProvider>
+    );
+    expect(html).toContain('dark:hidden');
+    expect(html).toContain('hidden dark:block');
+    expect(html).toContain('#2563EB');
+    expect(html).toContain('#202124');
+    expect(globalThis.localStorage.getItem('code2hire_theme')).toBe('dark');
+    globalThis.localStorage.removeItem('code2hire_theme');
+  });
+
+  it('validates Profile URLs, deduplicates skills case-insensitively, and renders ProfilePage', () => {
+    expect(dedupeSkills(['Java', 'java', 'React', 'REACT'])).toEqual(['Java', 'React']);
+    expect(isValidGithubUrl('github.com/shitanshu-shekhar')).toEqual({
+      ok: true,
+      normalized: 'https://github.com/shitanshu-shekhar',
+    });
+    expect(isValidGithubUrl('https://gitlab.com/user').ok).toBe(false);
+    expect(isValidLinkedinUrl('linkedin.com/in/shitanshu-dev')).toEqual({
+      ok: true,
+      normalized: 'https://linkedin.com/in/shitanshu-dev',
+    });
+    expect(isValidLinkedinUrl('https://linkedin.com/').ok).toBe(false);
+
+    const validated = validateProfileForm({
+      name: '  Rohan Sharma ',
+      college: 'NIT Trichy',
+      degree: 'B.Tech CSE',
+      graduationYear: '2026',
+      targetRole: 'Software Engineer',
+      technicalSkills: ['Java', 'java', 'MongoDB'],
+      githubUrl: 'github.com/rohan-sharma',
+      linkedinUrl: 'https://www.linkedin.com/in/rohan-sharma',
+      avatarUrl: '',
+    });
+    expect(validated.valid).toBe(true);
+    expect(validated.payload.technicalSkills).toEqual(['Java', 'MongoDB']);
+    expect(validated.payload.githubUrl).toBe('https://github.com/rohan-sharma');
+
+    const html = renderToStaticMarkup(
+      <MemoryRouter>
+        <ThemeProvider>
+          <ToastProvider>
+            <AuthProvider>
+              <ProfilePage />
+            </AuthProvider>
+          </ToastProvider>
+        </ThemeProvider>
+      </MemoryRouter>
+    );
+    expect(html).toBeTruthy();
   });
 });

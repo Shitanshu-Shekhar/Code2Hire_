@@ -30,6 +30,13 @@ import { ProgressBar } from '../components/ui/ProgressBar';
 import { Button } from '../components/ui/Button';
 import { EmptyState } from '../components/ui/EmptyState';
 import { useAuth } from '../context/AuthContext';
+import {
+  CHART_AXIS_TICK,
+  CHART_CURSOR_BAR,
+  CHART_TOOLTIP_ITEM_STYLE,
+  CHART_TOOLTIP_LABEL_STYLE,
+  CHART_TOOLTIP_STYLE,
+} from '../utils/chartTheme';
 
 export function DashboardPage() {
   const { user } = useAuth();
@@ -89,7 +96,7 @@ export function DashboardPage() {
   if (error) {
     return (
       <Card>
-        <p className="text-sm text-red-600 dark:text-red-400">{error}</p>
+        <p className="text-sm text-error-ink">{error}</p>
       </Card>
     );
   }
@@ -425,27 +432,24 @@ export function DashboardPage() {
           <div className="h-56 mt-4">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={weeklyActivity} margin={{ top: 8, right: 8, left: -20, bottom: 0 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" vertical={false} />
+                <CartesianGrid strokeDasharray="3 3" stroke="var(--chart-grid)" vertical={false} />
                 <XAxis
                   dataKey="label"
-                  tick={{ fontSize: 11, fill: 'var(--ink-muted)' }}
+                  tick={CHART_AXIS_TICK}
                   axisLine={false}
                   tickLine={false}
                 />
                 <YAxis
                   allowDecimals={false}
-                  tick={{ fontSize: 11, fill: 'var(--ink-muted)' }}
+                  tick={CHART_AXIS_TICK}
                   axisLine={false}
                   tickLine={false}
                 />
                 <Tooltip
-                  contentStyle={{
-                    backgroundColor: 'var(--surface)',
-                    borderColor: 'var(--border)',
-                    borderRadius: '6px',
-                    fontSize: '12px',
-                    color: 'var(--ink)',
-                  }}
+                  contentStyle={CHART_TOOLTIP_STYLE}
+                  itemStyle={CHART_TOOLTIP_ITEM_STYLE}
+                  labelStyle={CHART_TOOLTIP_LABEL_STYLE}
+                  cursor={CHART_CURSOR_BAR}
                 />
                 <Bar
                   dataKey={activityMetric}
@@ -472,9 +476,9 @@ export function DashboardPage() {
           />
           <div className="space-y-4 mt-4">
             {[
-              { key: 'Easy', barClass: 'bg-emerald-600 dark:bg-emerald-500' },
-              { key: 'Medium', barClass: 'bg-amber-500 dark:bg-amber-400' },
-              { key: 'Hard', barClass: 'bg-red-600 dark:bg-red-500' },
+              { key: 'Easy', barClass: 'bg-success' },
+              { key: 'Medium', barClass: 'bg-warning' },
+              { key: 'Hard', barClass: 'bg-error' },
             ].map(({ key, barClass }) => {
               const bucket = difficultyDistribution[key];
               return (

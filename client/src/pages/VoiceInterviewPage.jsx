@@ -325,7 +325,8 @@ export function VoiceInterviewPage() {
         const x = i * (barWidth + 4);
         const y = (height - barHeight) / 2;
 
-        ctx.fillStyle = document.documentElement.classList.contains('dark') ? '#E5E5E5' : '#3B82F6';
+        const computedAccent = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim();
+        ctx.fillStyle = computedAccent || '#3B82F6';
         ctx.beginPath();
         ctx.roundRect(x, y, barWidth, barHeight, 2);
         ctx.fill();
@@ -638,7 +639,7 @@ export function VoiceInterviewPage() {
       {error && (
         <div
           role="alert"
-          className="p-3.5 rounded-xl border border-red-200 bg-red-50 text-xs text-red-700 dark:border-red-900 dark:bg-red-950/40 dark:text-red-300 flex items-start gap-2"
+          className="p-3.5 rounded-xl border border-error-border bg-error-subtle text-xs text-error-ink flex items-start gap-2"
         >
           <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
           <span>{error}</span>
@@ -791,7 +792,7 @@ export function VoiceInterviewPage() {
                             e.stopPropagation();
                             setDeleteTarget(s);
                           }}
-                          className="p-1 text-ink-muted hover:text-red-600 rounded"
+                          className="p-1 text-ink-muted hover:text-error-ink rounded transition-colors"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
                         </button>
@@ -865,7 +866,7 @@ export function VoiceInterviewPage() {
                   <div
                     className={`w-12 h-12 rounded-lg flex items-center justify-center border transition-all ${
                       isAiSpeaking
-                        ? 'bg-accent-subtle border-accent ring-4 ring-blue-500/15 dark:ring-white/10'
+                        ? 'bg-accent-subtle border-accent ring-4 ring-accent/15'
                         : 'bg-accent-subtle/70 border-accent-border'
                     }`}
                   >
@@ -905,7 +906,7 @@ export function VoiceInterviewPage() {
                     {activeQuestion.categoryTag}
                   </span>
                   {activeQuestion.isFollowUp && (
-                    <span className="px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200 dark:bg-[#D6B45A]/10 dark:text-[#D6B45A] dark:border-[#D6B45A]/30 text-[11px]">
+                    <span className="px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200 dark:bg-gold/10 dark:text-gold dark:border-gold/30 text-[11px]">
                       Adaptive Follow-up
                     </span>
                   )}
@@ -955,7 +956,7 @@ export function VoiceInterviewPage() {
                 />
 
                 {micError && (
-                  <div className="p-3 rounded-lg border border-red-200 bg-red-50 text-xs text-red-700 dark:border-red-900 dark:bg-red-950/40 dark:text-red-300 flex items-start gap-2">
+                  <div className="p-3 rounded-lg border border-error-border bg-error-subtle text-xs text-error-ink flex items-start gap-2">
                     <MicOff className="w-4 h-4 shrink-0 mt-0.5" />
                     <span>{micError}</span>
                   </div>
@@ -1175,7 +1176,7 @@ export function VoiceInterviewPage() {
                       {activeSession.summary.strongestAnswers?.length > 0 ? (
                         activeSession.summary.strongestAnswers.map((item, i) => (
                           <li key={i} className="flex items-start gap-1.5">
-                            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
+                            <CheckCircle2 className="w-3.5 h-3.5 text-success-ink shrink-0 mt-0.5" />
                             <span>{item}</span>
                           </li>
                         ))

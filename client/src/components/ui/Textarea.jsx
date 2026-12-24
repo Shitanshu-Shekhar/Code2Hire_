@@ -16,12 +16,12 @@ export const Textarea = forwardRef(function Textarea(
         ref={ref}
         id={textareaId}
         rows={rows}
-        className={`w-full px-3 py-2 text-sm bg-surface text-ink border border-border rounded-md placeholder:text-ink-muted focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent/20 transition-colors resize-y ${
-          error ? 'border-red-500' : ''
+        className={`w-full px-3 py-2 text-sm bg-surface text-ink border border-border rounded-md placeholder:text-ink-muted hover:border-border-strong focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent/25 transition-colors duration-200 resize-y disabled:opacity-60 disabled:cursor-not-allowed ${
+          error ? 'border-error focus:border-error focus:ring-error/20' : ''
         } ${className}`}
         {...props}
       />
-      {error && <p className="text-xs text-red-600 dark:text-red-400">{error}</p>}
+      {error && <p className="text-xs text-error-ink">{error}</p>}
       {!error && hint && <p className="text-xs text-ink-muted">{hint}</p>}
     </div>
   );

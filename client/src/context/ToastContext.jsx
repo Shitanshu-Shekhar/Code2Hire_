@@ -32,23 +32,23 @@ export function ToastProvider({ children }) {
           {toasts.map((toast) => (
             <div
               key={toast.id}
-              className="pointer-events-auto animate-toast-in flex items-start gap-2.5 px-3.5 py-2.5 rounded-lg border border-border bg-surface shadow-lg text-xs text-ink"
+              className="pointer-events-auto animate-toast-in flex items-start gap-2.5 px-3.5 py-2.5 rounded-lg border border-border bg-surface-elevated shadow-[var(--shadow-elevated)] text-xs text-ink"
             >
               {toast.type === 'success' && (
-                <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
+                <CheckCircle2 className="w-4 h-4 text-success-ink shrink-0 mt-0.5" />
               )}
               {toast.type === 'error' && (
-                <AlertCircle className="w-4 h-4 text-red-600 dark:text-red-400 shrink-0 mt-0.5" />
+                <AlertCircle className="w-4 h-4 text-error-ink shrink-0 mt-0.5" />
               )}
               {toast.type === 'info' && (
-                <Info className="w-4 h-4 text-blue-600 dark:text-[#E5E5E5] shrink-0 mt-0.5" />
+                <Info className="w-4 h-4 text-accent shrink-0 mt-0.5" />
               )}
               <span className="flex-1 leading-relaxed">{toast.message}</span>
               <button
                 type="button"
                 onClick={() => dismiss(toast.id)}
                 aria-label="Dismiss notification"
-                className="text-ink-muted hover:text-ink p-0.5 rounded"
+                className="text-ink-muted hover:text-ink p-0.5 rounded transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
               >
                 <X className="w-3.5 h-3.5" />
               </button>

@@ -19,14 +19,13 @@ import { Card, CardHeader } from '../components/ui/Card';
 import { ProgressBar } from '../components/ui/ProgressBar';
 import { EmptyState } from '../components/ui/EmptyState';
 import { Button } from '../components/ui/Button';
-
-const TOOLTIP_STYLE = {
-  backgroundColor: 'var(--surface)',
-  borderColor: 'var(--border)',
-  borderRadius: '6px',
-  fontSize: '12px',
-  color: 'var(--ink)',
-};
+import {
+  CHART_AXIS_TICK,
+  CHART_CURSOR_BAR,
+  CHART_TOOLTIP_ITEM_STYLE,
+  CHART_TOOLTIP_LABEL_STYLE,
+  CHART_TOOLTIP_STYLE,
+} from '../utils/chartTheme';
 
 export function AnalyticsPage() {
   const [data, setData] = useState(null);
@@ -62,7 +61,7 @@ export function AnalyticsPage() {
   if (error) {
     return (
       <Card>
-        <p className="text-sm text-red-600 dark:text-red-400">{error}</p>
+        <p className="text-sm text-error-ink">{error}</p>
       </Card>
     );
   }
@@ -103,20 +102,24 @@ export function AnalyticsPage() {
           <div className="h-64 mt-4">
             <ResponsiveContainer width="100%" height="100%">
               <AreaChart data={solvedOverTime} margin={{ top: 8, right: 12, left: -20, bottom: 0 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" vertical={false} />
+                <CartesianGrid strokeDasharray="3 3" stroke="var(--chart-grid)" vertical={false} />
                 <XAxis
                   dataKey="label"
-                  tick={{ fontSize: 11, fill: 'var(--ink-muted)' }}
+                  tick={CHART_AXIS_TICK}
                   axisLine={false}
                   tickLine={false}
                 />
                 <YAxis
                   allowDecimals={false}
-                  tick={{ fontSize: 11, fill: 'var(--ink-muted)' }}
+                  tick={CHART_AXIS_TICK}
                   axisLine={false}
                   tickLine={false}
                 />
-                <Tooltip contentStyle={TOOLTIP_STYLE} />
+                <Tooltip
+                  contentStyle={CHART_TOOLTIP_STYLE}
+                  itemStyle={CHART_TOOLTIP_ITEM_STYLE}
+                  labelStyle={CHART_TOOLTIP_LABEL_STYLE}
+                />
                 <Area
                   type="monotone"
                   dataKey="cumulativeSolved"
@@ -139,20 +142,25 @@ export function AnalyticsPage() {
           <div className="h-64 mt-4">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={difficultyChartData} margin={{ top: 8, right: 12, left: -20, bottom: 0 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" vertical={false} />
+                <CartesianGrid strokeDasharray="3 3" stroke="var(--chart-grid)" vertical={false} />
                 <XAxis
                   dataKey="name"
-                  tick={{ fontSize: 11, fill: 'var(--ink-muted)' }}
+                  tick={CHART_AXIS_TICK}
                   axisLine={false}
                   tickLine={false}
                 />
                 <YAxis
                   allowDecimals={false}
-                  tick={{ fontSize: 11, fill: 'var(--ink-muted)' }}
+                  tick={CHART_AXIS_TICK}
                   axisLine={false}
                   tickLine={false}
                 />
-                <Tooltip contentStyle={TOOLTIP_STYLE} />
+                <Tooltip
+                  contentStyle={CHART_TOOLTIP_STYLE}
+                  itemStyle={CHART_TOOLTIP_ITEM_STYLE}
+                  labelStyle={CHART_TOOLTIP_LABEL_STYLE}
+                  cursor={CHART_CURSOR_BAR}
+                />
                 <Bar dataKey="solved" name="Solved" fill="var(--accent)" radius={[4, 4, 0, 0]} maxBarSize={36} />
                 <Bar dataKey="total" name="Total Catalog" fill="var(--border-strong)" radius={[4, 4, 0, 0]} maxBarSize={36} />
               </BarChart>
@@ -175,11 +183,11 @@ export function AnalyticsPage() {
                 layout="vertical"
                 margin={{ top: 4, right: 16, left: 40, bottom: 4 }}
               >
-                <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" horizontal={false} />
+                <CartesianGrid strokeDasharray="3 3" stroke="var(--chart-grid)" horizontal={false} />
                 <XAxis
                   type="number"
                   allowDecimals={false}
-                  tick={{ fontSize: 11, fill: 'var(--ink-muted)' }}
+                  tick={CHART_AXIS_TICK}
                 />
                 <YAxis
                   type="category"
@@ -187,7 +195,12 @@ export function AnalyticsPage() {
                   width={120}
                   tick={{ fontSize: 11, fill: 'var(--ink-secondary)' }}
                 />
-                <Tooltip contentStyle={TOOLTIP_STYLE} />
+                <Tooltip
+                  contentStyle={CHART_TOOLTIP_STYLE}
+                  itemStyle={CHART_TOOLTIP_ITEM_STYLE}
+                  labelStyle={CHART_TOOLTIP_LABEL_STYLE}
+                  cursor={CHART_CURSOR_BAR}
+                />
                 <Bar dataKey="solved" name="Solved" fill="var(--accent)" radius={[0, 4, 4, 0]} />
               </BarChart>
             </ResponsiveContainer>
@@ -202,20 +215,25 @@ export function AnalyticsPage() {
           <div className="h-80 mt-4">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={weeklyActivity} margin={{ top: 8, right: 12, left: -20, bottom: 4 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" vertical={false} />
+                <CartesianGrid strokeDasharray="3 3" stroke="var(--chart-grid)" vertical={false} />
                 <XAxis
                   dataKey="label"
-                  tick={{ fontSize: 11, fill: 'var(--ink-muted)' }}
+                  tick={CHART_AXIS_TICK}
                   axisLine={false}
                   tickLine={false}
                 />
                 <YAxis
                   allowDecimals={false}
-                  tick={{ fontSize: 11, fill: 'var(--ink-muted)' }}
+                  tick={CHART_AXIS_TICK}
                   axisLine={false}
                   tickLine={false}
                 />
-                <Tooltip contentStyle={TOOLTIP_STYLE} />
+                <Tooltip
+                  contentStyle={CHART_TOOLTIP_STYLE}
+                  itemStyle={CHART_TOOLTIP_ITEM_STYLE}
+                  labelStyle={CHART_TOOLTIP_LABEL_STYLE}
+                  cursor={CHART_CURSOR_BAR}
+                />
                 <Bar dataKey="questionsSolved" name="DSA Solved" fill="var(--accent)" radius={[4, 4, 0, 0]} maxBarSize={28} />
                 <Bar dataKey="interviewsCompleted" name="Interviews" fill="var(--chart-secondary)" radius={[4, 4, 0, 0]} maxBarSize={28} />
               </BarChart>
@@ -249,27 +267,31 @@ export function AnalyticsPage() {
               <div className="h-56">
                 <ResponsiveContainer width="100%" height="100%">
                   <LineChart data={interviewPerformanceSeries} margin={{ top: 8, right: 12, left: -20, bottom: 0 }}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" vertical={false} />
+                    <CartesianGrid strokeDasharray="3 3" stroke="var(--chart-grid)" vertical={false} />
                     <XAxis
                       dataKey="date"
-                      tick={{ fontSize: 11, fill: 'var(--ink-muted)' }}
+                      tick={CHART_AXIS_TICK}
                       axisLine={false}
                       tickLine={false}
                     />
                     <YAxis
                       domain={[0, 100]}
-                      tick={{ fontSize: 11, fill: 'var(--ink-muted)' }}
+                      tick={CHART_AXIS_TICK}
                       axisLine={false}
                       tickLine={false}
                     />
-                    <Tooltip contentStyle={TOOLTIP_STYLE} />
+                    <Tooltip
+                      contentStyle={CHART_TOOLTIP_STYLE}
+                      itemStyle={CHART_TOOLTIP_ITEM_STYLE}
+                      labelStyle={CHART_TOOLTIP_LABEL_STYLE}
+                    />
                     <Line
                       type="monotone"
                       dataKey="score"
                       name="Interview Score (%)"
-                      stroke="#10b981"
+                      stroke="var(--chart-success)"
                       strokeWidth={2}
-                      dot={{ r: 3 }}
+                      dot={{ r: 3, fill: 'var(--chart-success)' }}
                     />
                   </LineChart>
                 </ResponsiveContainer>
@@ -301,20 +323,25 @@ export function AnalyticsPage() {
               <div className="h-56">
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={resumeScoreSeries} margin={{ top: 8, right: 12, left: -20, bottom: 0 }}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" vertical={false} />
+                    <CartesianGrid strokeDasharray="3 3" stroke="var(--chart-grid)" vertical={false} />
                     <XAxis
                       dataKey="date"
-                      tick={{ fontSize: 11, fill: 'var(--ink-muted)' }}
+                      tick={CHART_AXIS_TICK}
                       axisLine={false}
                       tickLine={false}
                     />
                     <YAxis
                       domain={[0, 100]}
-                      tick={{ fontSize: 11, fill: 'var(--ink-muted)' }}
+                      tick={CHART_AXIS_TICK}
                       axisLine={false}
                       tickLine={false}
                     />
-                    <Tooltip contentStyle={TOOLTIP_STYLE} />
+                    <Tooltip
+                      contentStyle={CHART_TOOLTIP_STYLE}
+                      itemStyle={CHART_TOOLTIP_ITEM_STYLE}
+                      labelStyle={CHART_TOOLTIP_LABEL_STYLE}
+                      cursor={CHART_CURSOR_BAR}
+                    />
                     <Bar
                       dataKey="score"
                       name="Compatibility Estimate (%)"

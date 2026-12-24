@@ -15,14 +15,13 @@ import { Card, CardHeader } from '../ui/Card';
 import { Badge } from '../ui/Badge';
 import { EmptyState } from '../ui/EmptyState';
 import { ActivityHeatmap } from './ActivityHeatmap';
-
-const TOOLTIP_STYLE = {
-  backgroundColor: 'var(--surface)',
-  border: '1px solid var(--border)',
-  borderRadius: '6px',
-  fontSize: '12px',
-  color: 'var(--ink)',
-};
+import {
+  CHART_AXIS_TICK,
+  CHART_CURSOR_BAR,
+  CHART_TOOLTIP_ITEM_STYLE,
+  CHART_TOOLTIP_LABEL_STYLE,
+  CHART_TOOLTIP_STYLE,
+} from '../../utils/chartTheme';
 
 export function LeetCodeSection({ connection, data, heatmapDays = [] }) {
   if (!connection?.connected) {
@@ -37,7 +36,7 @@ export function LeetCodeSection({ connection, data, heatmapDays = [] }) {
   if (!data) {
     return (
       <Card>
-        <p className="text-xs text-red-600 dark:text-red-400">
+        <p className="text-xs text-error-ink">
           {connection.error || 'LeetCode profile data could not be loaded. Try Refresh Data.'}
         </p>
       </Card>
@@ -45,9 +44,9 @@ export function LeetCodeSection({ connection, data, heatmapDays = [] }) {
   }
 
   const diffChartData = [
-    { name: 'Easy', count: data.easySolved ?? 0, fill: '#10b981' },
+    { name: 'Easy', count: data.easySolved ?? 0, fill: 'var(--chart-success)' },
     { name: 'Medium', count: data.mediumSolved ?? 0, fill: 'var(--accent)' },
-    { name: 'Hard', count: data.hardSolved ?? 0, fill: '#ef4444' },
+    { name: 'Hard', count: data.hardSolved ?? 0, fill: 'var(--chart-error)' },
   ];
 
   const ratingSeries = [...(data.contestHistory || [])]
@@ -90,7 +89,7 @@ export function LeetCodeSection({ connection, data, heatmapDays = [] }) {
       </div>
 
       {connection.error && (
-        <div className="p-3 rounded-md border border-amber-200 bg-amber-50 text-xs text-amber-800 dark:border-amber-900 dark:bg-amber-950/40 dark:text-amber-300">
+        <div className="p-3 rounded-md border border-warning-border bg-warning-subtle text-xs text-warning-ink">
           Showing cached LeetCode data. Last sync reported: {connection.error}
         </div>
       )}
@@ -103,7 +102,7 @@ export function LeetCodeSection({ connection, data, heatmapDays = [] }) {
         </Card>
         <Card padding="p-4">
           <p className="text-[11px] text-ink-muted">Easy Solved</p>
-          <p className="text-xl font-bold font-mono text-emerald-600 dark:text-emerald-400 mt-1">
+          <p className="text-xl font-bold font-mono text-success-ink mt-1">
             {data.easySolved ?? 0}
           </p>
         </Card>
@@ -113,7 +112,7 @@ export function LeetCodeSection({ connection, data, heatmapDays = [] }) {
         </Card>
         <Card padding="p-4">
           <p className="text-[11px] text-ink-muted">Hard Solved</p>
-          <p className="text-xl font-bold font-mono text-red-600 dark:text-red-400 mt-1">
+          <p className="text-xl font-bold font-mono text-error-ink mt-1">
             {data.hardSolved ?? 0}
           </p>
         </Card>
@@ -151,10 +150,15 @@ export function LeetCodeSection({ connection, data, heatmapDays = [] }) {
           <div className="h-60 mt-4">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={diffChartData} margin={{ top: 8, right: 8, left: -20, bottom: 0 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" vertical={false} />
-                <XAxis dataKey="name" tick={{ fontSize: 11, fill: 'var(--ink-muted)' }} axisLine={false} tickLine={false} />
-                <YAxis allowDecimals={false} tick={{ fontSize: 11, fill: 'var(--ink-muted)' }} axisLine={false} tickLine={false} />
-                <Tooltip contentStyle={TOOLTIP_STYLE} />
+                <CartesianGrid strokeDasharray="3 3" stroke="var(--chart-grid)" vertical={false} />
+                <XAxis dataKey="name" tick={CHART_AXIS_TICK} axisLine={false} tickLine={false} />
+                <YAxis allowDecimals={false} tick={CHART_AXIS_TICK} axisLine={false} tickLine={false} />
+                <Tooltip
+                  contentStyle={CHART_TOOLTIP_STYLE}
+                  itemStyle={CHART_TOOLTIP_ITEM_STYLE}
+                  labelStyle={CHART_TOOLTIP_LABEL_STYLE}
+                  cursor={CHART_CURSOR_BAR}
+                />
                 <Bar dataKey="count" name="Solved" radius={[4, 4, 0, 0]} maxBarSize={48}>
                   {diffChartData.map((entry) => (
                     <Cell key={entry.name} fill={entry.fill} />
@@ -181,10 +185,14 @@ export function LeetCodeSection({ connection, data, heatmapDays = [] }) {
             ) : (
               <ResponsiveContainer width="100%" height="100%">
                 <LineChart data={ratingSeries} margin={{ top: 8, right: 12, left: -12, bottom: 0 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" vertical={false} />
-                  <XAxis dataKey="dateLabel" tick={{ fontSize: 11, fill: 'var(--ink-muted)' }} axisLine={false} tickLine={false} />
-                  <YAxis domain={['auto', 'auto']} tick={{ fontSize: 11, fill: 'var(--ink-muted)' }} axisLine={false} tickLine={false} />
-                  <Tooltip contentStyle={TOOLTIP_STYLE} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="var(--chart-grid)" vertical={false} />
+                  <XAxis dataKey="dateLabel" tick={CHART_AXIS_TICK} axisLine={false} tickLine={false} />
+                  <YAxis domain={['auto', 'auto']} tick={CHART_AXIS_TICK} axisLine={false} tickLine={false} />
+                  <Tooltip
+                    contentStyle={CHART_TOOLTIP_STYLE}
+                    itemStyle={CHART_TOOLTIP_ITEM_STYLE}
+                    labelStyle={CHART_TOOLTIP_LABEL_STYLE}
+                  />
                   <Line
                     type="monotone"
                     dataKey="rating"
@@ -249,7 +257,7 @@ export function LeetCodeSection({ connection, data, heatmapDays = [] }) {
                 {data.recentSubmissions.slice(0, 10).map((sub) => (
                   <div key={sub.id} className="py-2.5 flex items-center justify-between gap-3">
                     <div className="flex items-center gap-2 min-w-0">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                      <CheckCircle2 className="w-3.5 h-3.5 text-success-ink shrink-0" />
                       <a
                         href={sub.url}
                         target="_blank"

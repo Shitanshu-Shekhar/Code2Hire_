@@ -33,6 +33,14 @@ import { LeetCodeSection } from '../components/platforms/LeetCodeSection';
 import { CodeforcesSection } from '../components/platforms/CodeforcesSection';
 import { ContestHistorySection } from '../components/platforms/ContestHistorySection';
 import { PerformanceInsightsSection } from '../components/platforms/PerformanceInsightsSection';
+import {
+  CHART_AXIS_TICK,
+  CHART_CURSOR_BAR,
+  CHART_TOOLTIP_ITEM_STYLE,
+  CHART_TOOLTIP_LABEL_STYLE,
+  CHART_TOOLTIP_STYLE,
+  renderChartLegendText,
+} from '../utils/chartTheme';
 
 const TABS = [
   { id: 'overview', label: 'Overview' },
@@ -48,14 +56,6 @@ const RANGE_OPTIONS = [
   { id: '90d', label: 'Last 90 days' },
   { id: 'all', label: 'All time' },
 ];
-
-const TOOLTIP_STYLE = {
-  backgroundColor: 'var(--surface)',
-  border: '1px solid var(--border)',
-  borderRadius: '6px',
-  fontSize: '12px',
-  color: 'var(--ink)',
-};
 
 export function CompetitiveHubPage() {
   const { notify } = useToast();
@@ -240,7 +240,7 @@ export function CompetitiveHubPage() {
       )}
 
       {error && (
-        <div className="p-3 rounded-md border border-red-200 bg-red-50 text-xs text-red-700 dark:border-red-900 dark:bg-red-950/40 dark:text-red-300">
+        <div className="p-3 rounded-md border border-error-border bg-error-subtle text-xs text-error-ink">
           {error}
         </div>
       )}
@@ -393,11 +393,16 @@ export function CompetitiveHubPage() {
                           data={overview?.activitySeries || []}
                           margin={{ top: 8, right: 12, left: -20, bottom: 0 }}
                         >
-                          <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" vertical={false} />
-                          <XAxis dataKey="label" tick={{ fontSize: 11, fill: 'var(--ink-muted)' }} axisLine={false} tickLine={false} />
-                          <YAxis allowDecimals={false} tick={{ fontSize: 11, fill: 'var(--ink-muted)' }} axisLine={false} tickLine={false} />
-                          <Tooltip contentStyle={TOOLTIP_STYLE} />
-                          <Legend wrapperStyle={{ fontSize: '11px' }} />
+                          <CartesianGrid strokeDasharray="3 3" stroke="var(--chart-grid)" vertical={false} />
+                          <XAxis dataKey="label" tick={CHART_AXIS_TICK} axisLine={false} tickLine={false} />
+                          <YAxis allowDecimals={false} tick={CHART_AXIS_TICK} axisLine={false} tickLine={false} />
+                          <Tooltip
+                            contentStyle={CHART_TOOLTIP_STYLE}
+                            itemStyle={CHART_TOOLTIP_ITEM_STYLE}
+                            labelStyle={CHART_TOOLTIP_LABEL_STYLE}
+                            cursor={CHART_CURSOR_BAR}
+                          />
+                          <Legend wrapperStyle={{ fontSize: '11px' }} formatter={renderChartLegendText} />
                           <Bar dataKey="leetcode" name="LeetCode" fill="var(--accent)" radius={[4, 4, 0, 0]} maxBarSize={26} />
                           <Bar dataKey="codeforces" name="Codeforces" fill="var(--chart-secondary)" radius={[4, 4, 0, 0]} maxBarSize={26} />
                         </BarChart>
@@ -416,14 +421,19 @@ export function CompetitiveHubPage() {
                           data={overview?.platformComparison || []}
                           margin={{ top: 8, right: 12, left: -20, bottom: 0 }}
                         >
-                          <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" vertical={false} />
-                          <XAxis dataKey="platform" tick={{ fontSize: 11, fill: 'var(--ink-muted)' }} axisLine={false} tickLine={false} />
-                          <YAxis allowDecimals={false} tick={{ fontSize: 11, fill: 'var(--ink-muted)' }} axisLine={false} tickLine={false} />
-                          <Tooltip contentStyle={TOOLTIP_STYLE} />
-                          <Legend wrapperStyle={{ fontSize: '11px' }} />
-                          <Bar dataKey="easy" name="Easy" fill="#10b981" radius={[3, 3, 0, 0]} maxBarSize={24} />
+                          <CartesianGrid strokeDasharray="3 3" stroke="var(--chart-grid)" vertical={false} />
+                          <XAxis dataKey="platform" tick={CHART_AXIS_TICK} axisLine={false} tickLine={false} />
+                          <YAxis allowDecimals={false} tick={CHART_AXIS_TICK} axisLine={false} tickLine={false} />
+                          <Tooltip
+                            contentStyle={CHART_TOOLTIP_STYLE}
+                            itemStyle={CHART_TOOLTIP_ITEM_STYLE}
+                            labelStyle={CHART_TOOLTIP_LABEL_STYLE}
+                            cursor={CHART_CURSOR_BAR}
+                          />
+                          <Legend wrapperStyle={{ fontSize: '11px' }} formatter={renderChartLegendText} />
+                          <Bar dataKey="easy" name="Easy" fill="var(--chart-success)" radius={[3, 3, 0, 0]} maxBarSize={24} />
                           <Bar dataKey="medium" name="Medium" fill="var(--accent)" radius={[3, 3, 0, 0]} maxBarSize={24} />
-                          <Bar dataKey="hard" name="Hard" fill="#ef4444" radius={[3, 3, 0, 0]} maxBarSize={24} />
+                          <Bar dataKey="hard" name="Hard" fill="var(--chart-error)" radius={[3, 3, 0, 0]} maxBarSize={24} />
                         </BarChart>
                       </ResponsiveContainer>
                     </div>
@@ -475,7 +485,7 @@ export function CompetitiveHubPage() {
                                   rel="noreferrer"
                                   className="font-medium text-ink hover:text-accent hover:underline inline-flex items-center gap-1.5"
                                 >
-                                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                                  <CheckCircle2 className="w-3.5 h-3.5 text-success-ink shrink-0" />
                                   <span>{item.title}</span>
                                   <ExternalLink className="w-3 h-3 text-ink-muted shrink-0" />
                                 </a>

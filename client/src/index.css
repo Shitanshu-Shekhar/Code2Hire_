@@ -3,11 +3,13 @@
 @tailwind utilities;
 
 :root {
+  color-scheme: light;
   --surface: #ffffff;
   --surface-main: #ffffff;
   --surface-sidebar: #ffffff;
   --surface-content: #f8fafc;
   --surface-secondary: #f8fafc;
+  --surface-elevated: #ffffff;
   --surface-tertiary: #f1f5f9;
   --surface-hover: #f1f5f9;
   --border: #e2e8f0;
@@ -23,45 +25,87 @@
   --nav-active-bg: #eff6ff;
   --nav-active-text: #2563eb;
   --nav-active-border: #bfdbfe;
+  --success: #16a34a;
+  --success-subtle: #ecfdf5;
+  --success-border: #a7f3d0;
+  --success-ink: #15803d;
+  --warning: #d97706;
+  --warning-subtle: #fffbeb;
+  --warning-border: #fde68a;
+  --warning-ink: #b45309;
+  --error: #dc2626;
+  --error-subtle: #fef2f2;
+  --error-border: #fecaca;
+  --error-ink: #b91c1c;
   --chart-secondary: #60a5fa;
+  --chart-grid: #e2e8f0;
+  --chart-tooltip-bg: #ffffff;
+  --chart-cursor: rgba(15, 23, 42, 0.04);
+  --chart-success: #10b981;
+  --chart-warning: #f59e0b;
+  --chart-error: #ef4444;
+  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-elevated: 0 12px 28px -6px rgba(15, 23, 42, 0.12), 0 0 0 1px rgba(15, 23, 42, 0.04);
   --gold: #d97706;
 }
 
 .dark {
-  --surface: #191a1c;
+  color-scheme: dark;
+  --surface: #1a1b1e;
   --surface-main: #101112;
   --surface-sidebar: #0d0e10;
-  --surface-content: #121315;
-  --surface-secondary: #121315;
-  --surface-tertiary: #222326;
-  --surface-hover: #222326;
-  --border: #292a2d;
-  --border-strong: #3a3b3f;
+  --surface-content: #141517;
+  --surface-secondary: #141517;
+  --surface-elevated: #202124;
+  --surface-tertiary: #28292d;
+  --surface-hover: #28292d;
+  --border: #303136;
+  --border-strong: #3f4147;
   --ink: #f5f5f5;
   --ink-secondary: #a1a1aa;
   --ink-muted: #71717a;
   --accent: #e5e5e5;
   --accent-hover: #ffffff;
   --accent-ink: #101112;
-  --accent-subtle: #222326;
-  --accent-border: #3a3b3f;
-  --nav-active-bg: #222326;
+  --accent-subtle: #202124;
+  --accent-border: #3f4147;
+  --nav-active-bg: #202124;
   --nav-active-text: #f5f5f5;
-  --nav-active-border: #3f4045;
+  --nav-active-border: #3f4147;
+  --success: #22c55e;
+  --success-subtle: rgba(34, 197, 94, 0.12);
+  --success-border: rgba(34, 197, 94, 0.28);
+  --success-ink: #4ade80;
+  --warning: #eab308;
+  --warning-subtle: rgba(234, 179, 8, 0.12);
+  --warning-border: rgba(234, 179, 8, 0.28);
+  --warning-ink: #facc15;
+  --error: #ef4444;
+  --error-subtle: rgba(239, 68, 68, 0.12);
+  --error-border: rgba(239, 68, 68, 0.28);
+  --error-ink: #f87171;
   --chart-secondary: #a1a1aa;
+  --chart-grid: #2a2b30;
+  --chart-tooltip-bg: #202124;
+  --chart-cursor: rgba(255, 255, 255, 0.04);
+  --chart-success: #22c55e;
+  --chart-warning: #eab308;
+  --chart-error: #ef4444;
+  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.03);
+  --shadow-elevated: 0 16px 36px -10px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(255, 255, 255, 0.04);
   --gold: #d6b45a;
 }
 
 @layer base {
   html {
     font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-    background-color: var(--surface);
+    background-color: var(--surface-main);
     color: var(--ink);
     scroll-behavior: smooth;
   }
 
   body {
-    background-color: var(--surface);
+    background-color: var(--surface-main);
     color: var(--ink);
     transition: background-color 240ms ease, color 240ms ease, border-color 240ms ease;
     overflow-x: hidden;
@@ -69,6 +113,23 @@
 
   * {
     border-color: var(--border);
+  }
+}
+
+/* Smooth 240ms theme switch across surfaces, borders, text, and SVG icons */
+html.theme-transition *,
+html.theme-transition *::before,
+html.theme-transition *::after {
+  transition-property: background-color, border-color, color, fill, stroke, box-shadow !important;
+  transition-duration: 240ms !important;
+  transition-timing-function: ease-out !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.theme-transition *,
+  html.theme-transition *::before,
+  html.theme-transition *::after {
+    transition-duration: 0ms !important;
   }
 }
 
@@ -148,12 +209,27 @@
   }
 }
 
+@keyframes c2hDropdownIn {
+  from {
+    opacity: 0.96;
+    transform: translateY(-4px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
 .animate-page-enter {
   animation: c2hFadeIn 160ms ease-out both;
 }
 
 .animate-toast-in {
   animation: c2hToastIn 160ms ease-out both;
+}
+
+.animate-dropdown-in {
+  animation: c2hDropdownIn 110ms ease-out both;
 }
 
 /* Subtle scrollbar for tables and sidebars */

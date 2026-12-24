@@ -15,7 +15,7 @@ export function Modal({ open, onClose, title, description, children, maxWidth = 
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-[1px]"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 dark:bg-black/70 backdrop-blur-[2px] animate-page-enter"
       role="dialog"
       aria-modal="true"
       aria-labelledby="modal-title"
@@ -23,7 +23,7 @@ export function Modal({ open, onClose, title, description, children, maxWidth = 
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className={`w-full ${maxWidth} bg-surface border border-border rounded-lg shadow-lg overflow-hidden`}>
+      <div className={`w-full ${maxWidth} bg-surface-elevated border border-border rounded-xl shadow-[var(--shadow-elevated)] overflow-hidden animate-toast-in`}>
         <div className="flex items-start justify-between gap-4 px-5 py-4 border-b border-border">
           <div>
             <h2 id="modal-title" className="text-sm font-semibold text-ink">
@@ -35,7 +35,7 @@ export function Modal({ open, onClose, title, description, children, maxWidth = 
             type="button"
             onClick={onClose}
             aria-label="Close modal"
-            className="p-1 text-ink-muted hover:text-ink rounded hover:bg-surface-tertiary transition-colors"
+            className="p-1 text-ink-muted hover:text-ink rounded hover:bg-surface-hover transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           >
             <X className="w-4 h-4" />
           </button>

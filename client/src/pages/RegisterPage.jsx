@@ -54,7 +54,7 @@ export function RegisterPage() {
 
   return (
     <div className="min-h-screen flex flex-col bg-surface-secondary">
-      <header className="h-16 px-4 sm:px-6 flex items-center justify-between border-b border-border bg-surface/90 backdrop-blur-md">
+      <header className="h-16 px-4 sm:px-6 flex items-center justify-between border-b border-border bg-surface-main/95 backdrop-blur-md">
         <Link to="/">
           <Logo size="sm" />
         </Link>
@@ -77,7 +77,7 @@ export function RegisterPage() {
               {error && (
                 <div
                   role="alert"
-                  className="p-3 rounded-md border border-red-200 bg-red-50 text-xs text-red-700 dark:border-red-900 dark:bg-red-950/40 dark:text-red-300"
+                  className="p-3 rounded-md border border-error-border bg-error-subtle text-xs text-error-ink"
                 >
                   {error}
                 </div>

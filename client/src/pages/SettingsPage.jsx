@@ -50,10 +50,10 @@ export function SettingsPage() {
           <button
             type="button"
             onClick={() => handleThemeChange('light')}
-            className={`p-4 rounded-lg border text-left transition-colors flex items-start justify-between ${
+            className={`p-4 rounded-lg border text-left transition-all duration-200 flex items-start justify-between ${
               theme === 'light'
-                ? 'border-accent bg-accent-subtle/40'
-                : 'border-border hover:border-border-strong'
+                ? 'border-accent ring-1 ring-accent bg-accent-subtle/40'
+                : 'border-border hover:border-border-strong hover:bg-surface-hover'
             }`}
           >
             <div className="flex items-start gap-3">
@@ -73,20 +73,20 @@ export function SettingsPage() {
           <button
             type="button"
             onClick={() => handleThemeChange('dark')}
-            className={`p-4 rounded-lg border text-left transition-colors flex items-start justify-between ${
+            className={`p-4 rounded-lg border text-left transition-all duration-200 flex items-start justify-between ${
               theme === 'dark'
-                ? 'border-accent bg-accent-subtle/40'
-                : 'border-border hover:border-border-strong'
+                ? 'border-accent ring-1 ring-accent bg-accent-subtle/60'
+                : 'border-border hover:border-border-strong hover:bg-surface-hover'
             }`}
           >
             <div className="flex items-start gap-3">
-              <div className="w-8 h-8 rounded-md border border-[#292A2D] bg-[#101112] text-[#F5F5F5] flex items-center justify-center shrink-0">
+              <div className="w-8 h-8 rounded-md border border-[#303136] bg-[#101112] text-[#F5F5F5] flex items-center justify-center shrink-0">
                 <Moon className="w-4 h-4" />
               </div>
               <div>
                 <p className="text-xs font-semibold text-ink">Dark Theme</p>
                 <p className="text-[11px] text-ink-muted mt-0.5">
-                  Balanced slate palette easy on the eyes
+                  Minimal charcoal palette built for long coding sessions
                 </p>
               </div>
             </div>
@@ -130,9 +130,17 @@ export function SettingsPage() {
         <div className="mt-4 space-y-4 text-xs">
           <div className="p-3.5 rounded-md border border-border bg-surface-secondary/50 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-full bg-surface-tertiary border border-border flex items-center justify-center text-ink font-semibold">
-                {user?.name?.charAt(0)?.toUpperCase() || 'S'}
-              </div>
+              {user?.avatarUrl ? (
+                <img
+                  src={user.avatarUrl}
+                  alt={user.name || 'User'}
+                  className="w-9 h-9 rounded-full object-cover border border-border"
+                />
+              ) : (
+                <div className="w-9 h-9 rounded-full bg-surface-tertiary border border-border flex items-center justify-center text-ink font-semibold">
+                  {user?.name?.charAt(0)?.toUpperCase() || 'S'}
+                </div>
+              )}
               <div>
                 <p className="font-medium text-ink">{user?.name}</p>
                 <p className="text-ink-muted">{user?.email}</p>
