@@ -13,7 +13,7 @@ const HEADLINE_PHRASES = [
 
 const TRUST_ITEMS = [
   'Your progress stays private',
-  '90 hand-picked interview problems',
+  '150 hand-picked interview problems',
   'See exactly where you stand',
 ];
 

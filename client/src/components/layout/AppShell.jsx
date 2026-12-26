@@ -646,7 +646,7 @@ export function AppShell() {
             </div>
 
             <div className="px-3.5 py-2 border-t border-border bg-surface-secondary/50 flex items-center justify-between text-[11px] text-ink-muted">
-              <span>Search across pages, 90 DSA problems, 8 companies, and bookmarks</span>
+              <span>Search across pages, 150 DSA problems, 8 companies, and bookmarks</span>
               <span className="font-mono">Ctrl + K</span>
             </div>
           </div>

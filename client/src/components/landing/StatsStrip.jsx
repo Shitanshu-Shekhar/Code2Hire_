@@ -39,9 +39,9 @@ const STATS = [
   {
     icon: Code2,
     type: 'counter',
-    target: 90,
+    target: 150,
     suffix: '+',
-    label: '90+ curated problems',
+    label: '150+ curated problems',
     detail: 'Structured LeetCode placement sheet',
   },
   {

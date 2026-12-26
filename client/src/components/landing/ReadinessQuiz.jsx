@@ -9,30 +9,60 @@ const QUIZ_QUESTIONS = [
     id: 'dsa',
     prompt: 'How many DSA interview problems have you solved consistently?',
     options: [
-      { label: '0–15 problems', detail: 'Building core foundations', points: 10 },
-      { label: '16–45 problems', detail: 'Covering Arrays & Strings', points: 20 },
-      { label: '46–80 problems', detail: 'Strong core pattern coverage', points: 28 },
-      { label: '80+ problems', detail: 'Practicing timed rounds', points: 34 },
+      { label: '0–20 problems', detail: 'Building core foundations', points: 6 },
+      { label: '21–60 problems', detail: 'Covering Arrays & Strings', points: 12 },
+      { label: '61–110 problems', detail: 'Strong core pattern coverage', points: 16 },
+      { label: '110+ problems', detail: 'Practicing timed rounds', points: 20 },
     ],
   },
   {
     id: 'advanced',
     prompt: 'How comfortable are you with Trees, Graphs & Dynamic Programming?',
     options: [
-      { label: 'Just getting started', detail: 'Reviewing recursion & basics', points: 10 },
-      { label: 'Solve Easy & core Medium', detail: 'Working through BFS/DFS', points: 22 },
-      { label: 'Handle most Mediums', detail: 'Working on DP transitions', points: 28 },
-      { label: 'Interview-ready', detail: 'Solve under 35 minutes', points: 33 },
+      { label: 'Just getting started', detail: 'Reviewing recursion & basics', points: 5 },
+      { label: 'Solve Easy & core Medium', detail: 'Working through BFS/DFS', points: 11 },
+      { label: 'Handle most Mediums', detail: 'Working on DP transitions', points: 16 },
+      { label: 'Interview-ready', detail: 'Solve under 35 minutes', points: 20 },
+    ],
+  },
+  {
+    id: 'core_cs',
+    prompt: 'How prepared are your Core CS subjects (DBMS, OS, CN, OOP)?',
+    options: [
+      { label: 'Need full revision', detail: 'Haven’t revised fundamentals yet', points: 4 },
+      { label: 'Know surface concepts', detail: 'Basic SQL & OOP only', points: 8 },
+      { label: 'Good SQL & OOP', detail: 'Revising OS concurrency & CN', points: 12 },
+      { label: 'Interview-confident', detail: 'Ready for conceptual deep dives', points: 15 },
+    ],
+  },
+  {
+    id: 'projects',
+    prompt: 'What is the state of your engineering projects & System Design prep?',
+    options: [
+      { label: 'No flagship project yet', detail: 'Still exploring tutorials', points: 4 },
+      { label: '1–2 starter projects', detail: 'Need stronger trade-off stories', points: 8 },
+      { label: 'Deployed full-stack project', detail: 'Can explain API & DB choices', points: 12 },
+      { label: 'Production-grade + Design', detail: 'Ready for architecture & LLD rounds', points: 15 },
+    ],
+  },
+  {
+    id: 'resume',
+    prompt: 'Has your resume been audited for target roles & quantified impact?',
+    options: [
+      { label: 'Not updated recently', detail: 'Needs fresh projects & formatting', points: 4 },
+      { label: 'Drafted, generic bullets', detail: 'Missing metrics or keywords', points: 8 },
+      { label: 'Tailored to target role', detail: 'Needs ATS gap double-check', points: 12 },
+      { label: 'Audited & role-aligned', detail: 'Strong impact bullets & skills', points: 15 },
     ],
   },
   {
     id: 'interview',
-    prompt: 'Have you audited your resume and practiced technical mock interviews?',
+    prompt: 'Have you practiced timed technical and HR mock interviews?',
     options: [
-      { label: 'Not yet started', detail: 'Need baseline evaluation', points: 10 },
-      { label: 'Resume updated only', detail: 'No mock rounds completed yet', points: 18 },
-      { label: 'Completed 1–2 mock rounds', detail: 'Need structured rubric feedback', points: 22 },
-      { label: 'Actively practicing both', detail: 'Refining clarity & edge cases', points: 27 },
+      { label: '0 mock rounds yet', detail: 'Need baseline evaluation', points: 4 },
+      { label: 'Completed 1–2 rounds', detail: 'Building clarity under pressure', points: 8 },
+      { label: 'Practiced 3+ mock rounds', detail: 'Refining complexity explanation', points: 12 },
+      { label: 'Mock-tested regularly', detail: 'Strong technical & STAR delivery', points: 15 },
     ],
   },
 ];
@@ -44,7 +74,7 @@ function getSummaryMessage(score) {
   if (score >= 58) {
     return 'Solid base established. Targeting Trees/DP patterns and completing an AI Resume + Voice Interview audit will lift your offer odds fast.';
   }
-  return 'Great starting point. Build daily consistency with the 90-problem curated sheet and benchmark your resume against target roles.';
+  return 'Great starting point. Build daily consistency with the 150-problem curated sheet and benchmark your resume against target roles.';
 }
 
 export function ReadinessQuiz() {
@@ -124,7 +154,7 @@ export function ReadinessQuiz() {
             Check your readiness in 30 seconds
           </h2>
           <p className="text-sm text-ink-secondary mt-2">
-            Answer 3 quick questions to benchmark your current placement preparation level.
+            Answer 6 quick questions to benchmark your current placement preparation level.
           </p>
         </motion.div>
 

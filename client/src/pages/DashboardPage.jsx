@@ -123,7 +123,7 @@ export function DashboardPage() {
   if (stats.totalSolved === 0) {
     recommendations.push({
       title: 'Solve your first DSA problem',
-      detail: 'Start with Easy Arrays or Strings in the 90-problem catalog to ignite your streak.',
+      detail: 'Start with Easy Arrays or Strings in the 150-problem catalog to ignite your streak.',
       to: '/dsa?difficulty=Easy',
       cta: 'Open DSA Tracker',
     });

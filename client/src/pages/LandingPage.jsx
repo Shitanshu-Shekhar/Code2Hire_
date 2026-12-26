@@ -28,7 +28,7 @@ import { ProgressBar } from '../components/ui/ProgressBar';
 const CORE_FEATURES = [
   {
     icon: Code2,
-    title: '90-Problem DSA Tracker',
+    title: '150-Problem DSA Tracker',
     description:
       'Practice across 15 core data structures and algorithms topics with search, company tags, personal notes, and solution URLs.',
   },
@@ -48,7 +48,7 @@ const CORE_FEATURES = [
     icon: Building2,
     title: 'Company Preparation',
     description:
-      'Dedicated checklists and topic guides for Wissen Technology, Amazon, Microsoft, Google, Accenture, Infosys, TCS, and Cognizant.',
+      'Dedicated checklists and topic guides for Google, Amazon, Microsoft, Accenture, Infosys, TCS, and Cognizant.',
   },
   {
     icon: CalendarDays,
@@ -75,7 +75,7 @@ const WORKFLOW_STEPS = [
   {
     step: 'STEP 2',
     icon: Code2,
-    title: 'Practice 90 DSA problems',
+    title: 'Practice 150 DSA problems',
     description:
       'Filter by topic, difficulty, or company tag, save solution links, and build a genuine daily streak.',
   },
@@ -84,7 +84,7 @@ const WORKFLOW_STEPS = [
     icon: Building2,
     title: 'Master company tracks',
     description:
-      'Work through structured checklists for Wissen Technology, Amazon, Microsoft, Google, and campus recruiters.',
+      'Work through structured checklists for Google, Amazon, Microsoft, and campus recruiters.',
   },
   {
     step: 'STEP 4',
@@ -117,11 +117,11 @@ const INITIAL_DSA_ROWS = [
   { title: 'Merge k Sorted Lists', topic: 'Heap', difficulty: 'Hard', platform: 'LeetCode', solved: false },
 ];
 
-const INITIAL_WISSEN_CHECKLIST = [
-  { id: 'w1', label: 'Core Java OOP, HashMap internals & Collections', tag: 'Java', done: true },
-  { id: 'w2', label: 'SQL Joins, Indexing & Query Optimization', tag: 'DBMS', done: true },
-  { id: 'w3', label: 'Arrays, Hashing & Sliding Window Patterns', tag: 'DSA', done: false },
-  { id: 'w4', label: 'System walkthrough of flagship MERN project', tag: 'Projects', done: false },
+const INITIAL_COMPANY_CHECKLIST = [
+  { id: 'g1', label: 'Graphs, Trees & Dynamic Programming Patterns', tag: 'DSA', done: true },
+  { id: 'g2', label: 'System Design & Distributed Scalability Concepts', tag: 'System', done: true },
+  { id: 'g3', label: 'Arrays, Hashing & Sliding Window Patterns', tag: 'DSA', done: false },
+  { id: 'g4', label: 'System walkthrough of flagship MERN project', tag: 'Projects', done: false },
 ];
 
 const READINESS_PILLARS = [
@@ -130,11 +130,11 @@ const READINESS_PILLARS = [
     title: 'Structured 15-Topic Mastery',
     description:
       'From Arrays and Sliding Window to Dynamic Programming and Graphs—every solved question logs to your personal timeline and streak.',
-    meta: '90 LeetCode problems · 15 topics',
+    meta: '150 LeetCode problems · 15 topics',
   },
   {
     tag: 'COMPANY TARGETING',
-    title: 'Wissen Technology & Product Tracks',
+    title: 'Google & Product Tracks',
     description:
       'Separates verified company expectations from community-contributed interview topics so you prepare with complete clarity.',
     meta: '8 company tracks · Interactive checklists',
@@ -153,7 +153,7 @@ export function LandingPage() {
   const prefersReducedMotion = useReducedMotion();
   const [activeScreen, setActiveScreen] = useState('dashboard');
   const [dsaRows, setDsaRows] = useState(INITIAL_DSA_ROWS);
-  const [checklist, setChecklist] = useState(INITIAL_WISSEN_CHECKLIST);
+  const [checklist, setChecklist] = useState(INITIAL_COMPANY_CHECKLIST);
 
   // Quick roadmap starter form (navigates directly to /register with chosen role)
   const [starterRole, setStarterRole] = useState('Software Engineer');
@@ -357,7 +357,7 @@ export function LandingPage() {
                     </div>
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                       {[
-                        { label: 'DSA Solved', value: '34 / 90' },
+                        { label: 'DSA Solved', value: '54 / 150' },
                         { label: 'Active Streak', value: '6 days' },
                         { label: 'Overall Prep', value: '48%' },
                         { label: 'AI Sessions', value: '4 reports' },
@@ -373,7 +373,7 @@ export function LandingPage() {
                     </div>
                     <div className="p-4 rounded-lg border border-border bg-surface-secondary space-y-2 text-xs">
                       <div className="flex items-center justify-between">
-                        <span className="font-semibold text-ink">Continue Learning · Wissen Technology</span>
+                        <span className="font-semibold text-ink">Continue Learning · Google</span>
                         <span className="font-mono text-ink-muted">60%</span>
                       </div>
                       <ProgressBar value={60} />
@@ -435,7 +435,7 @@ export function LandingPage() {
                   <div className="space-y-4">
                     <div className="flex items-center justify-between text-xs">
                       <div>
-                        <h3 className="text-sm font-semibold text-ink">Wissen Technology Track</h3>
+                        <h3 className="text-sm font-semibold text-ink">Google Track</h3>
                         <p className="text-ink-muted">Interactive preparation checklist</p>
                       </div>
                       <span className="font-mono font-semibold text-ink">
@@ -669,7 +669,7 @@ export function LandingPage() {
                   <br />
                   <p className="inline-flex items-center gap-2">
                     <Layers className="w-3.5 h-3.5 text-accent" />
-                    Includes Wissen Technology, Amazon, Microsoft &amp; Google tracks
+                    Includes Google, Amazon, Microsoft &amp; campus tracks
                   </p>
                 </div>
               </div>

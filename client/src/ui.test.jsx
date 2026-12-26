@@ -15,6 +15,8 @@ import { CompetitiveHubPage } from './pages/CompetitiveHubPage';
 import { ContestHistoryPage } from './pages/ContestHistoryPage';
 import { PlacementLearningHubPage } from './pages/PlacementLearningHubPage';
 import { ProfilePage } from './pages/ProfilePage';
+import { LoginPage } from './pages/LoginPage';
+import { RegisterPage } from './pages/RegisterPage';
 import {
   dedupeSkills,
   isValidGithubUrl,
@@ -71,9 +73,9 @@ describe('Code2Hire UI Primitives & Landing Page', () => {
     expect(html).toContain('Get Started');
     expect(html).toContain('Explore Features');
     expect(html).toContain('Placement Readiness 72%');
-    expect(html).toContain('Check your readiness in 30 seconds');
-    expect(html).toContain('90+ curated problems');
-    expect(html).toContain('Wissen Technology');
+    expect(html).toContain('Answer 6 quick questions');
+    expect(html).toContain('150+ curated problems');
+    expect(html).toContain('Google');
   });
 
   it('renders SettingsPage and ConfirmModal cleanly', () => {
@@ -160,8 +162,9 @@ describe('Code2Hire UI Primitives & Landing Page', () => {
     );
     expect(html).toContain('dark:hidden');
     expect(html).toContain('hidden dark:block');
+    expect(html).toContain('#0A192F');
     expect(html).toContain('#2563EB');
-    expect(html).toContain('#202124');
+    expect(html).toContain('Prepare');
     expect(globalThis.localStorage.getItem('code2hire_theme')).toBe('dark');
     globalThis.localStorage.removeItem('code2hire_theme');
   });
@@ -206,5 +209,39 @@ describe('Code2Hire UI Primitives & Landing Page', () => {
       </MemoryRouter>
     );
     expect(html).toBeTruthy();
+  });
+
+  it('renders split-screen LoginPage and RegisterPage cleanly', () => {
+    const loginHtml = renderToStaticMarkup(
+      <MemoryRouter>
+        <ThemeProvider>
+          <ToastProvider>
+            <AuthProvider>
+              <LoginPage />
+            </AuthProvider>
+          </ToastProvider>
+        </ThemeProvider>
+      </MemoryRouter>
+    );
+    expect(loginHtml).toContain('Your Placement Journey Starts Here.');
+    expect(loginHtml).toContain('Welcome Back!');
+    expect(loginHtml).toContain('Sign In');
+    expect(loginHtml).toContain('Create an account');
+
+    const registerHtml = renderToStaticMarkup(
+      <MemoryRouter>
+        <ThemeProvider>
+          <ToastProvider>
+            <AuthProvider>
+              <RegisterPage />
+            </AuthProvider>
+          </ToastProvider>
+        </ThemeProvider>
+      </MemoryRouter>
+    );
+    expect(registerHtml).toContain('Your Placement Journey Starts Here.');
+    expect(registerHtml).toContain('Create Your Account');
+    expect(registerHtml).toContain('Confirm Password');
+    expect(registerHtml).toContain('Create Account');
   });
 });
